@@ -7,15 +7,16 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="BaSorg Player" />
-<meta name="theme-color" content="#e63e2e" />
-<meta name="description" content="BaSorg Player – deine MP3s vom iPhone abspielen, auch offline. Hauptordner wählen, Ordner ansehen und nur den gewünschten Ordner laden. Musik läuft auch bei gesperrtem Display weiter." />
+<meta name="apple-mobile-web-app-title" content="BaSorg" />
+<meta name="application-name" content="BaSorg" />
+<meta name="theme-color" content="#111116" />
+<meta name="description" content="BaSorg – deine MP3s vom iPhone abspielen, auch offline. Hauptordner wählen, Ordner ansehen und nur den gewünschten Ordner laden. Musik läuft auch bei gesperrtem Display weiter." />
 <link rel="manifest" href="manifest.webmanifest" id="manifestLink" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png" id="appleTouchIcon" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png" id="favicon32Link" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png" id="faviconLink" />
-<link rel="shortcut icon" href="favicon.ico" id="shortcutIconLink" />
-<title>BaSorg Player v11</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png" id="appleTouchIcon" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
+<link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
+<title>BaSorg v13</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -155,8 +156,10 @@
   .t-remove svg{width:18px;height:18px}
   .t-remove:active{color:var(--accent);background:var(--accent-soft)}
   .empty{padding:34px 22px 30px;text-align:center}
-  .empty .big-note{width:76px;height:76px;border-radius:22px;background:var(--accent-soft);color:var(--accent);
-    display:grid;place-items:center;margin:0 auto 16px}
+  .empty .big-note{width:84px;height:84px;border-radius:22px;background:#0c0c10;color:var(--accent);
+    display:grid;place-items:center;margin:0 auto 16px;overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.26)}
+  .empty .big-note img{width:100%;height:100%;object-fit:cover;display:block}
   .empty .big-note svg{width:38px;height:38px}
   .empty h2{margin:0 0 8px;font-size:20px}
   .empty p{color:var(--muted);font-size:15px;line-height:1.55;margin:0 auto 20px;max-width:380px}
@@ -231,6 +234,10 @@
     }
   }
   h1{font-size:40px;font-weight:800;letter-spacing:-.025em}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand-logo{width:58px;height:58px;border-radius:15px;flex:none;display:block;
+    box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .brand-text{min-width:0}
   /* Versionsnummer direkt neben dem Player-Namen */
   .app-version{display:inline-block;vertical-align:middle;margin-left:8px;
     font-size:14px;font-weight:750;letter-spacing:0;line-height:1;
@@ -240,7 +247,7 @@
   .player{padding:26px 24px 18px;text-align:left}
   .disc-wrap{width:min(348px,82vw);margin:4px auto 26px}
   .disc{
-    border-radius:18px;background:linear-gradient(150deg,#f0442e,#8f130c 78%);
+    border-radius:18px;background:#0c0c10;
     box-shadow:0 24px 48px rgba(0,0,0,.28);
     transform:scale(.94);transition:transform .4s ease,box-shadow .4s ease;
   }
@@ -250,6 +257,7 @@
   .disc .hole{display:none}
   .disc .note{color:rgba(255,255,255,.94)}
   .disc .note svg{width:92px;height:92px;margin-bottom:0}
+  .disc .note .fallback-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .eq{justify-content:flex-start;margin-bottom:6px}
   .now-title{font-size:22px;font-weight:720}
   .now-artist{color:var(--accent);font-size:18px;font-weight:520;margin-top:2px}
@@ -291,7 +299,7 @@
   .crumb .sep{color:var(--muted);font-size:13px;flex:none}
   .track{border-radius:0;border-bottom:1px solid var(--line);padding:8px 10px;min-height:64px}
   .track.active{background:var(--accent-soft);border-radius:12px;border-bottom-color:transparent}
-  .thumb{width:48px;height:48px;border-radius:7px;background:linear-gradient(150deg,#f0442e,#8f130c)}
+  .thumb{width:48px;height:48px;border-radius:7px;background:#0c0c10}
   .t-title{font-size:16px;font-weight:560}
   .t-artist{font-size:13.5px}
   .folder-row{
@@ -320,13 +328,14 @@
   .mini-bar.show{display:flex}
   .mini-cover{
     width:46px;height:46px;border-radius:8px;flex:none;overflow:hidden;position:relative;
-    background:linear-gradient(150deg,#f0442e,#8f130c);color:rgba(255,255,255,.94);
+    background:#0c0c10;color:rgba(255,255,255,.94);
     display:grid;place-items:center;
   }
   .mini-cover svg{width:22px;height:22px}
   .mini-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
   .mini-cover.has-cover img{display:block}
   .mini-cover.has-cover svg{display:none}
+  .mini-cover .mini-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .mini-main{flex:1;min-width:0}
   .mini-title{font-size:15px;font-weight:640;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mini-artist{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -387,19 +396,40 @@
   .t-size{color:var(--muted);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .more-row{display:block;width:100%;text-align:center;color:var(--accent);font-weight:720;
     font-size:15px;padding:14px 10px;min-height:52px}
+  /* ---------- CarPlay-/Kurzbefehle-Start (?carplay=1) ----------
+     iOS erlaubt Ton nicht immer ohne Tippen. Darum versucht der Player
+     erst selbst fortzusetzen und zeigt sonst diesen einen großen Knopf,
+     der auch im Auto mit einem Blick zu treffen ist. */
+  .resume-banner{margin:0 0 16px;padding:18px;border-radius:var(--radius);
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .resume-banner .rb-title{font-size:19px;font-weight:780;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .resume-banner .rb-detail{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+  .resume-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:68px;margin-top:14px;border-radius:18px;background:var(--accent);
+    color:#fff;font-size:20px;font-weight:800;box-shadow:0 12px 26px rgba(230,62,46,.35)}
+  .resume-btn:active{transform:scale(.98)}
+  .resume-btn svg{width:28px;height:28px;flex:none}
+  .carplay-url-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .carplay-url-row input{flex:1 1 240px;min-width:0;min-height:50px;border:1px solid var(--line);
+    border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;
+    font-size:14.5px;padding:0 13px}
+  .carplay-url-row .add-btn{min-height:50px}
 </style>
 <meta name="basorg-deployment" content="github-pages" />
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <!-- Versionsnummer: steht immer neben dem Player-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v11 -> v12 -> v13 ...). Das ist die
+    <div class="brand">
+      <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
+      <div class="brand-text">
+      <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
+           JEDER Änderung um 1 erhöht (v13 -> v14 -> v15 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg Player <span class="app-version" id="appVersion">v11</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v13</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
+      </div>
     </div>
     <div class="top-actions">
       <button class="add-btn" id="addFolderTop" type="button">
@@ -417,12 +447,21 @@
     </div>
   </header>
 
+  <div class="resume-banner" id="resumeBanner" hidden>
+    <div class="rb-title" id="resumeTitle">Weiter hören</div>
+    <div class="rb-detail" id="resumeDetail">Dein letzter Titel wird fortgesetzt.</div>
+    <button class="resume-btn" id="resumeBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14Z"/></svg>
+      <span id="resumeBtnText">Weiter hören</span>
+    </button>
+  </div>
+
   <div class="layout">
     <section class="card player" aria-label="Player">
       <div class="disc-wrap">
         <div class="disc" id="disc">
           <img id="cover" alt="" />
-          <div class="note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5a1 1 0 0 1 .78-.97l10-2A1 1 0 0 1 19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 7.7v10.8Z"/></svg></div>
+          <div class="note"><img class="fallback-logo bs-logo-img" src="icon-512-v3.png" alt="" /></div>
           <div class="hole"></div>
         </div>
       </div>
@@ -478,9 +517,9 @@
         </div>
       </div>
       <div id="emptyState" class="empty">
-        <div class="big-note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5a1 1 0 0 1 .78-.97l10-2A1 1 0 0 1 19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 7.7v10.8Z"/></svg></div>
+        <div class="big-note"><img class="bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" /></div>
         <h2>Noch keine MP3s hier</h2>
-        <p>Wähle einfach deinen Hauptordner aus – der BaSorg Player zeigt alle Unterordner darin sortiert an, mit Titelanzahl und Größe. Geladen wird nur der Ordner, den du öffnest und mit „Ordner laden“ auswählst.</p>
+        <p>Wähle einfach deinen Hauptordner aus – BaSorg zeigt alle Unterordner darin sortiert an, mit Titelanzahl und Größe. Geladen wird nur der Ordner, den du öffnest und mit „Ordner laden“ auswählst.</p>
         <div class="empty-actions">
           <button class="add-btn" id="addFolderEmpty" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
@@ -558,19 +597,36 @@
     </div>
     <p class="pwa-note"><strong>Musik bei gesperrtem Display:</strong> Die Musik läuft weiter, wenn du das Display sperrst oder eine andere App öffnest – gesteuert wird über den Sperrbildschirm und „Jetzt läuft“ in CarPlay. Falls iOS sie doch stoppt, öffne den Player einmal in <strong>Safari</strong> statt nur über das Home-Bildschirm-Symbol und teste dort; danach kannst du das Symbol über Teilen → Zum Home-Bildschirm neu hinzufügen. Der Ausgleich läuft standardmäßig im hintergrundsicheren Modus: Laute Titel werden abgesenkt, leise Titel werden nicht über die Original-Lautstärke angehoben. Nur der Boost-Modus (Ausgleich-Knopf weiter antippen) hebt leise Titel bis +14 dB an – dafür stoppt die Musik dann bei gesperrtem Display.</p>
     <p class="pwa-note">Deine MP3s bleiben auf deinem iPhone und werden nirgendwo hochgeladen. Beim Wählen eines Hauptordners zeigt der Player erst nur die Ordner darin – kopiert wird erst ein Ordner, den du öffnest und lädst. Geladene Ordner sind offline verfügbar und lassen sich im Ordner wieder löschen („Ordnerdaten löschen“); nicht geladene Ordner bleiben als Übersicht erhalten, zum Laden wählst du den Hauptordner nach einem Neustart einfach noch einmal aus. Mit „Alle entfernen“ löschst du alle Kopien und die Ordnerübersicht; deine Original-MP3s bleiben unberührt.</p>
-    <details id="githubHelp">
-      <summary>So bringst du den BaSorg Player auf GitHub Pages</summary>
+    <details id="carplayHelp">
+      <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
+      <p class="pwa-note"><strong>Was CarPlay jetzt zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel, Künstler, Album (fehlt das Album in der MP3, steht dort dein Ordner- bzw. Monatsname), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover –, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause, nächster und vorheriger Titel. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe). Alles andere – Cover, Titel, Künstler, Album/Ordner und Steuerung – kommt jetzt vollständig vom Player.</p>
+      <p class="pwa-note"><strong>So startet der Player, sobald CarPlay verbunden ist</strong> (einmalig in der iPhone-App „Kurzbefehle“ einrichten):</p>
       <ol>
-        <li>Tippe oben auf <strong>„GitHub-Pages-Paket laden“</strong>. Das Paket enthält alles: den Player, das rote Icon und die Offline-Dateien.</li>
+        <li>Öffne <strong>Kurzbefehle</strong> und tippe unten auf <strong>Automation</strong>, dann oben auf <strong>+</strong>.</li>
+        <li>Wähle <strong>CarPlay</strong> und dort <strong>„Verbunden wird“</strong>, dann <strong>Weiter</strong>.</li>
+        <li>Tippe auf <strong>Aktion hinzufügen</strong>, suche nach <strong>„URL öffnen“</strong> und wähle diese Aktion.</li>
+        <li>Trage als URL diese Adresse ein (unten kopierbar): <code>https://basorg42.github.io/basorg-player/?carplay=1</code></li>
+        <li>Stelle die Automation auf <strong>„Sofort ausführen“</strong> bzw. schalte <strong>„Vor Ausführen bestätigen“</strong> aus (die Bezeichnung hängt von deiner iOS-Version ab), dann <strong>Fertig</strong>.</li>
+      </ol>
+      <div class="carplay-url-row">
+        <input id="carplayUrl" type="text" readonly value="https://basorg42.github.io/basorg-player/?carplay=1" aria-label="Adresse für die Kurzbefehle-Automation" />
+        <button class="add-btn" id="copyCarplayBtn" type="button">Adresse markieren</button>
+      </div>
+      <p class="pwa-note">Beim Verbinden mit CarPlay öffnet sich der Player dann direkt im zuletzt geladenen Ordner beim letzten Titel und versucht, die Wiedergabe an der alten Stelle fortzusetzen. Erlaubt iOS den Ton ohne Tippen nicht (das entscheidet iOS, nicht der Player), steht ein großer <strong>„Weiter hören“</strong>-Knopf bereit – ein Tipp genügt. Voraussetzung: Der gewünschte Ordner ist im Player schon einmal geladen, damit er offline auf dem iPhone liegt. Dieselbe Wirkung hat <code>?resume=1</code> statt <code>?carplay=1</code>.</p>
+    </details>
+    <details id="githubHelp">
+      <summary>So bringst du BaSorg auf GitHub Pages</summary>
+      <ol>
+        <li>Tippe oben auf <strong>„GitHub-Pages-Paket laden“</strong>. Das Paket enthält alles: den Player, das neue BS-Logo und die Offline-Dateien.</li>
         <li>Öffne die ZIP-Datei in der <strong>Dateien-App</strong> – ein Tippen darauf entpackt sie in einen Ordner.</li>
         <li>Lege auf <strong>github.com</strong> ein neues, öffentliches Repository an, zum Beispiel <code>basorg-player</code>.</li>
-        <li>Lade <strong>alle Dateien aus dem entpackten Ordner</strong> in das Repository hoch (nicht den Ordner selbst): <code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, <code>favicon.ico</code> und die fünf Icon-Bilder mit <code>-v2</code> im Namen.</li>
+        <li>Lade <strong>alle Dateien aus dem entpackten Ordner</strong> in das Repository hoch (nicht den Ordner selbst): <code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, <code>favicon-v3.ico</code> und die fünf Icon-Bilder mit <code>-v3</code> im Namen.</li>
         <li>Gehe im Repository auf <strong>Settings → Pages</strong> und wähle bei „Branch“ <code>main</code> und <code>/ (root)</code>, dann <strong>Save</strong>.</li>
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
-        <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet der BaSorg Player mit rotem Icon wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
+        <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für ein Update lädst du einfach ein neues Paket und ersetzt <strong>alle</strong> Dateien im Repository (alte Icon-Dateien ohne „-v2“ kannst du dort löschen). Für v11 ändern sich <code>index.html</code>, <code>sw.js</code>, <code>manifest.webmanifest</code> und <code>ANLEITUNG.txt</code> – die roten Icons (-v2) bleiben gleich.</p>
-      <p class="pwa-note"><strong>Falsches oder altes Icon in Safari?</strong> Safari speichert das Icon pro Domain im Zwischenspeicher – war auf deiner github.io-Adresse vorher eine andere Anwendung, zeigt es deren Icon weiter. Dann: alle Paketdateien im Repository ersetzen, das alte Icon vom Home-Bildschirm löschen (deine MP3s bleiben gespeichert), die Seite in Safari neu öffnen und über Teilen → Zum Home-Bildschirm neu hinzufügen. Die neuen Icon-Dateinamen mit „-v2“ zwingen Safari, das rote Icon frisch zu laden.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v13 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket und <strong>löschst dort die alten Icon-Dateien</strong>: alle mit <code>-v2</code> im Namen (<code>icon-192-v2.png</code>, <code>icon-512-v2.png</code>, <code>icon-maskable-512-v2.png</code>, <code>apple-touch-icon-v2.png</code>, <code>favicon-32-v2.png</code>) und die alte <code>favicon.ico</code>. Neu sind stattdessen die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code>; Name ist jetzt nur noch „BaSorg“.</p>
+      <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
   </div>
@@ -583,8 +639,8 @@
 <audio id="audio" preload="auto" playsinline></audio>
 <div class="mini-bar" id="miniBar" role="button" tabindex="0" aria-label="Zum Player springen">
   <div class="mini-cover">
+    <img class="mini-logo bs-logo-img" src="icon-192-v3.png" alt="" />
     <img id="miniCover" alt="" />
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5a1 1 0 0 1 .78-.97l10-2A1 1 0 0 1 19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 7.7v10.8Z"/></svg>
   </div>
   <div class="mini-main">
     <div class="mini-title" id="miniTitle"></div>
@@ -698,7 +754,11 @@
     miniBar:$('miniBar'), miniCover:$('miniCover'),
     miniTitle:$('miniTitle'), miniArtist:$('miniArtist'),
     miniPlay:$('miniPlayBtn'), miniPlayIcon:$('miniPlayIcon'),
-    miniPauseIcon:$('miniPauseIcon'), miniNext:$('miniNextBtn')
+    miniPauseIcon:$('miniPauseIcon'), miniNext:$('miniNextBtn'),
+    resumeBanner:$('resumeBanner'), resumeTitle:$('resumeTitle'),
+    resumeDetail:$('resumeDetail'), resumeBtn:$('resumeBtn'),
+    resumeBtnText:$('resumeBtnText'), carplayUrl:$('carplayUrl'),
+    copyCarplayBtn:$('copyCarplayBtn')
   };
 
   /* Aktuelle Version: wird nur an einer Stelle gepflegt – in der
@@ -706,7 +766,17 @@
      um 1 erhöhen). Titel, GitHub-Paket-Anleitung und der Offline-Cache
      des Service Workers übernehmen sie von hier automatisch. */
   var APP_VERSION = (($('appVersion') || {}).textContent || '').trim();
-  if(APP_VERSION) document.title = 'BaSorg Player ' + APP_VERSION;
+  var APP_TITLE = 'BaSorg' + (APP_VERSION ? ' ' + APP_VERSION : '');
+  document.title = APP_TITLE;
+  /* Kurzbefehle-Start: ?carplay=1 (oder ?resume=1) öffnet direkt den
+     zuletzt geladenen Ordner/Titel und versucht fortzusetzen. */
+  var resumeRequested = (function(){
+    try{
+      var q = new URLSearchParams(window.location.search);
+      var on = function(v){ return v !== null && v !== '0' && v !== 'false'; };
+      return on(q.get('carplay')) || on(q.get('resume'));
+    }catch(e){ return false; }
+  })();
 
   function toast(msg){
     els.toast.textContent = msg;
@@ -1709,7 +1779,10 @@
       img.loading = 'lazy'; img.decoding = 'async';
       thumb.appendChild(img);
     } else {
-      thumb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5a1 1 0 0 1 .78-.97l10-2A1 1 0 0 1 19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 7.7v10.8Z"/></svg>';
+      var logoImg = document.createElement('img');
+      logoImg.src = (isGithubBuild ? '' : 'assets/') + 'icon-192-v3.png';
+      logoImg.alt = '';
+      thumb.appendChild(logoImg);
     }
     var main = document.createElement('div'); main.className = 't-main';
     var title = document.createElement('div'); title.className = 't-title'; title.textContent = t.title;
@@ -1764,7 +1837,10 @@
     row.setAttribute('aria-label', entry.title + ' – Ordner laden und abspielen');
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
-    thumb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5a1 1 0 0 1 .78-.97l10-2A1 1 0 0 1 19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 7.7v10.8Z"/></svg>';
+    var logoImg2 = document.createElement('img');
+    logoImg2.src = (isGithubBuild ? '' : 'assets/') + 'icon-192-v3.png';
+    logoImg2.alt = '';
+    thumb.appendChild(logoImg2);
     var main = document.createElement('div'); main.className = 't-main';
     var title = document.createElement('div'); title.className = 't-title';
     title.textContent = entry.title;
@@ -2156,18 +2232,81 @@
   /* ---------- Media Session: Sperrbildschirm + CarPlay „Jetzt läuft“ ----------
      Metadaten, Abspielzustand und Position kommen immer aus dem einen
      <audio>-Element; die Handler steuern genau dieses Element. */
+  /* Album-Ersatz für CarPlay/Sperrbildschirm: fehlt das Album in der
+     MP3, steht dort der Ordner- bzw. Monatsname (z. B. „Dezember“),
+     damit die Zeile nie leer bleibt. */
+  function folderLabelOf(t){
+    var parts = folderPartsOf(t);
+    if(!parts.length) return '';
+    var root = commonRootName();
+    var browsing = browsingParts(t, root);
+    var label = browsing.length ? browsing[browsing.length - 1] : parts[parts.length - 1];
+    return label || '';
+  }
+  /* Fehlt der Künstler im Tag, steht er oft im Dateinamen als
+     „Künstler - Titel“ – dann wird er für CarPlay getrennt übergeben. */
+  function displayTitleArtist(t){
+    var title = t.title || 'Titel';
+    var artist = t.artist || '';
+    if(!artist){
+      var m = title.match(/^(.{2,60}?)\s+[-–—]\s+(.{2,})$/);
+      if(m){ artist = m[1].trim(); title = m[2].trim(); }
+    }
+    return {title:title, artist:artist || 'Unbekannter Künstler'};
+  }
+  function fallbackArtwork(){
+    /* Schwarzes BS-Logo in mehreren Größen, falls die MP3 kein Cover hat.
+       Auf GitHub Pages liegen die Icons neben der index.html, hier im
+       Artifact unter assets/. Absolute Adresse, damit iOS sie findet. */
+    var base = isGithubBuild ? '' : 'assets/';
+    var abs = function(name){
+      try{ return new URL(base + name, document.baseURI).href; }
+      catch(e){ return base + name; }
+    };
+    return [
+      {src:abs('icon-512-v3.png'), sizes:'512x512', type:'image/png'},
+      {src:abs('icon-192-v3.png'), sizes:'192x192', type:'image/png'},
+      {src:abs('apple-touch-icon-v3.png'), sizes:'180x180', type:'image/png'}
+    ];
+  }
+  function artworkOf(t){
+    if(t && t.coverUrl){
+      var type = (t.coverBlob && t.coverBlob.type) || 'image/jpeg';
+      return ['512x512','384x384','256x256','192x192','96x96'].map(function(sizes){
+        return {src:t.coverUrl, sizes:sizes, type:type};
+      }).concat(fallbackArtwork());
+    }
+    return fallbackArtwork();
+  }
   function updateMediaSessionMetadata(t){
+    /* Seitentitel mit Titel/Künstler: hilft Safari/iOS, die Wiedergabe
+       BaSorg zuzuordnen statt nur „Web“ zu zeigen. Die
+       Quellen-Bezeichnung „Web“ oben in CarPlay setzt iOS für Web-Apps
+       selbst – die kann nur eine native CarPlay-App ändern. */
+    if(t){
+      var d0 = displayTitleArtist(t);
+      document.title = d0.title + ' – ' + d0.artist + ' · ' + APP_TITLE;
+    } else {
+      document.title = APP_TITLE;
+    }
     if(!('mediaSession' in navigator)) return;
     try{
-      navigator.mediaSession.metadata = t ? new MediaMetadata({
-        title: t.title,
-        artist: t.artist || 'Unbekannter Künstler',
-        album: t.album || '',
-        artwork: t.coverUrl ? [{src:t.coverUrl, sizes:'512x512'}] : []
-      }) : null;
-      if(!t) navigator.mediaSession.playbackState = 'none';
+      if(t){
+        var d = displayTitleArtist(t);
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: d.title,
+          artist: d.artist,
+          album: t.album || folderLabelOf(t) || 'BaSorg',
+          artwork: artworkOf(t)
+        });
+        navigator.mediaSession.playbackState =
+          (!audio.paused && !audio.ended) ? 'playing' : 'paused';
+      } else {
+        navigator.mediaSession.metadata = null;
+        navigator.mediaSession.playbackState = 'none';
+      }
     }catch(e){}
-    updateMediaSessionPosition();
+    updateMediaSessionPosition(true);
   }
   var lastPositionUpdate = 0;
   function updateMediaSessionPosition(force){
@@ -2176,11 +2315,16 @@
     if(!force && now - lastPositionUpdate < 1000) return;
     lastPositionUpdate = now;
     try{
-      if(isFinite(audio.duration) && audio.duration > 0){
+      var t = current();
+      var duration = (isFinite(audio.duration) && audio.duration > 0)
+        ? audio.duration
+        : (t && t.duration && isFinite(t.duration) ? t.duration : 0);
+      if(duration > 0){
+        var position = audio.currentTime || restorePosition || 0;
         navigator.mediaSession.setPositionState({
-          duration: audio.duration,
-          playbackRate: audio.playbackRate || 1,
-          position: Math.max(0, Math.min(audio.currentTime || 0, audio.duration))
+          duration: duration,
+          playbackRate: audio.playbackRate || speeds[speedIdx] || 1,
+          position: Math.max(0, Math.min(position, duration))
         });
       }
     }catch(e){}
@@ -2231,6 +2375,44 @@
     updateMediaSessionPosition(true);
   }
 
+  /* ---------- Weiter hören (CarPlay-/Kurzbefehle-Start) ---------- */
+  function showResumeBanner(){
+    var t = current();
+    if(t){
+      var d = displayTitleArtist(t);
+      var folder = folderLabelOf(t);
+      els.resumeTitle.textContent = d.title;
+      els.resumeDetail.textContent = d.artist +
+        (t.album || folder ? ' · ' + (t.album || folder) : '') +
+        ' – ein Tipp setzt die Wiedergabe fort.';
+      els.resumeBtnText.textContent = 'Weiter hören';
+    } else if(catalog.length){
+      els.resumeTitle.textContent = 'Noch kein Ordner geladen';
+      els.resumeDetail.textContent = 'Öffne einen Ordner und tippe auf „Ordner laden“. ' +
+        'Danach startet der Player per Kurzbefehle direkt beim letzten Titel.';
+      els.resumeBtnText.textContent = 'Ordner ansehen';
+    } else {
+      els.resumeTitle.textContent = 'Noch keine MP3s hier';
+      els.resumeDetail.textContent = 'Wähle einmal deinen Hauptordner und lade einen ' +
+        'Ordner. Danach startet der Player per Kurzbefehle direkt beim letzten Titel.';
+      els.resumeBtnText.textContent = 'Ordner wählen';
+    }
+    els.resumeBanner.hidden = false;
+  }
+  function hideResumeBanner(){
+    els.resumeBanner.hidden = true;
+  }
+  els.resumeBtn.addEventListener('click', function(){
+    if(current()){ play(); return; }
+    if(catalog.length){
+      hideResumeBanner();
+      var list = document.querySelector('.list-card');
+      if(list) list.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    openFolderPicker();
+  });
+
   /* ---------- Wiedergabe ---------- */
   function selectTrack(id, autoplay, startAt){
     var t = null;
@@ -2250,7 +2432,7 @@
     updateNormUI();
     saveState(true);
     if(!autoplay) setPlayingUI(false);
-    ensureFile(t).then(function(){
+    return ensureFile(t).then(function(){
       if(currentId !== id) return;
       if(!audio.dataset || audio.dataset.uid !== t.uid){
         audio.src = t.url;
@@ -2268,7 +2450,8 @@
         if(isFinite(audio.duration) && audio.duration) restorePos();
         else audio.addEventListener('loadedmetadata', restorePos);
       }
-      if(autoplay) play();
+      if(autoplay) return play();
+      return false;
     }).catch(function(){
       if(currentId === id){
         toast('Dieser Titel konnte nicht geladen werden. Wähle den Ordner noch einmal aus.');
@@ -2299,8 +2482,18 @@
     }
     updateMediaSessionMetadata(current());
     var p = audio.play();
-    if(p && p.catch) p.catch(function(){ toast('Dieser Titel konnte nicht abgespielt werden.'); });
     preloadNext();
+    if(p && p.then){
+      return p.then(function(){ hideResumeBanner(); return true; })
+        .catch(function(){
+          /* iOS blockiert Ton ohne Tippen (z. B. Kurzbefehle-Start):
+             dann steht der große „Weiter hören“-Knopf bereit. */
+          if(resumeRequested) showResumeBanner();
+          else toast('Dieser Titel konnte nicht abgespielt werden.');
+          return false;
+        });
+    }
+    return Promise.resolve(true);
   }
   function togglePlay(){
     if(audio.paused) play(); else audio.pause();
@@ -2536,7 +2729,17 @@
   });
 
   function attachAudio(el){
-    el.addEventListener('play', function(){ if(el===audio) setPlayingUI(true); });
+    el.addEventListener('play', function(){
+      if(el!==audio) return;
+      setPlayingUI(true);
+      hideResumeBanner();
+      updateMediaSessionMetadata(current());
+    });
+    ['durationchange','ratechange','seeked','playing'].forEach(function(name){
+      el.addEventListener(name, function(){
+        if(el===audio) updateMediaSessionPosition(true);
+      });
+    });
     el.addEventListener('pause', function(){ if(el===audio){ setPlayingUI(false); saveState(true); } });
     el.addEventListener('loadedmetadata', function(){
       if(el!==audio) return;
@@ -2829,7 +3032,11 @@
     syncLibraryControls();
   }
   function restoreLibrary(){
-    if(!window.indexedDB){ render(); return; }
+    if(!window.indexedDB){
+      render();
+      if(resumeRequested) showResumeBanner();
+      return;
+    }
     var state = null;
     idb('settings', 'readonly', function(store){ return store.get('state'); })
       .then(function(saved){
@@ -2910,7 +3117,21 @@
           if(!target) target = tracks[0];
           restorePosition = (state && target.uid === state.currentUid)
             ? (state.position || 0) : 0;
-          selectTrack(target.id, false, restorePosition);
+          if(resumeRequested){
+            /* Kurzbefehle-Start: direkt den zuletzt geladenen Ordner
+               öffnen, letzten Titel an alter Stelle fortsetzen. Klappt
+               der Ton ohne Tippen nicht, bleibt der große Knopf stehen. */
+            viewMode = 'folders';
+            currentFolder = browsingParts(target, commonRootName());
+            syncLibraryControls();
+            render();
+            selectTrack(target.id, true, restorePosition);
+            showResumeBanner();
+          } else {
+            selectTrack(target.id, false, restorePosition);
+          }
+        } else if(resumeRequested){
+          showResumeBanner();
         }
         if(tracks.length || catalog.length){
           var msg = [];
@@ -2920,7 +3141,10 @@
           toast(msg.join(' · '));
         }
       })
-      .catch(function(){ render(); });
+      .catch(function(){
+        render();
+        if(resumeRequested) showResumeBanner();
+      });
   }
 
   /* ---------- PWA: Status, Installation, Service Worker ---------- */
@@ -2987,7 +3211,7 @@
       els.installBtn.style.display = 'none';
       els.menuBtn.classList.remove('has-alert');
       updateInstallInfo();
-      toast('BaSorg Player ist installiert');
+      toast('BaSorg ist installiert');
     });
     els.installBtn.addEventListener('click', function(){
       if(!deferredInstall) return;
@@ -2999,6 +3223,14 @@
       }).catch(function(){});
     });
     els.packageBtn.addEventListener('click', buildGithubPackage);
+    if(els.copyCarplayBtn) els.copyCarplayBtn.addEventListener('click', function(){
+      /* Feste GitHub-Pages-Adresse für die Kurzbefehle-Automation
+         markieren, damit sie kopiert und dort eingefügt werden kann. */
+      els.carplayUrl.focus();
+      els.carplayUrl.select();
+      try{ els.carplayUrl.setSelectionRange(0, els.carplayUrl.value.length); }catch(e){}
+      toast('Adresse markiert – kopieren und in Kurzbefehle bei „URL öffnen“ einfügen');
+    });
     els.updateBtn.addEventListener('click', function(){
       if(swRegistration && swRegistration.waiting){
         swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
@@ -3051,11 +3283,11 @@
 
   /* ---------- GitHub-Pages-Paket (.zip) ---------- */
   var SW_SOURCE = [
-    '/* BaSorg Player ' + APP_VERSION + ' – Offline-Service-Worker für GitHub Pages */',
+    '/* BaSorg ' + APP_VERSION + ' – Offline-Service-Worker für GitHub Pages */',
     "var CACHE = 'basorg-player-" + APP_VERSION + "';",
     "var CORE = ['./', './index.html', './manifest.webmanifest',",
-    "  './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512-v2.png',",
-    "  './apple-touch-icon-v2.png', './favicon-32-v2.png', './favicon.ico'];",
+    "  './icon-192-v3.png', './icon-512-v3.png', './icon-maskable-512-v3.png',",
+    "  './apple-touch-icon-v3.png', './favicon-32-v3.png', './favicon-v3.ico'];",
     "self.addEventListener('install', function(e){",
     '  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); })',
     '    .then(function(){ return self.skipWaiting(); }));',
@@ -3101,32 +3333,32 @@
     ''
   ].join('\n');
   var MANIFEST_SOURCE = JSON.stringify({
-    name:'BaSorg Player', short_name:'BaSorg', lang:'de',
+    name:'BaSorg', short_name:'BaSorg', lang:'de',
     description:'MP3-Player für deine eigenen Dateien – Ordner wählen, alle MP3s abspielen, Musik läuft auch bei gesperrtem Display weiter. Funktioniert offline.',
     id:'./index.html', start_url:'./index.html', scope:'./',
     display:'standalone', orientation:'portrait',
-    background_color:'#0c0c10', theme_color:'#e63e2e',
+    background_color:'#0c0c10', theme_color:'#111116',
     categories:['music','entertainment'],
     icons:[
-      {src:'icon-192-v2.png', sizes:'192x192', type:'image/png', purpose:'any'},
-      {src:'icon-512-v2.png', sizes:'512x512', type:'image/png', purpose:'any'},
-      {src:'icon-maskable-512-v2.png', sizes:'512x512', type:'image/png', purpose:'maskable'}
+      {src:'icon-192-v3.png', sizes:'192x192', type:'image/png', purpose:'any'},
+      {src:'icon-512-v3.png', sizes:'512x512', type:'image/png', purpose:'any'},
+      {src:'icon-maskable-512-v3.png', sizes:'512x512', type:'image/png', purpose:'maskable'}
     ]
   }, null, 2) + '\n';
   var ANLEITUNG_SOURCE = [
-    'BaSorg Player ' + APP_VERSION + ' – Offline-PWA für GitHub Pages',
+    'BaSorg ' + APP_VERSION + ' – Offline-PWA für GitHub Pages',
     '============================================',
     '',
     'In diesem Paket sind alle Dateien, die du brauchst:',
     '  index.html                der Player',
-    '  manifest.webmanifest      App-Name und rotes Icon',
+    '  manifest.webmanifest      App-Name (BaSorg) und BS-Logo',
     '  sw.js                     sorgt für den Offline-Start',
-    '  icon-192-v2.png           App-Icon',
-    '  icon-512-v2.png           App-Icon (groß)',
-    '  icon-maskable-512-v2.png  App-Icon (Android)',
-    '  apple-touch-icon-v2.png   Icon für den iPhone-Home-Bildschirm',
-    '  favicon-32-v2.png         kleines Icon für Safari',
-    '  favicon.ico               kleines Icon für Safari',
+    '  icon-192-v3.png           BS-Logo (App-Icon)',
+    '  icon-512-v3.png           BS-Logo (groß)',
+    '  icon-maskable-512-v3.png  BS-Logo (Android)',
+    '  apple-touch-icon-v3.png   BS-Logo für den iPhone-Home-Bildschirm',
+    '  favicon-32-v3.png         kleines BS-Logo für Safari',
+    '  favicon-v3.ico            kleines BS-Logo für Safari',
     '',
     'So geht es auf GitHub Pages:',
     '1. Lege auf github.com ein neues, öffentliches Repository an,',
@@ -3139,7 +3371,7 @@
     '   https://DEIN-NAME.github.io/basorg-player/',
     '5. Öffne diese Adresse einmal in Safari auf dem iPhone.',
     '6. Tippe in Safari auf Teilen -> Zum Home-Bildschirm.',
-    '   Ab dann startet der BaSorg Player mit rotem Icon wie eine',
+    '   Ab dann startet BaSorg mit dem schwarzen BS-Logo wie eine',
     '   App – und nach diesem ersten Öffnen auch komplett offline.',
     '',
     'Gut zu wissen:',
@@ -3162,6 +3394,21 @@
     '  Sperrbildschirm und „Jetzt läuft“ in CarPlay. Falls iOS',
     '  sie doch stoppt, öffne den Player einmal in Safari statt',
     '  nur über das Home-Bildschirm-Symbol und teste dort.',
+    '- CarPlay „Jetzt läuft“ zeigt Titel, Künstler, Album',
+    '  (fehlt es in der MP3: Ordner-/Monatsname), Cover oder',
+    '  schwarzes BS-Logo als Cover, Fortschritt und Steuerung.',
+    '  Oben bleibt bei Web-Apps „Web“ als Quelle stehen – das',
+    '  setzt iOS selbst und könnte nur eine native CarPlay-App',
+    '  ändern.',
+    '- Automatisch starten, sobald CarPlay verbunden ist:',
+    '  iPhone-App „Kurzbefehle“ -> Automation -> + -> CarPlay',
+    '  -> „Verbunden wird“ -> Aktion „URL öffnen“ mit dieser',
+    '  Adresse: https://basorg42.github.io/basorg-player/?carplay=1',
+    '  Dann „Sofort ausführen“ bzw. „Vor Ausführen bestätigen“',
+    '  aus. Der Player öffnet den zuletzt geladenen Ordner und',
+    '  versucht, den letzten Titel fortzusetzen; erlaubt iOS',
+    '  den Ton ohne Tippen nicht, genügt ein Tipp auf den',
+    '  großen „Weiter hören“-Knopf.',
     '- Ausgleich: Standard ist der hintergrundsichere Modus',
     '  (laute Titel werden abgesenkt). Nur der Boost-Modus hebt',
     '  leise Titel bis +14 dB an – dafür stoppt die Musik dann',
@@ -3174,26 +3421,30 @@
     '  noch einmal aus.',
     '- Für ein Update lädst du ein neues Paket und ersetzt ALLE',
     '  Dateien im Repository durch die neuen (nicht nur die',
-    '  index.html). Bei v11 ändern sich index.html, sw.js,',
-    '  manifest.webmanifest und ANLEITUNG.txt; die roten',
-    '  Icons (-v2) bleiben gleich. Alte',
-    '  Icon-Dateien ohne "-v2" im Namen',
-    '  (icon-192.png, apple-touch-icon.png usw.) kannst du im',
-    '  Repository löschen.',
+    '  index.html). Bei v13 heißt die App nur noch „BaSorg“ und',
+    '  hat das neue schwarze BS-Logo. LÖSCHE im Repository die',
+    '  alten Icon-Dateien: alle mit "-v2" im Namen',
+    '  (icon-192-v2.png, icon-512-v2.png,',
+    '  icon-maskable-512-v2.png, apple-touch-icon-v2.png,',
+    '  favicon-32-v2.png) und die alte favicon.ico. Neu sind',
+    '  stattdessen die "-v3"-Dateien und favicon-v3.ico aus',
+    '  diesem Paket.',
     '',
-    'Zeigt Safari ein falsches oder altes Icon?',
-    'Safari speichert das Icon pro Domain (z. B. dein-name.',
-    'github.io) im Zwischenspeicher. War dort vorher eine andere',
-    'Anwendung, zeigt Safari gern deren altes Icon weiter. So',
-    'wird es wieder rot:',
-    '1. Ersetze alle Dateien im Repository durch dieses Paket.',
-    '2. Lösche das alte BaSorg-Icon vom Home-Bildschirm',
+    'Zeigt der Home-Bildschirm noch das alte Icon?',
+    'Safari speichert das Icon im Zwischenspeicher und',
+    'aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht',
+    'von selbst. So kommt das neue BS-Logo:',
+    '1. Ersetze alle Dateien im Repository durch dieses Paket',
+    '   und lösche dort die alten "-v2"-Icons und favicon.ico.',
+    '2. Lösche das alte BaSorg-Symbol vom Home-Bildschirm',
     '   (lange drücken -> App entfernen -> Vom Home-Bildschirm',
     '   entfernen). Deine gespeicherten MP3s bleiben erhalten.',
     '3. Öffne deine Adresse in Safari neu und lade die Seite',
     '   einmal komplett.',
-    '4. Teilen -> Zum Home-Bildschirm. Jetzt muss das rote',
-    '   Schallplatten-Icon erscheinen.',
+    '4. Teilen -> Zum Home-Bildschirm. Jetzt müssen das',
+    '   schwarze BS-Logo und der Name „BaSorg“ erscheinen.',
+    '   Die neuen Dateinamen mit "-v3" zwingen Safari, das',
+    '   Logo frisch zu laden statt das alte aus dem Cache.',
     ''
   ].join('\n');
 
@@ -3207,16 +3458,22 @@
       if(el) el.setAttribute('href', href);
     };
     setHref('manifestLink', 'manifest.webmanifest');
-    setHref('appleTouchIcon', 'apple-touch-icon-v2.png');
-    setHref('favicon32Link', 'favicon-32-v2.png');
-    setHref('faviconLink', 'icon-192-v2.png');
-    setHref('shortcutIconLink', 'favicon.ico');
+    setHref('appleTouchIcon', 'apple-touch-icon-v3.png');
+    setHref('favicon32Link', 'favicon-32-v3.png');
+    setHref('faviconLink', 'icon-192-v3.png');
+    setHref('shortcutIconLink', 'favicon-v3.ico');
     if(!q('meta[name="basorg-deployment"]')){
       var meta = document.createElement('meta');
       meta.setAttribute('name', 'basorg-deployment');
       meta.setAttribute('content', 'github-pages');
       head.appendChild(meta);
     }
+    /* BS-Logo-Bilder liegen auf GitHub Pages neben der index.html,
+       nicht unter assets/ – Pfade im Paket entsprechend umschreiben. */
+    Array.prototype.forEach.call(clone.querySelectorAll('.bs-logo-img'), function(img){
+      var src = img.getAttribute('src') || '';
+      img.setAttribute('src', src.replace(/^assets\//, ''));
+    });
     var resetText = function(id, text){
       var el = q('#' + id);
       if(el) el.textContent = text;
@@ -3290,6 +3547,15 @@
     });
     var help = q('#githubHelp');
     if(help) help.removeAttribute('open');
+    var carplayHelp = q('#carplayHelp');
+    if(carplayHelp) carplayHelp.removeAttribute('open');
+    var resumeBanner = q('#resumeBanner');
+    if(resumeBanner) resumeBanner.hidden = true;
+    resetText('resumeTitle', 'Weiter hören');
+    resetText('resumeDetail', 'Dein letzter Titel wird fortgesetzt.');
+    resetText('resumeBtnText', 'Weiter hören');
+    var titleEl = q('title');
+    if(titleEl) titleEl.textContent = APP_TITLE;
     var settingsBackdrop = q('#settingsBackdrop');
     if(settingsBackdrop) settingsBackdrop.hidden = true;
     var menuBtn = q('#menuBtn');
@@ -3341,39 +3607,43 @@
   }
 
   function drawIconBlob(size, maskable){
+    /* Ersatz, falls eine Icon-Datei nicht geladen werden kann:
+       zeichnet das BS-Logo (schwarz, B weiß, S rot, Play-Dreieck). */
     return new Promise(function(resolve){
       var canvas = document.createElement('canvas');
       canvas.width = size; canvas.height = size;
       var ctx = canvas.getContext('2d');
       var grad = ctx.createLinearGradient(0, 0, 0, size);
-      grad.addColorStop(0, '#f0442e');
-      grad.addColorStop(1, '#b2160e');
+      grad.addColorStop(0, '#1a1a20');
+      grad.addColorStop(1, '#08080b');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
-      var c = size / 2;
-      var R = size * 0.355 * (maskable ? 0.8 : 1);
-      ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2);
-      ctx.fillStyle = '#17171c'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.16)';
-      ctx.lineWidth = Math.max(1, size / 256);
-      for(var i = 0; i < 6; i++){
-        ctx.beginPath();
-        ctx.arc(c, c, R * (0.9 - i * 0.09), 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      var lr = R * 0.4;
-      ctx.beginPath(); ctx.arc(c, c, lr, 0, Math.PI * 2);
-      ctx.fillStyle = '#e63e2e'; ctx.fill();
+      var glow = ctx.createRadialGradient(size*0.85, size*0.85, 0, size*0.85, size*0.85, size*0.75);
+      glow.addColorStop(0, 'rgba(230,62,46,.32)');
+      glow.addColorStop(1, 'rgba(230,62,46,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+      var k = maskable ? 0.78 : 1;
+      var fs = size * 0.52 * k;
+      ctx.font = 'italic 900 ' + fs + 'px -apple-system, "SF Pro Display", Helvetica, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      var bw = ctx.measureText('B').width;
+      var sw = ctx.measureText('S').width;
+      var overlap = size * 0.035 * k;
+      var x = (size - (bw + sw - overlap)) / 2;
+      var y = size * 0.455;
       ctx.fillStyle = '#ffffff';
-      var u = lr / 100;
+      ctx.fillText('B', x, y);
+      ctx.fillStyle = '#e63e2e';
+      ctx.fillText('S', x + bw - overlap, y);
+      var px = size * (0.5 + (0.775 - 0.5) * k), py = size * (0.5 + (0.745 - 0.5) * k);
+      var pw = size * 0.115 * k, ph = size * 0.135 * k;
       ctx.beginPath();
-      ctx.moveTo(c - 8*u, c - 52*u); ctx.lineTo(c + 44*u, c - 64*u);
-      ctx.lineTo(c + 44*u, c - 40*u); ctx.lineTo(c - 8*u, c - 28*u);
-      ctx.closePath(); ctx.fill();
-      ctx.fillRect(c - 16*u, c - 52*u, 8*u, 86*u);
-      ctx.fillRect(c + 36*u, c - 64*u, 8*u, 86*u);
-      ctx.beginPath(); ctx.ellipse(c - 26*u, c + 35*u, 20*u, 15*u, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(c + 26*u, c + 23*u, 20*u, 15*u, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, py + ph);
+      ctx.lineTo(px + pw, py + ph / 2);
+      ctx.closePath();
+      ctx.fill();
       if(canvas.toBlob) canvas.toBlob(resolve, 'image/png');
       else resolve(null);
     });
@@ -3384,7 +3654,7 @@
       .then(function(res){ if(!res.ok) throw new Error('Icon fehlt'); return res.blob(); })
       .catch(function(){ return drawIconBlob(size, maskable); });
   }
-  /* PNG in einen ICO-Container verpacken (Fallback für favicon.ico) */
+  /* PNG in einen ICO-Container verpacken (Fallback für favicon-v3.ico) */
   function wrapPngAsIco(png, size){
     var out = new Uint8Array(6 + 16 + png.length);
     var view = new DataView(out.buffer);
@@ -3474,11 +3744,11 @@
     if(label) label.textContent = ' Paket wird erstellt …';
     var enc = new TextEncoder();
     var iconSpecs = [
-      ['icon-192-v2.png', 192, false],
-      ['icon-512-v2.png', 512, false],
-      ['icon-maskable-512-v2.png', 512, true],
-      ['apple-touch-icon-v2.png', 180, false],
-      ['favicon-32-v2.png', 32, false]
+      ['icon-192-v3.png', 192, false],
+      ['icon-512-v3.png', 512, false],
+      ['icon-maskable-512-v3.png', 512, true],
+      ['apple-touch-icon-v3.png', 180, false],
+      ['favicon-32-v3.png', 32, false]
     ];
     var iconsPromise = Promise.all(iconSpecs.map(function(spec){
       return fetchIcon(spec[0], spec[1], spec[2]).then(function(blob){
@@ -3487,14 +3757,14 @@
         return {name:spec[0], data:new Uint8Array(buf)};
       });
     }));
-    var icoPromise = fetch((isGithubBuild ? '' : 'assets/') + 'favicon.ico')
+    var icoPromise = fetch((isGithubBuild ? '' : 'assets/') + 'favicon-v3.ico')
       .then(function(res){ if(!res.ok) throw new Error('Icon fehlt'); return res.arrayBuffer(); })
-      .then(function(buf){ return {name:'favicon.ico', data:new Uint8Array(buf)}; })
+      .then(function(buf){ return {name:'favicon-v3.ico', data:new Uint8Array(buf)}; })
       .catch(function(){
         return drawIconBlob(48, false).then(function(blob){
           return blob.arrayBuffer();
         }).then(function(buf){
-          return {name:'favicon.ico', data:wrapPngAsIco(new Uint8Array(buf), 48)};
+          return {name:'favicon-v3.ico', data:wrapPngAsIco(new Uint8Array(buf), 48)};
         });
       });
     Promise.all([iconsPromise, icoPromise]).then(function(parts){
@@ -3509,7 +3779,7 @@
       var url = URL.createObjectURL(zip);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'basorg-player-github-pages.zip';
+      a.download = 'basorg-' + APP_VERSION + '-github-pages.zip';
       document.body.appendChild(a);
       a.click();
       a.remove();

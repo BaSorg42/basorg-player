@@ -1,8 +1,8 @@
-/* BaSorg Player v11 – Offline-Service-Worker für GitHub Pages */
-var CACHE = 'basorg-player-v11';
+/* BaSorg v13 – Offline-Service-Worker für GitHub Pages */
+var CACHE = 'basorg-player-v13';
 var CORE = ['./', './index.html', './manifest.webmanifest',
-  './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512-v2.png',
-  './apple-touch-icon-v2.png', './favicon-32-v2.png', './favicon.ico'];
+  './icon-192-v3.png', './icon-512-v3.png', './icon-maskable-512-v3.png',
+  './apple-touch-icon-v3.png', './favicon-32-v3.png', './favicon-v3.ico'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); })
     .then(function(){ return self.skipWaiting(); }));
