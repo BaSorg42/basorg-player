@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v15</title>
+<title>BaSorg v16</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -425,10 +425,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v15 -> v16 -> v17 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v16 -> v17 -> v18 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v15</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v16</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -600,7 +600,7 @@
     <p class="pwa-note">Deine MP3s bleiben auf deinem iPhone und werden nirgendwo hochgeladen. Beim Wählen eines Hauptordners zeigt der Player erst nur die Ordner darin – kopiert wird erst ein Ordner, den du öffnest und lädst. Geladene Ordner sind offline verfügbar und lassen sich im Ordner wieder löschen („Ordnerdaten löschen“); nicht geladene Ordner bleiben als Übersicht erhalten, zum Laden wählst du den Hauptordner nach einem Neustart einfach noch einmal aus. Mit „Alle entfernen“ löschst du alle Kopien und die Ordnerübersicht; deine Original-MP3s bleiben unberührt.</p>
     <details id="carplayHelp">
       <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
-      <p class="pwa-note"><strong>Was CarPlay zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Korrekturwert“</strong> (zum Beispiel „Dezember · +3,2 dB“ – der echte Ordnername und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover –, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
+      <p class="pwa-note"><strong>Was CarPlay zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit schwarzem Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
       <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl, mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Weg A – empfohlen: „App öffnen → BaSorg“</strong> (öffnet die echte Home-Bildschirm-App mit deinen MP3s). Einmalig in der iPhone-App „Kurzbefehle“ einrichten:</p>
       <ol>
@@ -629,7 +629,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v15 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v15: In CarPlay und auf dem Sperrbildschirm stehen jetzt die Tasten für vorherigen/nächsten Titel statt der 10-Sekunden-Tasten, die Zeile unter dem Künstler zeigt „Monatsordner · Korrekturwert“ (z. B. „Dezember · +3,2 dB“), und nach Telefonat oder Mikrofon versucht der Player die Wiedergabe von selbst fortzusetzen. Der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf aus v14 bleibt.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v16 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v16: Die Zeile unter dem Künstler in CarPlay und auf dem Sperrbildschirm zeigt jetzt „Monatsordner · Titelnummer · Korrekturwert“ (z. B. „November · 2 von 37 · −7,4 dB“), und unten im Cover steht ein schwarzer Balken mit BS-Logo und aktuellem Datum – auch beim Ersatzcover ohne eigenes Bild. Aus v15 bleiben die Tasten für vorherigen/nächsten Titel statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -1437,14 +1437,30 @@
     if(t.gainDb < 0) return volumeLocked ? 0 : t.gainDb;
     return 0;
   }
+  /* Titelnummer im Ordner des Titels („2 von 37“): gezählt unter den
+     geladenen Titeln desselben Ordners, in Abspielreihenfolge. */
+  function folderPositionOf(t){
+    if(!t) return null;
+    var mine = folderPartsOf(t).join('/');
+    var pos = 0, total = 0;
+    for(var i = 0; i < tracks.length; i++){
+      if(folderPartsOf(tracks[i]).join('/') !== mine) continue;
+      total++;
+      if(tracks[i].id === t.id) pos = total;
+    }
+    return total ? {pos: pos || 1, total: total} : null;
+  }
   /* Zeile unter dem Künstler in CarPlay/Sperrbildschirm (Album-Feld):
-     „Dezember · +3,2 dB“ – Monatsordner und angewandter Korrekturwert,
-     kein Album, kein Datum. Vor der Vermessung steht nur der Ordner,
-     danach wird die Zeile mit dem Wert neu übergeben. */
+     „November · 2 von 37 · −7,4 dB“ – Monatsordner, Titelnummer im
+     Ordner und angewandter Korrekturwert, kein Album. Vor der
+     Vermessung fehlt nur der dB-Wert, danach wird die Zeile mit dem
+     Wert neu übergeben. Bei jedem Titelwechsel neu aufgebaut. */
   function carplayAlbumLine(t){
     var folder = folderLabelOf(t) || 'BaSorg';
+    var p = folderPositionOf(t);
+    var line = folder + (p ? ' · ' + p.pos + ' von ' + p.total : '');
     var g = appliedGainDb(t);
-    return g == null ? folder : folder + ' · ' + fmtDbSigned(g);
+    return g == null ? line : line + ' · ' + fmtDbSigned(g);
   }
   /* Web-Audio-Kette NUR für den Boost-Modus. Niemals im Standard-Modus
      aufrufen: iOS friert den AudioContext bei gesperrtem Display ein. */
@@ -2347,6 +2363,95 @@
       {src:abs('apple-touch-icon-v3.png'), sizes:'180x180', type:'image/png'}
     ];
   }
+  /* Cover für CarPlay/Sperrbildschirm mit schwarzem Balken unten
+     (Cover A): BS-Logo links, aktuelles Datum TT.MM.JJJJ daneben.
+     Per Canvas auf das echte Cover gelegt – oder auf das
+     BS-Ersatzcover, wenn die MP3 kein Cover hat. Das Datum wird bei
+     jedem Titelwechsel und nach Mitternacht frisch erzeugt; schlägt
+     Canvas fehl, bleibt das Original-Cover stehen. */
+  var datedArtwork = {key:'', url:'', pendingKey:''};
+  var datedArtworkSeq = 0;
+  function todayLabel(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
+  }
+  function artworkKeyOf(t){
+    return (t ? (t.uid || t.id) : '') + '|' +
+      (t && t.coverUrl ? t.coverUrl : 'logo') + '|' + todayLabel();
+  }
+  function logoArtworkSrc(){
+    var base = isGithubBuild ? '' : 'assets/';
+    try{ return new URL(base + 'icon-512-v3.png', document.baseURI).href; }
+    catch(e){ return base + 'icon-512-v3.png'; }
+  }
+  function loadArtworkImage(src){
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      img.onload = function(){ resolve(img); };
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+  function buildDatedArtwork(t){
+    var size = 512, barH = 72;
+    var coverSrc = (t && t.coverUrl) ? t.coverUrl : logoArtworkSrc();
+    return Promise.all([loadArtworkImage(coverSrc), loadArtworkImage(logoArtworkSrc())])
+      .then(function(imgs){
+        var cover = imgs[0], logo = imgs[1];
+        var canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        var ctx = canvas.getContext('2d');
+        if(!ctx || !canvas.toBlob) throw new Error('canvas unavailable');
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, size, size);
+        /* Cover quadratisch füllen (Mitte), Balken unten darüber. */
+        var scale = Math.max(size / cover.naturalWidth, size / cover.naturalHeight);
+        var w = cover.naturalWidth * scale, h = cover.naturalHeight * scale;
+        ctx.drawImage(cover, (size - w) / 2, (size - h) / 2, w, h);
+        ctx.fillStyle = 'rgba(0,0,0,0.92)';
+        ctx.fillRect(0, size - barH, size, barH);
+        var logoSize = barH - 16;
+        ctx.drawImage(logo, 14, size - barH + 8, logoSize, logoSize);
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 34px -apple-system, "Helvetica Neue", Arial, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(todayLabel(), 14 + logoSize + 16, size - barH / 2 + 1);
+        return new Promise(function(resolve, reject){
+          canvas.toBlob(function(blob){
+            if(blob) resolve(URL.createObjectURL(blob));
+            else reject(new Error('toBlob failed'));
+          }, 'image/jpeg', 0.9);
+        });
+      });
+  }
+  /* Liefert sofort das passende Artwork: fertiges Datums-Cover, wenn
+     vorhanden; sonst erst das Original-Cover, während das
+     Datums-Cover im Hintergrund gebaut und danach neu übergeben
+     wird. Alte Blob-URLs werden nach dem Wechsel freigegeben. */
+  function artworkForSession(t){
+    var key = artworkKeyOf(t);
+    if(datedArtwork.key === key && datedArtwork.url){
+      return [{src:datedArtwork.url, sizes:'512x512', type:'image/jpeg'}]
+        .concat(fallbackArtwork());
+    }
+    if(datedArtwork.pendingKey !== key){
+      datedArtwork.pendingKey = key;
+      var seq = ++datedArtworkSeq;
+      buildDatedArtwork(t).then(function(url){
+        if(seq !== datedArtworkSeq){ URL.revokeObjectURL(url); return; }
+        var old = datedArtwork.url;
+        datedArtwork = {key:key, url:url, pendingKey:''};
+        var cur = current();
+        if(cur && artworkKeyOf(cur) === key) updateMediaSessionMetadata(cur);
+        if(old && old !== url) URL.revokeObjectURL(old);
+      }).catch(function(){
+        if(datedArtwork.pendingKey === key) datedArtwork.pendingKey = '';
+        /* Canvas fehlgeschlagen: Original-Cover bleibt stehen. */
+      });
+    }
+    return artworkOf(t);
+  }
   function artworkOf(t){
     if(t && t.coverUrl){
       var type = (t.coverBlob && t.coverBlob.type) || 'image/jpeg';
@@ -2378,7 +2483,7 @@
           title: d.title,
           artist: d.artist,
           album: carplayAlbumLine(t),
-          artwork: artworkOf(t)
+          artwork: artworkForSession(t)
         });
         navigator.mediaSession.playbackState =
           (!audio.paused && !audio.ended) ? 'playing' : 'paused';
@@ -2389,6 +2494,16 @@
     }catch(e){}
     updateMediaSessionPosition(true);
   }
+  /* Datumswechsel (Mitternacht): Cover-Balken mit neuem Datum neu
+     erzeugen, auch wenn derselbe Titel weiterläuft. */
+  var artworkDateSeen = todayLabel();
+  setInterval(function(){
+    var now = todayLabel();
+    if(now === artworkDateSeen) return;
+    artworkDateSeen = now;
+    var cur = current();
+    if(cur) updateMediaSessionMetadata(cur);
+  }, 30000);
   var lastPositionUpdate = 0;
   function updateMediaSessionPosition(force){
     if(!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
@@ -3729,9 +3844,11 @@
     '  sie doch stoppt, öffne den Player einmal in Safari statt',
     '  nur über das Home-Bildschirm-Symbol und teste dort.',
     '- CarPlay „Jetzt läuft“ zeigt Titel, Künstler und',
-    '  darunter „Monatsordner · Korrekturwert“, zum Beispiel',
-    '  „Dezember · +3,2 dB“ (ohne Korrektur „±0,0 dB“), dazu',
-    '  Cover oder schwarzes BS-Logo als Cover, Fortschritt',
+    '  darunter „Monatsordner · Titelnummer · Korrekturwert“,',
+    '  zum Beispiel „November · 2 von 37 · −7,4 dB“ (ohne',
+    '  Korrektur „±0,0 dB“), dazu Cover oder schwarzes BS-Logo',
+    '  als Cover, unten mit schwarzem Balken mit BS-Logo und',
+    '  aktuellem Datum, Fortschritt',
     '  und die Tasten für vorherigen/nächsten Titel statt',
     '  der 10-Sekunden-Tasten. Nach Telefonat oder Mikrofon',
     '  versucht der Player, von selbst weiterzuspielen.',
@@ -3779,13 +3896,14 @@
     '  favicon-v3.ico bleiben gleich wie in v13 und werden',
     '  einfach mit ersetzt. Nur falls im Repository noch',
     '  alte Icon-Dateien mit "-v2" im Namen oder eine alte',
-    '  favicon.ico liegen, lösche diese. Neu in v15:',
-    '  Titel-Tasten statt 10-Sekunden-Tasten in CarPlay,',
-    '  Zeile „Monatsordner · Korrekturwert“ (z. B.',
-    '  „Dezember · +3,2 dB“) und automatischer Neustart-',
-    '  Versuch nach Telefonat oder Mikrofon. Der Start',
-    '  beim letzten Ordner/Titel mit „Weiter hören“ aus',
-    '  v14 bleibt.',
+    '  favicon.ico liegen, lösche diese. Neu in v16:',
+    '  Zeile „Monatsordner · Titelnummer · Korrekturwert“',
+    '  (z. B. „November · 2 von 37 · −7,4 dB“) und schwarzer',
+    '  Balken mit BS-Logo und aktuellem Datum unten im Cover.',
+    '  Aus v15 bleiben Titel-Tasten statt 10-Sekunden-Tasten',
+    '  in CarPlay und automatischer Neustart-Versuch nach',
+    '  Telefonat oder Mikrofon, aus v14 der Start beim',
+    '  letzten Ordner/Titel mit „Weiter hören“.',
     '',
     'Zeigt der Home-Bildschirm noch das alte Icon?',
     'Safari speichert das Icon im Zwischenspeicher und',
