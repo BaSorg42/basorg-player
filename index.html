@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v14</title>
+<title>BaSorg v15</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -416,6 +416,7 @@
     font-size:14.5px;padding:0 13px}
   .carplay-url-row .add-btn{min-height:50px}
 </style>
+<meta name="basorg-deployment" content="github-pages" />
 </head>
 <body>
 <div class="wrap">
@@ -424,10 +425,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v14 -> v15 -> v16 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v15 -> v16 -> v17 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v14</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v15</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -599,8 +600,8 @@
     <p class="pwa-note">Deine MP3s bleiben auf deinem iPhone und werden nirgendwo hochgeladen. Beim Wählen eines Hauptordners zeigt der Player erst nur die Ordner darin – kopiert wird erst ein Ordner, den du öffnest und lädst. Geladene Ordner sind offline verfügbar und lassen sich im Ordner wieder löschen („Ordnerdaten löschen“); nicht geladene Ordner bleiben als Übersicht erhalten, zum Laden wählst du den Hauptordner nach einem Neustart einfach noch einmal aus. Mit „Alle entfernen“ löschst du alle Kopien und die Ordnerübersicht; deine Original-MP3s bleiben unberührt.</p>
     <details id="carplayHelp">
       <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
-      <p class="pwa-note"><strong>Was CarPlay zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel, Künstler, Album (fehlt das Album in der MP3, steht dort dein Ordner- bzw. Monatsname), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover –, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause, nächster und vorheriger Titel. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
-      <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist in v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl, mit großem „Weiter hören“-Knopf.</p>
+      <p class="pwa-note"><strong>Was CarPlay zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Korrekturwert“</strong> (zum Beispiel „Dezember · +3,2 dB“ – der echte Ordnername und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover –, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
+      <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl, mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Weg A – empfohlen: „App öffnen → BaSorg“</strong> (öffnet die echte Home-Bildschirm-App mit deinen MP3s). Einmalig in der iPhone-App „Kurzbefehle“ einrichten:</p>
       <ol>
         <li>Öffne <strong>Kurzbefehle</strong>, tippe unten auf <strong>Automation</strong>, dann oben auf <strong>+</strong>.</li>
@@ -628,7 +629,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v14 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v14: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel (großer „Weiter hören“-Knopf, kein neu einfügen), und die Kurzbefehle-Anleitung oben erklärt „App öffnen → BaSorg“ als ersten Weg.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v15 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v15: In CarPlay und auf dem Sperrbildschirm stehen jetzt die Tasten für vorherigen/nächsten Titel statt der 10-Sekunden-Tasten, die Zeile unter dem Künstler zeigt „Monatsordner · Korrekturwert“ (z. B. „Dezember · +3,2 dB“), und nach Telefonat oder Mikrofon versucht der Player die Wiedergabe von selbst fortzusetzen. Der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf aus v14 bleibt.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -687,6 +688,15 @@
      Jeder Titel wird vermessen (durchschnittliche Lautstärke + Spitzen). */
   var normMode = 'background';
   var volumeLocked = false;   // iOS lässt audio.volume per JS oft nicht zu
+  /* Unterbrechung (Telefonat/Mikrofon): wantsPlayback merkt sich, ob die
+     Musik laufen SOLL. Nur eine Pause des Nutzers (Knopf, Sperrbildschirm,
+     CarPlay) setzt das zurück – pausiert iOS von selbst, versucht der
+     Player die Wiedergabe automatisch fortzusetzen, statt zu hängen. */
+  var wantsPlayback = false;
+  var recoveryTimer = null, recoveryDelay = 800, recoveryAttempts = 0;
+  var lastRecoveryAttempt = 0, suppressPauseRecovery = false;
+  var lastProgressAt = 0, lastKnownTime = -1, stallCount = 0, hardReloads = 0;
+  var audioSessionWatched = false;
   var actx = null, sourceNode = null, gainNode = null, analyserNode = null, compNode = null;
   var analysisQueue = [], analysisBusy = false;
   var toastTimer = null;
@@ -843,7 +853,17 @@
      „Jetzt läuft“), kein kurzer Ton. Wo die API fehlt, passiert nichts. */
   function declarePlaybackAudioSession(){
     try{
-      if(navigator.audioSession) navigator.audioSession.type = 'playback';
+      if(navigator.audioSession){
+        navigator.audioSession.type = 'playback';
+        /* Wo iOS den Sitzungszustand meldet (Telefonat/Mikrofon =
+           Unterbrechung): danach Wiedergabe + CarPlay neu anmelden. */
+        if(!audioSessionWatched && navigator.audioSession.addEventListener){
+          audioSessionWatched = true;
+          navigator.audioSession.addEventListener('statechange', function(){
+            if(wantsPlayback && audio.paused) wakePlaybackRecovery();
+          });
+        }
+      }
     }catch(e){}
   }
 
@@ -1297,6 +1317,7 @@
     importJob = null;
     folderDeleteArmed = '';
     if(wasCurrent){
+      wantsPlayback = false; clearRecoveryTimer();
       audio.pause(); audio.removeAttribute('src');
       if(audio.dataset) delete audio.dataset.uid;
       currentId = null;
@@ -1398,11 +1419,40 @@
     if(!db) return '0 dB';
     return (db>0?'+':'−') + Math.abs(db).toFixed(1).replace('.',',') + ' dB';
   }
+  /* CarPlay-Zeile immer mit Vorzeichen und Komma: „+3,2 dB“, „−2,5 dB“,
+     ohne Korrektur „±0,0 dB“. */
+  function fmtDbSigned(db){
+    var r = Math.round(db*10)/10;
+    if(r === 0) return '±0,0 dB';
+    return (r>0?'+':'−') + Math.abs(r).toFixed(1).replace('.',',') + ' dB';
+  }
+  /* Der WIRKLICH angewandte Korrekturwert (nicht nur der vermessene):
+     Boost wendet alles an, der Hintergrund-Ausgleich senkt nur ab
+     (Anhebung gibt es dort nicht, und lässt iOS die Absenkung nicht zu,
+     ist der angewandte Wert 0), aus = 0. Noch nicht vermessen = null. */
+  function appliedGainDb(t){
+    if(!t || t.gainDb == null) return null;
+    if(normMode === 'off') return 0;
+    if(normMode === 'boost') return t.gainDb;
+    if(t.gainDb < 0) return volumeLocked ? 0 : t.gainDb;
+    return 0;
+  }
+  /* Zeile unter dem Künstler in CarPlay/Sperrbildschirm (Album-Feld):
+     „Dezember · +3,2 dB“ – Monatsordner und angewandter Korrekturwert,
+     kein Album, kein Datum. Vor der Vermessung steht nur der Ordner,
+     danach wird die Zeile mit dem Wert neu übergeben. */
+  function carplayAlbumLine(t){
+    var folder = folderLabelOf(t) || 'BaSorg';
+    var g = appliedGainDb(t);
+    return g == null ? folder : folder + ' · ' + fmtDbSigned(g);
+  }
   /* Web-Audio-Kette NUR für den Boost-Modus. Niemals im Standard-Modus
      aufrufen: iOS friert den AudioContext bei gesperrtem Display ein. */
   function ensureGraph(){
     if(sourceNode){
-      if(actx && actx.state==='suspended') actx.resume();
+      if(actx && actx.state!=='running'){
+        try{ var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){}); }catch(e){}
+      }
       return true;
     }
     try{
@@ -1423,7 +1473,12 @@
       gainNode.connect(analyserNode);
       analyserNode.connect(compNode);
       compNode.connect(actx.destination);
-      if(actx.state==='suspended') actx.resume();
+      if(actx.addEventListener) actx.addEventListener('statechange', function(){
+        if(!wantsPlayback) return;
+        if(actx && actx.state !== 'running') schedulePlaybackRecovery();
+        else if(audio.paused) attemptPlaybackRecovery();
+      });
+      if(actx.state==='suspended' || actx.state==='interrupted') actx.resume();
       try{ audio.volume = 1; }catch(e){}
       applyGain(current(), true);
       return true;
@@ -1582,7 +1637,11 @@
       track.analyzing = false;
       analysisBusy = false;
       if(tracks.indexOf(track)!==-1){
-        if(track.id===currentId){ applyGain(track); }
+        if(track.id===currentId){
+          applyGain(track);
+          /* Korrekturwert steht jetzt fest: CarPlay-Zeile neu übergeben. */
+          updateMediaSessionMetadata(track);
+        }
         updateTrackRow(track);
         updateNormUI();
         saveTrackMeta(track);
@@ -1646,9 +1705,11 @@
     var delta = Math.max(-0.8, Math.min(0.8, err*0.2));
     var next = Math.max(-8, Math.min(12, (t.gainDb||0) + delta));
     if(Math.abs(next-(t.gainDb||0)) < 0.05) return;
+    var shownBefore = Math.round((t.gainDb||0)*10);
     t.gainDb = Math.round(next*10)/10;
     applyGain(t);
     updateNormUI();
+    if(Math.round(t.gainDb*10) !== shownBefore) updateMediaSessionMetadata(t);
   }, 700);
   /* Boost verlassen = wieder direkte Wiedergabe ohne Web-Audio-Umweg.
      Ein Element, das einmal an einer MediaElementSource hing, kommt davon
@@ -1667,10 +1728,14 @@
     if(t && t.url){ fresh.src = t.url; if(fresh.dataset) fresh.dataset.uid = t.uid; }
     else if(old.src) fresh.src = old.src;
     fresh.playbackRate = speeds[speedIdx];
-    old.pause();
     if(old.parentNode) old.parentNode.replaceChild(fresh, old);
     audio = fresh;
     attachAudio(fresh);
+    /* Erst nach dem Tausch pausieren: die Pause des alten Elements darf
+       nicht als Unterbrechung (Telefonat) missverstanden werden. */
+    suppressPauseRecovery = true;
+    old.pause();
+    suppressPauseRecovery = false;
     sourceNode = null; gainNode = null; analyserNode = null; compNode = null;
     if(actx){ try{ actx.close(); }catch(e){} actx = null; }
     if(pos>0){
@@ -1683,7 +1748,7 @@
     }
     if(wasPlaying){
       var p = fresh.play();
-      if(p && p.catch) p.catch(function(){});
+      if(p && p.catch) p.catch(function(){ schedulePlaybackRecovery(); });
     }
   }
 
@@ -2246,9 +2311,8 @@
   /* ---------- Media Session: Sperrbildschirm + CarPlay „Jetzt läuft“ ----------
      Metadaten, Abspielzustand und Position kommen immer aus dem einen
      <audio>-Element; die Handler steuern genau dieses Element. */
-  /* Album-Ersatz für CarPlay/Sperrbildschirm: fehlt das Album in der
-     MP3, steht dort der Ordner- bzw. Monatsname (z. B. „Dezember“),
-     damit die Zeile nie leer bleibt. */
+  /* Ordnername für die CarPlay-Zeile: der Monatsordner des Titels
+     (z. B. „Dezember“), ohne Hauptordner davor. */
   function folderLabelOf(t){
     var parts = folderPartsOf(t);
     if(!parts.length) return '';
@@ -2303,6 +2367,9 @@
     } else {
       document.title = APP_TITLE;
     }
+    /* Handler bei jedem Titelwechsel/Resume neu anmelden – nach einer
+       Unterbrechung (Telefonat/Mikrofon) verliert iOS sie sonst. */
+    setupMediaSession();
     if(!('mediaSession' in navigator)) return;
     try{
       if(t){
@@ -2310,7 +2377,7 @@
         navigator.mediaSession.metadata = new MediaMetadata({
           title: d.title,
           artist: d.artist,
-          album: t.album || folderLabelOf(t) || 'BaSorg',
+          album: carplayAlbumLine(t),
           artwork: artworkOf(t)
         });
         navigator.mediaSession.playbackState =
@@ -2351,8 +2418,10 @@
       try{ ms.setActionHandler(action, handler); }catch(e){}
     };
     set('play', function(){ play(); });
-    set('pause', function(){ audio.pause(); });
-    set('stop', function(){ audio.pause(); });
+    /* Pause über CarPlay/Sperrbildschirm ist eine Nutzer-Pause:
+       die Wiederaufnahme darf sie nie überstimmen. */
+    set('pause', function(){ pauseByUser(); });
+    set('stop', function(){ pauseByUser(); });
     set('nexttrack', function(){ step(1, false); });
     set('previoustrack', function(){
       if(audio.currentTime > 3){ audio.currentTime = 0; updateMediaSessionPosition(true); }
@@ -2364,17 +2433,13 @@
         updateMediaSessionPosition(true);
       }
     });
-    set('seekbackward', function(d){
-      var by = (d && d.seekOffset) || 10;
-      audio.currentTime = Math.max(0, (audio.currentTime || 0) - by);
-      updateMediaSessionPosition(true);
-    });
-    set('seekforward', function(d){
-      var by = (d && d.seekOffset) || 10;
-      var end = isFinite(audio.duration) ? audio.duration : (audio.currentTime || 0) + by;
-      audio.currentTime = Math.min(end, (audio.currentTime || 0) + by);
-      updateMediaSessionPosition(true);
-    });
+    /* KEINE seekbackward/seekforward-Handler: Sobald iOS Spulen
+       angeboten bekommt, zeigt CarPlay ±10-Sekunden-Tasten statt der
+       Titel-Tasten. Ausdrücklich auf null setzen, damit auch ein
+       früher registrierter Handler sicher weg ist. Spulen geht weiter
+       über den Fortschrittsbalken (seekto) und im Player selbst. */
+    set('seekbackward', null);
+    set('seekforward', null);
   }
   function setPlayingUI(playing){
     document.body.classList.toggle('playing', playing);
@@ -2389,6 +2454,144 @@
     }
     updateMediaSessionPosition(true);
   }
+
+  /* ---------- Unterbrechung: Telefonat / Mikrofon ----------
+     iOS pausiert die Web-App beim Telefonieren oder wenn das Mikrofon
+     einer anderen App läuft – und startet sie danach oft nicht mehr,
+     bis das Handy neu gestartet wird. Darum: War die Musik gewollt an
+     (wantsPlayback) und pausiert das Element von selbst, wird die
+     Wiedergabe mit wachsendem Abstand erneut versucht, die Ton-Sitzung
+     neu erklärt, ein vorhandener AudioContext (Boost) fortgesetzt und
+     Media-Session-Metadaten/Handler/Status neu angemeldet. Eine Pause
+     des Nutzers setzt wantsPlayback zurück und wird nie überstimmt. */
+  function clearRecoveryTimer(){
+    if(recoveryTimer){ clearTimeout(recoveryTimer); recoveryTimer = null; }
+  }
+  function resetRecovery(){ recoveryDelay = 800; recoveryAttempts = 0; }
+  function pauseByUser(){
+    wantsPlayback = false;
+    clearRecoveryTimer();
+    resetRecovery();
+    audio.pause();
+  }
+  function recoveryReady(){
+    var t = current();
+    return !!(wantsPlayback && t && !audio.ended && audio.src &&
+      audio.dataset && audio.dataset.uid === t.uid);
+  }
+  function schedulePlaybackRecovery(){
+    if(recoveryTimer || !recoveryReady() || !audio.paused) return;
+    if(recoveryAttempts >= 40){
+      /* Lange genug versucht (z. B. sehr langes Telefonat): großer
+         „Weiter hören“-Knopf als ehrlicher Ausweg statt Endlos-Schleife.
+         Beim Zurückkommen in die App wird erneut versucht. */
+      showResumeBanner();
+      return;
+    }
+    var delay = recoveryDelay;
+    recoveryDelay = Math.min(30000, Math.max(1600, recoveryDelay * 2));
+    recoveryTimer = setTimeout(function(){
+      recoveryTimer = null;
+      attemptPlaybackRecovery();
+    }, delay);
+  }
+  function attemptPlaybackRecovery(){
+    if(!recoveryReady() || !audio.paused) return;
+    var now = Date.now();
+    if(now - lastRecoveryAttempt < 1200){ schedulePlaybackRecovery(); return; }
+    lastRecoveryAttempt = now;
+    recoveryAttempts++;
+    declarePlaybackAudioSession();
+    if(actx && actx.state !== 'running'){
+      try{ var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){}); }catch(e){}
+    }
+    setupMediaSession();
+    updateMediaSessionMetadata(current());
+    applyGain(current());
+    var p;
+    try{ p = audio.play(); }
+    catch(e){ schedulePlaybackRecovery(); return; }
+    if(p && p.then) p.then(function(){
+      if(audio.paused) schedulePlaybackRecovery();
+    }).catch(function(){ schedulePlaybackRecovery(); });
+  }
+  /* Zurück in der App (Anzeige an, Fokus, Seitenwechsel): Sitzung,
+     Handler und Metadaten neu anmelden und – nur wenn die Musik
+     gewollt lief – sofort fortsetzen. */
+  function wakePlaybackRecovery(){
+    resetRecovery();
+    clearRecoveryTimer();
+    declarePlaybackAudioSession();
+    setupMediaSession();
+    if(current()) updateMediaSessionMetadata(current());
+    if(wantsPlayback && audio.paused && !audio.ended){
+      if(recoveryReady()) attemptPlaybackRecovery();
+      else if(current()) play();
+    }
+  }
+  /* Eingefrorene Ton-Sitzung: Element meldet „spielt“, die Zeit kommt
+     aber nicht voran (typisch nach Mikrofon-Einsatz). Erst sanft
+     Pause+Play, beim zweiten Mal die Datei an gleicher Stelle neu
+     laden – höchstens dreimal, dann ehrlich den Knopf zeigen. */
+  function nudgeStalledAudio(){
+    suppressPauseRecovery = true;
+    try{ audio.pause(); }catch(e){}
+    setTimeout(function(){
+      suppressPauseRecovery = false;
+      lastRecoveryAttempt = 0;
+      attemptPlaybackRecovery();
+    }, 350);
+  }
+  function reloadCurrentAudio(){
+    var t = current();
+    if(!t) return;
+    if(hardReloads >= 3){
+      wantsPlayback = false;
+      clearRecoveryTimer();
+      setPlayingUI(false);
+      showResumeBanner();
+      toast('Wiedergabe hängt – tippe auf „Weiter hören“');
+      return;
+    }
+    hardReloads++;
+    var pos = (isFinite(audio.currentTime) && audio.currentTime > 0)
+      ? audio.currentTime : (restorePosition || 0);
+    ensureFile(t).then(function(){
+      if(current() !== t || !wantsPlayback) return;
+      suppressPauseRecovery = true;
+      try{ audio.pause(); }catch(e){}
+      audio.src = t.url;
+      if(audio.dataset) audio.dataset.uid = t.uid;
+      var restore = function(){
+        audio.removeEventListener('loadedmetadata', restore);
+        try{
+          if(isFinite(audio.duration) && pos > 0 && pos < audio.duration - 1)
+            audio.currentTime = pos;
+        }catch(e){}
+        suppressPauseRecovery = false;
+        lastProgressAt = Date.now();
+        lastRecoveryAttempt = 0;
+        attemptPlaybackRecovery();
+      };
+      audio.addEventListener('loadedmetadata', restore);
+      try{ audio.load(); }
+      catch(e){ suppressPauseRecovery = false; schedulePlaybackRecovery(); }
+    }).catch(function(){ schedulePlaybackRecovery(); });
+  }
+  /* Watchdog: fängt Pausen ohne Ereignis und eingefrorene Wiedergabe.
+     Läuft die Musik normal oder hat der Nutzer pausiert, tut er nichts. */
+  setInterval(function(){
+    if(!wantsPlayback || !current() || audio.ended) return;
+    if(audio.paused){ schedulePlaybackRecovery(); return; }
+    if(lastProgressAt && Date.now() - lastProgressAt > 9000 &&
+       isFinite(audio.duration) && audio.duration > 0 &&
+       audio.currentTime < audio.duration - 1){
+      stallCount++;
+      lastProgressAt = Date.now();
+      if(stallCount >= 2) reloadCurrentAudio();
+      else nudgeStalledAudio();
+    }
+  }, 2500);
 
   /* ---------- Weiter hören (CarPlay-/Kurzbefehle-Start) ---------- */
   function showResumeBanner(){
@@ -2461,6 +2664,11 @@
     if(!t) return;
     var previous = current();
     currentId = id;
+    wantsPlayback = !!autoplay;
+    clearRecoveryTimer();
+    if(autoplay) resetRecovery();
+    stallCount = 0; hardReloads = 0;
+    lastProgressAt = Date.now(); lastKnownTime = -1;
     restorePosition = startAt || 0;
     lastLoadedFolder = browsingParts(t, commonRootName());
     if(previous && previous.id !== id && previous.stored && !isProtectedTrack(previous))
@@ -2497,6 +2705,8 @@
       return false;
     }).catch(function(){
       if(currentId === id){
+        wantsPlayback = false;
+        clearRecoveryTimer();
         toast('Dieser Titel konnte nicht geladen werden. Wähle den Ordner noch einmal aus.');
         setPlayingUI(false);
       }
@@ -2506,10 +2716,14 @@
     if(!current() && tracks.length){ selectTrack(tracks[0].id, true); return; }
     var t = current();
     if(t && (!audio.dataset || audio.dataset.uid !== t.uid)){
-      selectTrack(t.id, true);
+      selectTrack(t.id, true, restorePosition);
       return;
     }
+    wantsPlayback = true;
+    resetRecovery();
+    clearRecoveryTimer();
     declarePlaybackAudioSession();
+    setupMediaSession();
     /* Standard-Modus: direkt über das <audio>-Element, kein AudioContext –
        nur so läuft die Musik bei gesperrtem Display weiter. Die
        Web-Audio-Kette gibt es ausschließlich im Boost-Modus. */
@@ -2529,16 +2743,19 @@
     if(p && p.then){
       return p.then(function(){ hideResumeBanner(); return true; })
         .catch(function(){
-          /* iOS blockiert Ton ohne Tippen (z. B. Kurzbefehle-Start):
-             dann steht der große „Weiter hören“-Knopf bereit. */
+          /* iOS blockiert Ton ohne Tippen (z. B. Kurzbefehle-Start)
+             oder die Ton-Sitzung hängt nach Telefonat/Mikrofon:
+             großer „Weiter hören“-Knopf plus automatische
+             Wiederaufnahme-Versuche mit wachsendem Abstand. */
           showResumeBanner();
+          schedulePlaybackRecovery();
           return false;
         });
     }
     return Promise.resolve(true);
   }
   function togglePlay(){
-    if(audio.paused) play(); else audio.pause();
+    if(audio.paused) play(); else pauseByUser();
   }
   function step(dir, fromEnded){
     if(!tracks.length) return;
@@ -2551,7 +2768,10 @@
     }
     var next = idx + dir;
     if(next >= tracks.length){
-      if(fromEnded && repeatMode===0){ setPlayingUI(false); return; }
+      if(fromEnded && repeatMode===0){
+        wantsPlayback = false; clearRecoveryTimer();
+        setPlayingUI(false); return;
+      }
       next = 0;
     }
     if(next < 0) next = tracks.length-1;
@@ -2569,6 +2789,7 @@
     releaseTrackMemory(tracks[idx], false);
     tracks.splice(idx,1);
     if(wasCurrent){
+      wantsPlayback = false; clearRecoveryTimer();
       audio.pause(); audio.removeAttribute('src');
       if(audio.dataset) delete audio.dataset.uid;
       audio.load();
@@ -2653,6 +2874,7 @@
     listLimit = 80; folderDeleteArmed = '';
     clearStoredTracks();
     hidePanel();
+    wantsPlayback = false; clearRecoveryTimer();
     audio.pause(); audio.removeAttribute('src');
     if(audio.dataset) delete audio.dataset.uid;
     audio.load();
@@ -2750,6 +2972,8 @@
       toast('Ausgleich an – Musik läuft bei gesperrtem Display weiter');
     }
     updateNormUI();
+    /* Angewandter Korrekturwert hängt vom Modus ab: CarPlay-Zeile neu. */
+    updateMediaSessionMetadata(current());
     saveState(true);
   });
   els.speed.addEventListener('click', function(){
@@ -2777,17 +3001,39 @@
   function attachAudio(el){
     el.addEventListener('play', function(){
       if(el!==audio) return;
+      lastProgressAt = Date.now();
       setPlayingUI(true);
       saveState(true);
       hideResumeBanner();
       updateMediaSessionMetadata(current());
+    });
+    el.addEventListener('playing', function(){
+      if(el!==audio) return;
+      /* Läuft wieder: Wiederaufnahme-Zähler zurücksetzen. */
+      resetRecovery();
+      clearRecoveryTimer();
+      lastProgressAt = Date.now();
+      setPlayingUI(true);
+    });
+    ['waiting','stalled'].forEach(function(name){
+      el.addEventListener(name, function(){
+        if(el===audio && wantsPlayback && audio.paused) schedulePlaybackRecovery();
+      });
     });
     ['durationchange','ratechange','seeked','playing'].forEach(function(name){
       el.addEventListener(name, function(){
         if(el===audio) updateMediaSessionPosition(true);
       });
     });
-    el.addEventListener('pause', function(){ if(el===audio){ setPlayingUI(false); saveState(true); } });
+    el.addEventListener('pause', function(){
+      if(el!==audio) return;
+      setPlayingUI(false);
+      saveState(true);
+      /* Pause ohne Nutzer (Telefonat/Mikrofon): automatisch fortsetzen.
+         Nutzer-Pausen laufen über pauseByUser() und setzen
+         wantsPlayback vorher zurück – sie werden nie überstimmt. */
+      if(!suppressPauseRecovery) schedulePlaybackRecovery();
+    });
     el.addEventListener('loadedmetadata', function(){
       if(el!==audio) return;
       els.dur.textContent = fmt(el.duration);
@@ -2799,7 +3045,13 @@
       }
     });
     el.addEventListener('timeupdate', function(){
-      if(el!==audio || seeking || !isFinite(el.duration) || !el.duration) return;
+      if(el!==audio) return;
+      if(Math.abs(el.currentTime - lastKnownTime) > 0.4){
+        lastKnownTime = el.currentTime;
+        lastProgressAt = Date.now();
+        stallCount = 0; hardReloads = 0;
+      }
+      if(seeking || !isFinite(el.duration) || !el.duration) return;
       var pct = el.currentTime/el.duration*100;
       els.seek.value = Math.round(pct*10);
       setSeekFill(pct);
@@ -2816,7 +3068,14 @@
     });
     el.addEventListener('error', function(){
       if(el!==audio) return;
-      if(current() && el.src) toast('Dieser Titel konnte nicht abgespielt werden.');
+      var t = current();
+      if(wantsPlayback && t && el.src && el.dataset && el.dataset.uid === t.uid){
+        /* Hängende Ton-Sitzung nach Unterbrechung: Datei an gleicher
+           Stelle neu laden (begrenzt, siehe reloadCurrentAudio). */
+        reloadCurrentAudio();
+        return;
+      }
+      if(t && el.src) toast('Dieser Titel konnte nicht abgespielt werden.');
       setPlayingUI(false);
     });
   }
@@ -3266,8 +3525,11 @@
       else {
         setPlayingUI(!audio.paused && !audio.ended);
         updateMediaSessionPosition(true);
+        wakePlaybackRecovery();
       }
     });
+    window.addEventListener('pageshow', function(){ wakePlaybackRecovery(); });
+    window.addEventListener('focus', function(){ wakePlaybackRecovery(); });
     window.addEventListener('pagehide', function(){ saveState(true); });
     window.addEventListener('beforeunload', function(){ saveState(true); });
 
@@ -3466,9 +3728,13 @@
     '  Sperrbildschirm und „Jetzt läuft“ in CarPlay. Falls iOS',
     '  sie doch stoppt, öffne den Player einmal in Safari statt',
     '  nur über das Home-Bildschirm-Symbol und teste dort.',
-    '- CarPlay „Jetzt läuft“ zeigt Titel, Künstler, Album',
-    '  (fehlt es in der MP3: Ordner-/Monatsname), Cover oder',
-    '  schwarzes BS-Logo als Cover, Fortschritt und Steuerung.',
+    '- CarPlay „Jetzt läuft“ zeigt Titel, Künstler und',
+    '  darunter „Monatsordner · Korrekturwert“, zum Beispiel',
+    '  „Dezember · +3,2 dB“ (ohne Korrektur „±0,0 dB“), dazu',
+    '  Cover oder schwarzes BS-Logo als Cover, Fortschritt',
+    '  und die Tasten für vorherigen/nächsten Titel statt',
+    '  der 10-Sekunden-Tasten. Nach Telefonat oder Mikrofon',
+    '  versucht der Player, von selbst weiterzuspielen.',
     '  Oben bleibt bei Web-Apps „Web“ als Quelle stehen – das',
     '  setzt iOS selbst und könnte nur eine native CarPlay-App',
     '  ändern.',
@@ -3476,7 +3742,7 @@
     '  Wichtig: Safari und die BaSorg-App vom Home-Bildschirm',
     '  haben getrennte Speicher. Öffnet der Kurzbefehl die',
     '  Adresse in Safari, sieht Safari die in der App',
-    '  geladenen MP3s nicht. Darum in v14:',
+    '  geladenen MP3s nicht. Darum seit v14:',
     '  Weg A (empfohlen): iPhone-App „Kurzbefehle“ ->',
     '  Automation -> + -> CarPlay -> „Verbunden wird“ ->',
     '  Aktion „App öffnen“ -> BaSorg wählen (wenn BaSorg in',
@@ -3513,12 +3779,13 @@
     '  favicon-v3.ico bleiben gleich wie in v13 und werden',
     '  einfach mit ersetzt. Nur falls im Repository noch',
     '  alte Icon-Dateien mit "-v2" im Namen oder eine alte',
-    '  favicon.ico liegen, lösche diese. Neu in v14: Der',
-    '  Player lädt beim Start automatisch den zuletzt',
-    '  geladenen Ordner und letzten Titel (großer',
-    '  „Weiter hören“-Knopf, kein neu einfügen), und die',
-    '  Kurzbefehle-Anleitung erklärt „App öffnen ->',
-    '  BaSorg“ als ersten Weg.',
+    '  favicon.ico liegen, lösche diese. Neu in v15:',
+    '  Titel-Tasten statt 10-Sekunden-Tasten in CarPlay,',
+    '  Zeile „Monatsordner · Korrekturwert“ (z. B.',
+    '  „Dezember · +3,2 dB“) und automatischer Neustart-',
+    '  Versuch nach Telefonat oder Mikrofon. Der Start',
+    '  beim letzten Ordner/Titel mit „Weiter hören“ aus',
+    '  v14 bleibt.',
     '',
     'Zeigt der Home-Bildschirm noch das alte Icon?',
     'Safari speichert das Icon im Zwischenspeicher und',
