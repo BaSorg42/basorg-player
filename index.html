@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v16</title>
+<title>BaSorg v17</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -245,7 +245,7 @@
     padding:5px 10px;border-radius:999px;white-space:nowrap}
   .card{border-color:transparent}
   .player{padding:26px 24px 18px;text-align:left}
-  .disc-wrap{width:min(348px,82vw);margin:4px auto 26px}
+  .disc-wrap{width:min(348px,82vw);margin:4px auto 20px}
   .disc{
     border-radius:18px;background:#0c0c10;
     box-shadow:0 24px 48px rgba(0,0,0,.28);
@@ -261,6 +261,34 @@
   .eq{justify-content:flex-start;margin-bottom:6px}
   .now-title{font-size:22px;font-weight:720}
   .now-artist{color:var(--accent);font-size:18px;font-weight:520;margin-top:2px}
+  /* Handy-Ansicht wie CarPlay (v17): schwarzer BS-Datum-Balken unten
+     im Cover – derselbe Balken, der in CarPlay/Sperrbildschirm ins
+     Cover-Bild geschrieben wird, hier als scharfe HTML-Ebene darüber. */
+  .cover-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;
+    height:13.5%;min-height:38px;display:flex;align-items:center;gap:12px;
+    padding:0 16px;background:rgba(0,0,0,.92);color:#fff}
+  .cover-bs{font-style:italic;font-weight:900;font-size:24px;
+    letter-spacing:-.06em;line-height:1;flex:none}
+  .cover-bs .bs-b{color:#fff}
+  .cover-bs .bs-s{color:#ff4b36}
+  .cover-bar .cover-dot{color:rgba(255,255,255,.55);font-weight:700;flex:none}
+  .cover-date{font-size:16px;font-weight:700;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* Ordner + Titelnummer, Info-Chips und „Als Nächstes“ wie bei
+     BTR AMP / Apple Music – dieselben Angaben wie in CarPlay. */
+  .now-folder{color:var(--muted);font-size:14.5px;font-weight:620;
+    margin-top:5px;overflow-wrap:anywhere}
+  .now-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .now-chip{display:inline-flex;align-items:center;min-height:28px;
+    padding:4px 10px;border-radius:999px;background:var(--surface-2);
+    color:var(--muted);font-size:12.5px;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .now-chip.gain{background:var(--accent-soft);color:var(--accent)}
+  .next-up{display:flex;gap:8px;align-items:baseline;margin-top:12px;
+    font-size:13.5px;min-width:0}
+  .next-label{color:var(--muted);font-weight:650;white-space:nowrap;flex:none}
+  .next-text{font-weight:620;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;min-width:0}
   .controls{gap:14px;margin-top:6px}
   .ctl{width:58px;height:58px}
   .ctl svg{width:34px;height:34px}
@@ -425,10 +453,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v16 -> v17 -> v18 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v17 -> v18 -> v19 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v16</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v17</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -463,12 +491,27 @@
         <div class="disc" id="disc">
           <img id="cover" alt="" />
           <div class="note"><img class="fallback-logo bs-logo-img" src="icon-512-v3.png" alt="" /></div>
+          <div class="cover-bar" aria-hidden="true">
+            <span class="cover-bs"><span class="bs-b">B</span><span class="bs-s">S</span></span>
+            <span class="cover-dot">·</span>
+            <span class="cover-date" id="coverDate"></span>
+          </div>
           <div class="hole"></div>
         </div>
       </div>
       <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="now-title" id="nowTitle">Kein Titel ausgewählt</div>
       <div class="now-artist" id="nowArtist">Wähle deine MP3s aus</div>
+      <div class="now-folder" id="nowFolder" hidden></div>
+      <div class="now-chips" id="nowChips" hidden>
+        <span class="now-chip gain" id="chipGain" hidden></span>
+        <span class="now-chip" id="chipFormat" hidden></span>
+        <span class="now-chip" id="chipDuration" hidden></span>
+      </div>
+      <div class="next-up" id="nextUp" hidden>
+        <span class="next-label">Als Nächstes</span>
+        <span class="next-text" id="nextUpText"></span>
+      </div>
       <div class="norm-status" id="normStatus" role="status">Ausgleich an · Musik läuft bei gesperrtem Display weiter</div>
 
       <div class="seek-row">
@@ -600,7 +643,7 @@
     <p class="pwa-note">Deine MP3s bleiben auf deinem iPhone und werden nirgendwo hochgeladen. Beim Wählen eines Hauptordners zeigt der Player erst nur die Ordner darin – kopiert wird erst ein Ordner, den du öffnest und lädst. Geladene Ordner sind offline verfügbar und lassen sich im Ordner wieder löschen („Ordnerdaten löschen“); nicht geladene Ordner bleiben als Übersicht erhalten, zum Laden wählst du den Hauptordner nach einem Neustart einfach noch einmal aus. Mit „Alle entfernen“ löschst du alle Kopien und die Ordnerübersicht; deine Original-MP3s bleiben unberührt.</p>
     <details id="carplayHelp">
       <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
-      <p class="pwa-note"><strong>Was CarPlay zeigt:</strong> In „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit schwarzem Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
+      <p class="pwa-note"><strong>Was Handy und CarPlay zeigen:</strong> Beide zeigen dieselben Angaben. Auf dem Handy stehen unter Titel und Künstler <strong>„Monatsordner · Titelnummer“</strong> (zum Beispiel „November · 2 von 37“), darunter kleine Angaben mit dem wirklich angewandten Ausgleich (zum Beispiel „−3,4 dB Ausgleich“), Dateiformat und Dauer sowie „Als Nächstes“ mit dem folgenden Titel – bei Zufallswiedergabe steht dort ehrlich „Zufallswiedergabe“. Das Cover trägt auch auf dem Handy unten den schwarzen Balken mit BS-Logo und aktuellem Datum. In CarPlay „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit demselben schwarzen Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Mehr Zeilen erlaubt Apple in CarPlay auch für andere Apps nicht; auf dem Handy ist dafür alles zu sehen. Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
       <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl, mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Weg A – empfohlen: „App öffnen → BaSorg“</strong> (öffnet die echte Home-Bildschirm-App mit deinen MP3s). Einmalig in der iPhone-App „Kurzbefehle“ einrichten:</p>
       <ol>
@@ -629,7 +672,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v16 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v16: Die Zeile unter dem Künstler in CarPlay und auf dem Sperrbildschirm zeigt jetzt „Monatsordner · Titelnummer · Korrekturwert“ (z. B. „November · 2 von 37 · −7,4 dB“), und unten im Cover steht ein schwarzer Balken mit BS-Logo und aktuellem Datum – auch beim Ersatzcover ohne eigenes Bild. Aus v15 bleiben die Tasten für vorherigen/nächsten Titel statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v17 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v17: Die Handy-Ansicht zeigt jetzt dieselben Angaben wie CarPlay – Cover mit schwarzem BS-Datum-Balken unten, darunter Titel, Künstler, „Monatsordner · Titelnummer“ (z. B. „November · 2 von 37“), kleine Angaben mit angewandtem Ausgleich, Dateiformat und Dauer sowie „Als Nächstes“ mit dem folgenden Titel. Aus v16 bleiben die Zeile „Monatsordner · Titelnummer · Korrekturwert“ und der Cover-Balken in CarPlay und auf dem Sperrbildschirm, aus v15 die Tasten für vorherigen/nächsten Titel statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -744,7 +787,12 @@
     empty:$('emptyState'), listArea:$('listArea'),
     list:$('trackList'), listMeta:$('listMeta'), clear:$('clearBtn'), headerSub:$('headerSub'),
     searchBox:$('searchBox'), search:$('searchInput'), noResults:$('noResults'),
-    disc:$('disc'), cover:$('cover'), nowTitle:$('nowTitle'), nowArtist:$('nowArtist'),
+    disc:$('disc'), cover:$('cover'), coverDate:$('coverDate'),
+    nowTitle:$('nowTitle'), nowArtist:$('nowArtist'),
+    nowFolder:$('nowFolder'), nowChips:$('nowChips'),
+    chipGain:$('chipGain'), chipFormat:$('chipFormat'),
+    chipDuration:$('chipDuration'),
+    nextUp:$('nextUp'), nextUpText:$('nextUpText'),
     seek:$('seek'), cur:$('curTime'), dur:$('durTime'),
     play:$('playBtn'), playIcon:$('playIcon'), pauseIcon:$('pauseIcon'),
     prev:$('prevBtn'), next:$('nextBtn'),
@@ -1462,6 +1510,84 @@
     var g = appliedGainDb(t);
     return g == null ? line : line + ' · ' + fmtDbSigned(g);
   }
+  /* ---------- Handy-Ansicht: dieselben Angaben wie CarPlay (v17) ----------
+     Unter dem Künstler stehen Ordner und Titelnummer („November ·
+     2 von 37“, gleiche Zählung wie die CarPlay-Zeile), darunter Chips
+     mit angewandtem Ausgleich, Dateiformat und Dauer sowie „Als
+     Nächstes“. Der dB-Chip erscheint nur, wenn der Titel vermessen
+     ist und der Wert wirklich angewandt wird – bei laufend
+     nachgeregelten Titeln (agc) nur im Boost-Modus, wo die Regelung
+     tatsächlich läuft. */
+  function fileFormatOf(t){
+    var name = (t && (t.fileName || t.relativePath)) || '';
+    var m = name.match(/\.([A-Za-z0-9]{2,5})$/);
+    return m ? m[1].toUpperCase() : '';
+  }
+  /* Was nach diesem Titel wirklich kommt: bei Titel-Wiederholung
+     derselbe Titel, bei Zufall steht er nicht fest, am Ende ohne
+     Wiederholung kommt nichts – dann bleibt die Zeile weg. */
+  function nextUpInfo(t){
+    if(!t || !tracks.length) return null;
+    if(repeatMode === 2) return {track:t, suffix:' (Wiederholung)'};
+    if(shuffle && tracks.length > 1) return {shuffle:true};
+    var idx = tracks.indexOf(t);
+    if(idx < 0) return null;
+    if(idx + 1 < tracks.length) return {track:tracks[idx + 1], suffix:''};
+    if(repeatMode === 1) return {track:tracks[0], suffix:''};
+    return null;
+  }
+  function setInfoText(el, text){
+    if(el && el.textContent !== text) el.textContent = text;
+  }
+  function updateNowInfo(t){
+    if(els.coverDate) setInfoText(els.coverDate, todayLabel());
+    if(!t){
+      els.nowFolder.hidden = true; setInfoText(els.nowFolder, '');
+      els.nowChips.hidden = true;
+      [els.chipGain, els.chipFormat, els.chipDuration].forEach(function(c){
+        c.hidden = true; setInfoText(c, '');
+      });
+      els.nextUp.hidden = true; setInfoText(els.nextUpText, '');
+      return;
+    }
+    var folder = folderLabelOf(t);
+    var p = folderPositionOf(t);
+    var folderLine = (folder && p) ? folder + ' · ' + p.pos + ' von ' + p.total
+      : folder ? folder
+      : p ? p.pos + ' von ' + p.total : '';
+    setInfoText(els.nowFolder, folderLine);
+    els.nowFolder.hidden = !folderLine;
+    var g = appliedGainDb(t);
+    var showGain = g != null && !(t.agc && normMode !== 'boost');
+    setInfoText(els.chipGain, showGain ? fmtDbSigned(g) + ' Ausgleich' : '');
+    els.chipGain.hidden = !showGain;
+    var format = fileFormatOf(t);
+    setInfoText(els.chipFormat, format);
+    els.chipFormat.hidden = !format;
+    var duration = (t.duration != null && isFinite(t.duration) && t.duration > 0)
+      ? t.duration
+      : (audio.dataset && audio.dataset.uid === t.uid &&
+         isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null);
+    setInfoText(els.chipDuration, duration ? fmt(duration) : '');
+    els.chipDuration.hidden = !duration;
+    els.nowChips.hidden = !(showGain || format || duration);
+    var up = nextUpInfo(t);
+    if(!up){
+      els.nextUp.hidden = true; setInfoText(els.nextUpText, '');
+      return;
+    }
+    if(up.shuffle){
+      setInfoText(els.nextUpText, 'Zufallswiedergabe');
+      els.nextUp.hidden = false;
+      return;
+    }
+    var d = displayTitleArtist(up.track);
+    var artist = up.track.artist ? d.artist
+      : (d.artist !== 'Unbekannter Künstler' ? d.artist : (up.track.album || ''));
+    setInfoText(els.nextUpText,
+      d.title + (artist ? ' – ' + artist : '') + (up.suffix || ''));
+    els.nextUp.hidden = false;
+  }
   /* Web-Audio-Kette NUR für den Boost-Modus. Niemals im Standard-Modus
      aufrufen: iOS friert den AudioContext bei gesperrtem Display ein. */
   function ensureGraph(){
@@ -1543,12 +1669,10 @@
     else if(normMode === 'boost'){
       if(!t) text = 'Boost an · leise Titel werden angehoben, stoppt bei Display aus';
       else if(t.analyzing || t.queued) text = 'Boost an · Lautstärke wird geprüft …';
-      else if(t.agc) text = 'Boost an · Lautstärke wird laufend ausgeglichen' +
-        (t.gainDb!=null && Math.abs(t.gainDb)>=0.7 ? ' · ' + fmtDb(t.gainDb) : '') +
-        ' · stoppt bei Display aus';
+      else if(t.agc) text = 'Boost an · Lautstärke wird laufend ausgeglichen · stoppt bei Display aus';
       else if(t.gainDb==null) text = 'Boost an · Lautstärke wird beim Abspielen geprüft';
-      else if(t.gainDb>=0.7){ text = 'Boost an · leiser Titel ' + fmtDb(t.gainDb) + ' · stoppt bei Display aus'; boosted = true; }
-      else if(t.gainDb<=-0.7) text = 'Boost an · lauter Titel ' + fmtDb(t.gainDb) + ' · stoppt bei Display aus';
+      else if(t.gainDb>=0.7){ text = 'Boost an · leiser Titel wird angehoben · stoppt bei Display aus'; boosted = true; }
+      else if(t.gainDb<=-0.7) text = 'Boost an · lauter Titel wird abgesenkt · stoppt bei Display aus';
       else text = 'Boost an · Lautstärke passt · stoppt bei Display aus';
     }
     else if(!t) text = 'Ausgleich an · Musik läuft bei gesperrtem Display weiter';
@@ -1560,10 +1684,13 @@
     else if(t.gainDb<=-0.7)
       text = volumeLocked
         ? 'Lauter Titel erkannt · iOS lässt Absenkung hier nicht zu'
-        : 'Lauter Titel · ' + fmtDb(t.gainDb) + ' Ausgleich';
+        : 'Lauter Titel · Ausgleich aktiv';
     else text = 'Lautstärke passt · kein Ausgleich nötig';
     els.normStatus.textContent = text;
     els.normStatus.classList.toggle('boosted', boosted);
+    /* Angewandter Wert steht im Chip unter dem Künstler (v17) –
+       bei jeder Modus-/Messänderung gleich mit aktualisieren. */
+    updateNowInfo(current());
   }
   /* Vermisst einen Titel: gegatete Durchschnitts-Lautstärke (wie ReplayGain,
      Pausen/Intros zählen nicht voll) plus Spitzenpegel. Daraus ergibt sich
@@ -2151,6 +2278,9 @@
     els.searchBox.classList.toggle('show', has);
     renderListMeta();
     syncLibraryControls();
+    /* Ordner laden/löschen oder Titel entfernen ändert „N von M“
+       und „Als Nächstes“ – Handy-Angaben gleich mitziehen. */
+    updateNowInfo(current());
 
     var rootName = commonRootName();
     var rootLabel = rootName || 'Mediathek';
@@ -2299,6 +2429,7 @@
     if(!t){
       els.nowTitle.textContent = 'Kein Titel ausgewählt';
       els.nowArtist.textContent = 'Wähle deine MP3s aus';
+      updateNowInfo(null);
       els.disc.classList.remove('has-cover');
       els.cover.removeAttribute('src');
       els.miniBar.classList.remove('show');
@@ -2308,6 +2439,7 @@
     }
     els.nowTitle.textContent = t.title;
     els.nowArtist.textContent = t.artist || t.album || 'Unbekannter Künstler';
+    updateNowInfo(t);
     if(t.coverUrl){ els.cover.src = t.coverUrl; els.disc.classList.add('has-cover'); }
     else { els.disc.classList.remove('has-cover'); els.cover.removeAttribute('src'); }
     els.miniTitle.textContent = t.title;
@@ -2501,6 +2633,8 @@
     var now = todayLabel();
     if(now === artworkDateSeen) return;
     artworkDateSeen = now;
+    /* Handy-Cover-Balken und CarPlay-Cover bekommen das neue Datum. */
+    updateNowInfo(current());
     var cur = current();
     if(cur) updateMediaSessionMetadata(cur);
   }, 30000);
@@ -2848,6 +2982,7 @@
       toast('Boost auf diesem Gerät nicht verfügbar – Ausgleich läuft im Hintergrund-Modus');
     }
     applyGain(current());
+    updateNowInfo(current());
     if(normMode !== 'off'){
       /* Analyse erst beim Abspielen (aktueller + nächster Titel). */
       queueAnalysis(current(), true, true);
@@ -3050,6 +3185,7 @@
     shuffle = !shuffle;
     els.shuffle.classList.toggle('on', shuffle);
     els.shuffle.setAttribute('aria-pressed', String(shuffle));
+    updateNowInfo(current());
     toast(shuffle ? 'Zufallswiedergabe an' : 'Zufallswiedergabe aus');
     if(!audio.paused) preloadNext();
     saveState(true);
@@ -3059,6 +3195,7 @@
     els.repeat.classList.toggle('on', repeatMode>0);
     els.repeatBadge.classList.toggle('show', repeatMode===2);
     els.repeat.setAttribute('aria-pressed', String(repeatMode>0));
+    updateNowInfo(current());
     toast(repeatMode===0 ? 'Wiederholung aus' : repeatMode===1 ? 'Playlist wiederholen' : 'Titel wiederholen');
     if(!audio.paused) preloadNext();
     saveState(true);
@@ -3158,6 +3295,7 @@
         t.duration = el.duration;
         renderListMeta(); updateTrackRow(t); saveTrackMeta(t);
       }
+      if(t) updateNowInfo(t);
     });
     el.addEventListener('timeupdate', function(){
       if(el!==audio) return;
@@ -3843,6 +3981,15 @@
     '  Sperrbildschirm und „Jetzt läuft“ in CarPlay. Falls iOS',
     '  sie doch stoppt, öffne den Player einmal in Safari statt',
     '  nur über das Home-Bildschirm-Symbol und teste dort.',
+    '- Handy und CarPlay zeigen dieselben Angaben. Auf dem',
+    '  Handy stehen unter Titel und Künstler „Monatsordner ·',
+    '  Titelnummer“ (z. B. „November · 2 von 37“), darunter',
+    '  kleine Angaben mit angewandtem Ausgleich (z. B.',
+    '  „−3,4 dB Ausgleich“), Dateiformat und Dauer sowie',
+    '  „Als Nächstes“ mit dem folgenden Titel (bei Zufall',
+    '  ehrlich „Zufallswiedergabe“). Das Cover trägt auch auf',
+    '  dem Handy unten den schwarzen Balken mit BS-Logo und',
+    '  aktuellem Datum.',
     '- CarPlay „Jetzt läuft“ zeigt Titel, Künstler und',
     '  darunter „Monatsordner · Titelnummer · Korrekturwert“,',
     '  zum Beispiel „November · 2 von 37 · −7,4 dB“ (ohne',
@@ -3896,11 +4043,13 @@
     '  favicon-v3.ico bleiben gleich wie in v13 und werden',
     '  einfach mit ersetzt. Nur falls im Repository noch',
     '  alte Icon-Dateien mit "-v2" im Namen oder eine alte',
-    '  favicon.ico liegen, lösche diese. Neu in v16:',
-    '  Zeile „Monatsordner · Titelnummer · Korrekturwert“',
-    '  (z. B. „November · 2 von 37 · −7,4 dB“) und schwarzer',
-    '  Balken mit BS-Logo und aktuellem Datum unten im Cover.',
-    '  Aus v15 bleiben Titel-Tasten statt 10-Sekunden-Tasten',
+    '  favicon.ico liegen, lösche diese. Neu in v17:',
+    '  Handy-Ansicht wie CarPlay – Cover mit schwarzem',
+    '  BS-Datum-Balken, „Monatsordner · Titelnummer“,',
+    '  Angaben mit Ausgleich, Format und Dauer sowie',
+    '  „Als Nächstes“. Aus v16 bleiben Zeile und',
+    '  Cover-Balken in CarPlay/Sperrbildschirm, aus v15',
+    '  Titel-Tasten statt 10-Sekunden-Tasten',
     '  in CarPlay und automatischer Neustart-Versuch nach',
     '  Telefonat oder Mikrofon, aus v14 der Start beim',
     '  letzten Ordner/Titel mit „Weiter hören“.',
@@ -3956,6 +4105,17 @@
     resetText('headerSub', 'Hauptordner wählen – erst Ordner ansehen, dann einen laden');
     resetText('nowTitle', 'Kein Titel ausgewählt');
     resetText('nowArtist', 'Wähle deine MP3s aus');
+    resetText('nowFolder', '');
+    resetText('chipGain', '');
+    resetText('chipFormat', '');
+    resetText('chipDuration', '');
+    resetText('nextUpText', '');
+    resetText('coverDate', '');
+    ['nowFolder','nowChips','chipGain','chipFormat','chipDuration','nextUp']
+      .forEach(function(id){
+        var el = q('#' + id);
+        if(el) el.hidden = true;
+      });
     resetText('normStatus', 'Ausgleich an · Musik läuft bei gesperrtem Display weiter');
     resetText('curTime', '0:00');
     resetText('durTime', '0:00');
