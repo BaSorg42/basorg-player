@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v21</title>
+<title>BaSorg v22</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -482,10 +482,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v21 -> v22 -> v23 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v22 -> v23 -> v24 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v21</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v22</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -664,7 +664,7 @@
     <p class="pwa-note">Deine MP3s bleiben auf deinem iPhone und werden nirgendwo hochgeladen. Beim Wählen eines Hauptordners zeigt der Player erst nur die Ordner darin – kopiert wird erst ein Ordner, den du öffnest und lädst. Geladene Ordner sind offline verfügbar und lassen sich im Ordner wieder löschen („Ordnerdaten löschen“); nicht geladene Ordner bleiben als Übersicht erhalten, zum Laden wählst du den Hauptordner nach einem Neustart einfach noch einmal aus. Mit „Alle entfernen“ löschst du alle Kopien und die Ordnerübersicht; deine Original-MP3s bleiben unberührt.</p>
     <details id="carplayHelp">
       <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
-      <p class="pwa-note"><strong>Was Handy und CarPlay zeigen:</strong> Beide zeigen dieselben Angaben. Auf dem Handy stehen unter Titel und Künstler <strong>„Monatsordner · Titelnummer“</strong> (zum Beispiel „November · 2 von 37“), darunter kleine Angaben mit dem wirklich angewandten Ausgleich (zum Beispiel „−3,4 dB Ausgleich“), Dateiformat und Dauer sowie „Als Nächstes“ mit dem folgenden Titel – bei Zufallswiedergabe steht dort ehrlich „Zufallswiedergabe“. Das Cover trägt auch auf dem Handy unten den schwarzen Balken mit BS-Logo und aktuellem Datum. In CarPlay „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit demselben schwarzen Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Mehr Zeilen erlaubt Apple in CarPlay auch für andere Apps nicht; auf dem Handy ist dafür alles zu sehen. Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
+      <p class="pwa-note"><strong>Was Handy und CarPlay zeigen:</strong> Beide zeigen dieselben Angaben. Webseiten-Zusätze in Klammern wie [Vivaturkiye.eu] oder (www.beispiel.com) lässt BaSorg seit v22 überall weg – in Player, Mini-Leiste, Titelliste, „Als Nächstes“, Suche und CarPlay, auch beim Künstlernamen; aus „INAT [Vivaturkiye.eu]“ wird einfach „INAT“. Echte Zusätze wie (feat. …), (Live) oder (Remix) bleiben stehen, und deine Dateien und Tags werden nicht verändert. Auf dem Handy stehen unter Titel und Künstler <strong>„Monatsordner · Titelnummer“</strong> (zum Beispiel „November · 2 von 37“), darunter kleine Angaben mit dem wirklich angewandten Ausgleich (zum Beispiel „−3,4 dB Ausgleich“), Dateiformat und Dauer sowie „Als Nächstes“ mit dem folgenden Titel – bei Zufallswiedergabe steht dort ehrlich „Zufallswiedergabe“. Das Cover trägt auch auf dem Handy unten den schwarzen Balken mit BS-Logo und aktuellem Datum. In CarPlay „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit demselben schwarzen Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Mehr Zeilen erlaubt Apple in CarPlay auch für andere Apps nicht; auf dem Handy ist dafür alles zu sehen. Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
       <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl – und spielt den letzten Titel seit v21 gleich von selbst von vorne bei 0:00 ab, ohne Rückfrage und ohne Knopf. Erlaubt iOS den Ton ohne Tippen nicht, steht der Titel bereit und ein Tipp auf Play startet ihn.</p>
       <p class="pwa-note"><strong>Weg A – empfohlen: „App öffnen → BaSorg“</strong> (öffnet die echte Home-Bildschirm-App mit deinen MP3s). Einmalig in der iPhone-App „Kurzbefehle“ einrichten:</p>
       <ol>
@@ -693,7 +693,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für das Update auf v21 ersetzt du nur die geänderten Dateien im Repository: <code>index.html</code> und <code>sw.js</code> (die ANLEITUNG.txt ist nur zum Lesen und muss nicht hochgeladen werden). Manifest und die BS-Logo-Dateien mit <code>-v3</code> sind unverändert und müssen nicht erneut hochgeladen werden. Neu in v21: Keine Rückfrage mehr beim Start – sobald die App läuft und eine Liste vorhanden ist, spielt der letzte Titel von selbst von vorne bei 0:00; blockiert iOS den Ton ohne Tippen, steht der Titel bereit und ein Tipp auf Play startet ihn. Die großen Knöpfe „Ordner wählen“ und „MP3s wählen“ stehen nur noch oben, wenn noch kein Ordner da ist; sobald alles gewählt ist, bleibt oben nur BaSorg mit Version und Titelzahl, und dieselben Funktionen sitzen als kleine Chips unten („Ordner“, „+ MP3s“, „•••“). Alles andere aus v20 bleibt (sauberer Start bei 0:00 ohne Aussetzer), dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für das Update auf v22 ersetzt du nur die geänderten Dateien im Repository: <code>index.html</code> und <code>sw.js</code> (die ANLEITUNG.txt ist nur zum Lesen und muss nicht hochgeladen werden). Manifest und die BS-Logo-Dateien mit <code>-v3</code> sind unverändert und müssen nicht erneut hochgeladen werden. Neu in v22: Webseiten-Zusätze in Klammern, zum Beispiel [Vivaturkiye.eu] oder (www.beispiel.com), werden überall in der Anzeige weggelassen – Player, Mini-Leiste, Titelliste, „Als Nächstes“, Suche/Sortierung und CarPlay/Sperrbildschirm, auch beim Künstlernamen. Aus „INAT [Vivaturkiye.eu]“ wird einfach „INAT“. Echte Zusätze wie (feat. …), (Live), (Remix) und Jahreszahlen bleiben stehen, deine Dateien und Tags werden nicht verändert. Alles andere aus v21 bleibt (Auto-Start ohne Rückfrage, große Knöpfe nur ohne Ordner oben, sonst kleine Chips unten, sauberer Start bei 0:00 ohne Aussetzer), dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -895,6 +895,91 @@
   }
   function cleanName(name){
     return name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim() || name;
+  }
+  /* ---------- Anzeige-Filter für Webseiten-Zusätze (v22) ----------
+     Manche MP3-Tags/Dateinamen tragen eine Webseite im Titel oder
+     Künstlernamen, z. B. „INAT [Vivaturkiye.eu]“. Solche Zusätze
+     werden nur in der Anzeige weggelassen – überall: Player,
+     Mini-Leiste, Titelliste, „Als Nächstes“, Suche, Sortierung
+     und MediaSession/CarPlay. Dateien und Tags bleiben unverändert.
+     Entfernt werden Klammergruppen [], () und {}, deren Inhalt eine
+     Domain/URL ist, plus vorsichtig eine nackte Domain am Ende.
+     Echte Zusätze wie „(feat. …)“, „(Live)“, „(Remix)“ und
+     Jahreszahlen bleiben stehen. */
+  var WEBSITE_TLDS = ('com net org info biz name pro mobi asia tel travel xxx aero coop museum jobs cat post ' +
+    'site online xyz top club vip fun life live world today news media music audio video app dev page web website ' +
+    'store shop tech digital cloud host network systems solutions company group global international download ' +
+    'free stream radio fm am io me tv co cc eu de at ch tr uk us fr it es nl be pl ru ua ro bg gr hr rs ba mk al ' +
+    'se no dk fi ie pt cz sk hu si lt lv ee is lu mt cy').split(' ');
+  var NAKED_WEBSITE_TLDS = ('com net org info biz site online xyz top club vip eu de at ch tr uk us fr it es nl be pl ' +
+    'ro bg gr hr se no dk fi ie pt cz sk hu').split(' ');
+  function websiteHostOf(value){
+    var text = String(value || '').trim()
+      .replace(/^["'„“”«»]+|["'„“”«»]+$/g, '').trim()
+      .replace(/^(?:source|quelle|from|via|download(?:\s+from)?|besuche?|visit)\s*[:\-–—]?\s+/i, '');
+    if(!text) return '';
+    /* Domain/URL, optional mit Füllworten dahinter („… - Download“). */
+    var m = text.match(/^(?:https?:\/\/)?(?:www\.)?([A-Za-z0-9À-ÖØ-öø-ÿĀ-ſḀ-ỿ-]+(?:\.[A-Za-z0-9À-ÖØ-öø-ÿĀ-ſḀ-ỿ-]+)+)(?:[\/?#]\S*)?(?:\s*[-–—|·•,:;]\s*(?:download|free|mp3|music|official|website|site|source|quelle))*$/i);
+    if(!m) return '';
+    var host = m[1].toLowerCase();
+    var parts = host.split('.');
+    var tld = parts[parts.length - 1];
+    if(!/^[a-zà-öø-ÿ]{2,}$/.test(tld)) return '';
+    /* „feat.Jay“, „prod.by“, „Vol.2“ sind keine Webseiten. */
+    if(/^(feat|ft|featuring|prod|vol|no|op|dr|mr|mrs|ms|st|pt|part|edit|mix|version)$/.test(parts[0]) &&
+       !/^(?:https?:\/\/|www\.)/i.test(text)) return '';
+    if(/^(?:https?:\/\/|www\.)/i.test(text)) return host;
+    /* In Klammern: jede zweibuchstabige Endung (.eu, .de, .tr …)
+       und bekannte längere Endungen (.com, .site, .online …)
+       zählen als Domain. „Mr.Smith“ oder „Dr.Dre“ bleiben. */
+    if(tld.length === 2 || WEBSITE_TLDS.indexOf(tld) !== -1) return host;
+    return '';
+  }
+  function cleanDisplayText(value){
+    if(value == null) return '';
+    var text = String(value).replace(/\s+/g, ' ').trim();
+    if(!text) return '';
+    /* Klammergruppen mit Domain/URL entfernen (auch verschachtelt). */
+    for(var round = 0; round < 3; round++){
+      var before = text;
+      text = text.replace(/\[([^\[\]]*)\]|\(([^()]*)\)|\{([^{}]*)\}/g,
+        function(match, square, roundBracket, curly){
+          var content = square != null ? square : (roundBracket != null ? roundBracket : curly);
+          return websiteHostOf(content) ? ' ' : match;
+        });
+      if(text === before) break;
+    }
+    /* Nackte URL (http/https/www.) darf nirgends stehen bleiben. */
+    text = text.replace(/(^|[\s\-–—|·•:;,(])((?:https?:\/\/|www\.)[^\s)\]}]+)/gi,
+      function(match, prefix, url){
+        return websiteHostOf(url.replace(/[.,;:!?]+$/, '')) ? prefix + ' ' : match;
+      });
+    /* Nackte Domain nur vorsichtig am Ende entfernen, wenn davor
+       noch ein echter Titel/Künstler steht („INAT Vivaturkiye.eu“,
+       „INAT - beispiel.de“). Ein Name, der nur aus der Domain
+       besteht, bleibt stehen. */
+    for(var tail = 0; tail < 3; tail++){
+      var naked = text.match(/^(.*?)(?:\s*[-–—|·•:;,/\\]\s*|\s+)([A-Za-z0-9À-ÖØ-öø-ÿĀ-ſḀ-ỿ-]+(?:\.[A-Za-z0-9À-ÖØ-öø-ÿĀ-ſḀ-ỿ-]+)+)(?:[\/?#]\S*)?\s*$/);
+      if(!naked || !naked[1].trim()) break;
+      var host = websiteHostOf(naked[2]);
+      var nakedTld = host ? host.split('.').pop() : '';
+      if(!host || NAKED_WEBSITE_TLDS.indexOf(nakedTld) === -1) break;
+      text = naked[1];
+    }
+    /* Leerzeichen und übrig gebliebene Trennzeichen sauber trimmen. */
+    text = text.replace(/\(\s*\)|\[\s*\]|\{\s*\}/g, ' ')
+      .replace(/\s+/g, ' ').trim()
+      .replace(/\s*([-–—|·•])\s*(?:[-–—|·•]\s*)+/g, ' $1 ')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/^[\s\-–—|·•:;,/\\]+|[\s\-–—|·•:;,/\\]+$/g, '').trim();
+    return text;
+  }
+  /* Pfad für Suche/Sortierung: Ordner bleiben suchbar, die
+     Webseite im Dateinamen fällt auch dort weg. */
+  function cleanPathText(value){
+    return String(value || '').split('/').map(function(part){
+      return cleanDisplayText(part);
+    }).join('/');
   }
   function current(){
     for(var i=0;i<tracks.length;i++) if(tracks[i].id===currentId) return tracks[i];
@@ -1619,8 +1704,8 @@
       return;
     }
     var d = displayTitleArtist(up.track);
-    var artist = up.track.artist ? d.artist
-      : (d.artist !== 'Unbekannter Künstler' ? d.artist : (up.track.album || ''));
+    var artist = d.artist !== 'Unbekannter Künstler'
+      ? d.artist : cleanDisplayText(up.track.album);
     setInfoText(els.nextUpText,
       d.title + (artist ? ' – ' + artist : '') + (up.suffix || ''));
     els.nextUp.hidden = false;
@@ -1989,16 +2074,20 @@
       else if(db === null) return -1;
       else result = da - db;
     } else if(sortKey === 'title'){
-      result = compareText(a.title, b.title);
+      result = compareText(cleanDisplayText(a.title), cleanDisplayText(b.title));
     } else if(sortKey === 'artist'){
-      result = compareText(a.artist, b.artist) || compareText(a.album, b.album);
+      result = compareText(cleanDisplayText(a.artist), cleanDisplayText(b.artist)) ||
+        compareText(cleanDisplayText(a.album), cleanDisplayText(b.album));
     } else if(sortKey === 'album'){
-      result = compareText(a.album, b.album) || compareText(a.artist, b.artist);
+      result = compareText(cleanDisplayText(a.album), cleanDisplayText(b.album)) ||
+        compareText(cleanDisplayText(a.artist), cleanDisplayText(b.artist));
     } else {
-      result = compareText(a.relativePath || a.fileName, b.relativePath || b.fileName);
+      result = compareText(cleanPathText(a.relativePath || a.fileName),
+        cleanPathText(b.relativePath || b.fileName));
     }
-    if(!result) result = compareText(a.title, b.title);
-    if(!result) result = compareText(a.relativePath || a.fileName, b.relativePath || b.fileName);
+    if(!result) result = compareText(cleanDisplayText(a.title), cleanDisplayText(b.title));
+    if(!result) result = compareText(cleanPathText(a.relativePath || a.fileName),
+      cleanPathText(b.relativePath || b.fileName));
     return result * sortDir;
   }
   function sortedTracks(list){
@@ -2025,7 +2114,9 @@
     row.setAttribute('data-showpath', showPath ? '1' : '0');
     row.setAttribute('role', 'button');
     row.setAttribute('tabindex', '0');
-    row.setAttribute('aria-label', t.title + (t.artist ? ' von ' + t.artist : '') + ' abspielen');
+    var displayTitle = cleanDisplayText(t.title) || 'Titel';
+    var displayArtist = cleanDisplayText(t.artist);
+    row.setAttribute('aria-label', displayTitle + (displayArtist ? ' von ' + displayArtist : '') + ' abspielen');
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
     if(t.coverUrl){
@@ -2039,9 +2130,9 @@
       thumb.appendChild(logoImg);
     }
     var main = document.createElement('div'); main.className = 't-main';
-    var title = document.createElement('div'); title.className = 't-title'; title.textContent = t.title;
+    var title = document.createElement('div'); title.className = 't-title'; title.textContent = displayTitle;
     var artist = document.createElement('div'); artist.className = 't-artist';
-    var sub = t.artist || t.album || 'Unbekannter Künstler';
+    var sub = displayArtist || cleanDisplayText(t.album) || 'Unbekannter Künstler';
     if(showPath){
       var parts = folderPartsOf(t);
       if(parts.length) sub += ' · ' + parts.join(' / ');
@@ -2060,7 +2151,7 @@
     }
     var rm = document.createElement('button');
     rm.type = 'button'; rm.className = 't-remove';
-    rm.setAttribute('aria-label', t.title + ' aus Playlist entfernen');
+    rm.setAttribute('aria-label', displayTitle + ' aus Playlist entfernen');
     rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     rm.addEventListener('click', function(ev){ ev.stopPropagation(); removeTrack(t.id); });
     row.appendChild(thumb); row.appendChild(main); row.appendChild(meta); row.appendChild(rm);
@@ -2088,7 +2179,8 @@
     row.setAttribute('data-uid', entry.uid);
     row.setAttribute('role', 'button');
     row.setAttribute('tabindex', '0');
-    row.setAttribute('aria-label', entry.title + ' – Ordner laden und abspielen');
+    var entryTitle = cleanDisplayText(entry.title) || 'Titel';
+    row.setAttribute('aria-label', entryTitle + ' – Ordner laden und abspielen');
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
     var logoImg2 = document.createElement('img');
@@ -2097,9 +2189,9 @@
     thumb.appendChild(logoImg2);
     var main = document.createElement('div'); main.className = 't-main';
     var title = document.createElement('div'); title.className = 't-title';
-    title.textContent = entry.title;
+    title.textContent = entryTitle;
     var artist = document.createElement('div'); artist.className = 't-artist';
-    var sub = entry.artist || '';
+    var sub = cleanDisplayText(entry.artist);
     if(showPath){
       var parts = folderPartsOf(entry);
       if(parts.length) sub += (sub ? ' · ' : '') + parts.join(' / ');
@@ -2112,7 +2204,7 @@
     meta.appendChild(size);
     var rm = document.createElement('button');
     rm.type = 'button'; rm.className = 't-remove';
-    rm.setAttribute('aria-label', entry.title + ' aus der Übersicht entfernen');
+    rm.setAttribute('aria-label', entryTitle + ' aus der Übersicht entfernen');
     rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     rm.addEventListener('click', function(ev){
       ev.stopPropagation();
@@ -2364,8 +2456,9 @@
       }
     };
     var matches = function(t){
-      var hay = (t.title + ' ' + (t.artist || '') + ' ' + (t.album || '') + ' ' +
-        (t.relativePath || '')).toLowerCase();
+      var hay = (cleanDisplayText(t.title) + ' ' + cleanDisplayText(t.artist) + ' ' +
+        cleanDisplayText(t.album) + ' ' +
+        cleanPathText(t.relativePath || '')).toLowerCase();
       return hay.indexOf(q) !== -1;
     };
 
@@ -2473,13 +2566,16 @@
       updateMediaSessionMetadata(null);
       return;
     }
-    els.nowTitle.textContent = t.title;
-    els.nowArtist.textContent = t.artist || t.album || 'Unbekannter Künstler';
+    var nowDisplayTitle = cleanDisplayText(t.title) || 'Titel';
+    var nowDisplayArtist = cleanDisplayText(t.artist) ||
+      cleanDisplayText(t.album) || 'Unbekannter Künstler';
+    els.nowTitle.textContent = nowDisplayTitle;
+    els.nowArtist.textContent = nowDisplayArtist;
     updateNowInfo(t);
     if(t.coverUrl){ els.cover.src = t.coverUrl; els.disc.classList.add('has-cover'); }
     else { els.disc.classList.remove('has-cover'); els.cover.removeAttribute('src'); }
-    els.miniTitle.textContent = t.title;
-    els.miniArtist.textContent = t.artist || t.album || 'Unbekannter Künstler';
+    els.miniTitle.textContent = nowDisplayTitle;
+    els.miniArtist.textContent = nowDisplayArtist;
     var miniCoverWrap = els.miniCover.parentNode;
     if(t.coverUrl){
       els.miniCover.src = t.coverUrl;
@@ -2508,8 +2604,8 @@
   /* Fehlt der Künstler im Tag, steht er oft im Dateinamen als
      „Künstler - Titel“ – dann wird er für CarPlay getrennt übergeben. */
   function displayTitleArtist(t){
-    var title = t.title || 'Titel';
-    var artist = t.artist || '';
+    var title = cleanDisplayText(t.title) || 'Titel';
+    var artist = cleanDisplayText(t.artist);
     if(!artist){
       var m = title.match(/^(.{2,60}?)\s+[-–—]\s+(.{2,})$/);
       if(m){ artist = m[1].trim(); title = m[2].trim(); }
@@ -4046,6 +4142,13 @@
     '  Oben bleibt bei Web-Apps „Web“ als Quelle stehen – das',
     '  setzt iOS selbst und könnte nur eine native CarPlay-App',
     '  ändern.',
+    '- Webseiten-Zusätze in Klammern wie [Vivaturkiye.eu]',
+    '  oder (www.beispiel.com) lässt BaSorg überall weg –',
+    '  in Player, Mini-Leiste, Titelliste, „Als Nächstes“,',
+    '  Suche und CarPlay, auch beim Künstlernamen. Aus',
+    '  „INAT [Vivaturkiye.eu]“ wird einfach „INAT“. Echte',
+    '  Zusätze wie (feat. …), (Live) oder (Remix) bleiben',
+    '  stehen; deine Dateien und Tags bleiben unverändert.',
     '- Automatisch starten, sobald CarPlay verbunden ist:',
     '  Wichtig: Safari und die BaSorg-App vom Home-Bildschirm',
     '  haben getrennte Speicher. Öffnet der Kurzbefehl die',
@@ -4092,19 +4195,24 @@
     '  bleiben davon unberührt – dann wählst du den Ordner einfach',
     '  noch einmal aus.',
     '- Für ein Update ersetzt du nur die geänderten',
-    '  Dateien im Repository. Bei v21 sind das nur',
+    '  Dateien im Repository. Bei v22 sind das nur',
     '  index.html und sw.js; die ANLEITUNG.txt ist nur',
     '  zum Lesen und muss nicht hochgeladen werden.',
     '  Manifest und BS-Logo-Dateien mit "-v3" sind',
-    '  unverändert. Neu in v21: keine Rückfrage mehr',
-    '  beim Start – sobald eine Liste vorhanden ist,',
-    '  spielt der letzte Titel von selbst von vorne',
-    '  bei 0:00; blockiert iOS den Ton ohne Tippen,',
-    '  steht der Titel bereit und ein Tipp auf Play',
-    '  startet ihn. Große Knöpfe nur noch ohne Ordner',
-    '  oben, sonst kleine Chips unten. Alles andere',
-    '  aus v20 bleibt (sauberer Start bei 0:00 ohne',
-    '  Aussetzer), dazu aus v17',
+    '  unverändert. Neu in v22: Webseiten-Zusätze in',
+    '  Klammern, zum Beispiel [Vivaturkiye.eu] oder',
+    '  (www.beispiel.com), werden überall in der Anzeige',
+    '  weggelassen – Player, Mini-Leiste, Titelliste,',
+    '  „Als Nächstes“, Suche/Sortierung und CarPlay,',
+    '  auch beim Künstlernamen. Aus „INAT',
+    '  [Vivaturkiye.eu]“ wird einfach „INAT“. Echte',
+    '  Zusätze wie (feat. …), (Live), (Remix) und',
+    '  Jahreszahlen bleiben stehen, deine Dateien und',
+    '  Tags werden nicht verändert. Alles andere aus',
+    '  v21 bleibt (Auto-Start ohne Rückfrage, große',
+    '  Knöpfe nur ohne Ordner oben, sonst kleine Chips',
+    '  unten, sauberer Start bei 0:00 ohne Aussetzer),',
+    '  dazu aus v17',
     '  Handy-Ansicht wie CarPlay mit Cover-Balken,',
     '  „Monatsordner · Titelnummer“, Ausgleichs-Angaben',
     '  und „Als Nächstes“, aus v16 Zeile und Cover-Balken',

@@ -1,5 +1,5 @@
-/* BaSorg v21 – Offline-Service-Worker für GitHub Pages */
-var CACHE = 'basorg-player-v21';
+/* BaSorg v22 – Offline-Service-Worker für GitHub Pages */
+var CACHE = 'basorg-player-v22';
 var CORE = ['./', './index.html', './manifest.webmanifest',
   './icon-192-v3.png', './icon-512-v3.png', './icon-maskable-512-v3.png',
   './apple-touch-icon-v3.png', './favicon-32-v3.png', './favicon-v3.ico'];
