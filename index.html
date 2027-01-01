@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v20</title>
+<title>BaSorg v21</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -424,20 +424,49 @@
   .t-size{color:var(--muted);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .more-row{display:block;width:100%;text-align:center;color:var(--accent);font-weight:720;
     font-size:15px;padding:14px 10px;min-height:52px}
-  /* ---------- CarPlay-/Kurzbefehle-Start (?carplay=1) ----------
-     iOS erlaubt Ton nicht immer ohne Tippen. Darum versucht der Player
-     erst selbst zu starten und zeigt sonst diesen einen großen Knopf,
-     der auch im Auto mit einem Blick zu treffen ist. */
-  .resume-banner{margin:0 0 16px;padding:18px;border-radius:var(--radius);
-    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-  .resume-banner .rb-title{font-size:19px;font-weight:780;letter-spacing:-.01em;overflow-wrap:anywhere}
-  .resume-banner .rb-detail{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
-  .resume-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    min-height:68px;margin-top:14px;border-radius:18px;background:var(--accent);
-    color:#fff;font-size:20px;font-weight:800;box-shadow:0 12px 26px rgba(230,62,46,.35)}
-  .resume-btn:active{transform:scale(.98)}
-  .resume-btn:disabled{opacity:.55;box-shadow:none}
-  .resume-btn svg{width:28px;height:28px;flex:none}
+  /* ---------- Kompakter Kopf + Micro-Chips unten (v21) ----------
+     Große Knöpfe „Ordner wählen“ / „MP3s wählen“ (und das …-Menü)
+     stehen nur oben, solange noch kein Ordner und keine Titel da
+     sind. Sobald eine Liste vorhanden ist, bleibt oben nur BaSorg
+     mit Version und Titelzahl – dieselben Funktionen sitzen dann
+     als kleine Chips fest unten über der Wiedergabeleiste und
+     nehmen oben keinen Platz mehr weg. */
+  body.has-library .top-actions{display:none}
+  body.has-library header.top{margin:2px 2px 12px;align-items:center}
+  body.has-library .brand-logo{width:42px;height:42px;border-radius:11px}
+  body.has-library h1{font-size:29px}
+  body.has-library .sub{font-size:13px;margin-top:2px}
+  .chip-bar{
+    position:fixed;left:12px;right:12px;z-index:8;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:760px;margin:0 auto;display:none;justify-content:center;gap:8px;
+  }
+  body.has-library .chip-bar{display:flex}
+  .micro-chip{
+    position:relative;display:inline-flex;align-items:center;gap:6px;
+    min-height:42px;min-width:44px;padding:0 14px;border-radius:999px;
+    background:var(--mini-bg);border:1px solid var(--line);color:var(--ink);
+    box-shadow:0 10px 28px rgba(0,0,0,.16);
+    -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+    font-size:13.5px;font-weight:700;white-space:nowrap;
+  }
+  .micro-chip:active{background:var(--surface-2)}
+  .micro-chip svg{width:16px;height:16px;color:var(--accent);flex:none}
+  .micro-chip.add-chip{color:var(--accent)}
+  .micro-chip.menu-chip{padding:0 12px;color:var(--muted)}
+  .micro-chip.menu-chip svg{width:20px;height:20px;color:inherit}
+  .micro-chip .menu-dot{position:absolute;top:5px;right:5px;width:10px;height:10px;
+    border-radius:50%;background:var(--accent);border:2px solid var(--surface);display:none}
+  .micro-chip.has-alert .menu-dot{display:block}
+  /* Wiedergabeleiste und Meldungen über die Chips heben. */
+  body.has-library .mini-bar{
+    bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-library .wrap{padding-bottom:84px}
+  body.has-library.has-mini .wrap{padding-bottom:172px}
+  body.has-library .toast{
+    bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-library.has-mini .toast{
+    bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .carplay-url-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
   .carplay-url-row input{flex:1 1 240px;min-width:0;min-height:50px;border:1px solid var(--line);
     border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;
@@ -453,10 +482,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v20 -> v21 -> v22 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v21 -> v22 -> v23 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v20</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v21</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -476,14 +505,6 @@
     </div>
   </header>
 
-  <div class="resume-banner" id="resumeBanner" hidden>
-    <div class="rb-title" id="resumeTitle">Weiter hören</div>
-    <div class="rb-detail" id="resumeDetail">Dein letzter Titel startet von vorne bei 0:00.</div>
-    <button class="resume-btn" id="resumeBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14Z"/></svg>
-      <span id="resumeBtnText">Weiter hören</span>
-    </button>
-  </div>
 
   <div class="layout">
     <section class="card player" aria-label="Player">
@@ -644,7 +665,7 @@
     <details id="carplayHelp">
       <summary>CarPlay &amp; Kurzbefehle: automatisch starten</summary>
       <p class="pwa-note"><strong>Was Handy und CarPlay zeigen:</strong> Beide zeigen dieselben Angaben. Auf dem Handy stehen unter Titel und Künstler <strong>„Monatsordner · Titelnummer“</strong> (zum Beispiel „November · 2 von 37“), darunter kleine Angaben mit dem wirklich angewandten Ausgleich (zum Beispiel „−3,4 dB Ausgleich“), Dateiformat und Dauer sowie „Als Nächstes“ mit dem folgenden Titel – bei Zufallswiedergabe steht dort ehrlich „Zufallswiedergabe“. Das Cover trägt auch auf dem Handy unten den schwarzen Balken mit BS-Logo und aktuellem Datum. In CarPlay „Jetzt läuft“ übergibt der Player Titel und Künstler, darunter die Zeile <strong>„Monatsordner · Titelnummer · Korrekturwert“</strong> (zum Beispiel „November · 2 von 37 · −7,4 dB“ – der echte Ordnername, die Nummer des Titels in diesem Ordner und der wirklich angewandte Lautstärke-Korrekturwert; ohne Korrektur steht dort „±0,0 dB“), das Cover aus der MP3 – oder sonst das schwarze BS-Logo als Cover – mit demselben schwarzen Balken unten, darin BS-Logo und aktuelles Datum, dazu Fortschritt, Dauer und die Knöpfe für Play/Pause sowie <strong>vorheriger und nächster Titel</strong> (seit v15 keine 10-Sekunden-Tasten mehr). Mehr Zeilen erlaubt Apple in CarPlay auch für andere Apps nicht; auf dem Handy ist dafür alles zu sehen. Nach einem Telefonat oder Mikrofon-Einsatz versucht der Player seit v15 außerdem von selbst, die Wiedergabe fortzusetzen und die CarPlay-Knöpfe neu anzumelden – eine von dir gedrückte Pause bleibt aber Pause. Ehrlich gesagt: <strong>Oben in CarPlay bleibt „Web“ als Quelle stehen.</strong> Diese Bezeichnung setzt iOS für Web-Apps selbst; ändern könnte sie nur eine native CarPlay-App aus dem App Store (dafür bräuchte es den kostenpflichtigen Entwickler-Account plus Apples CarPlay-Freigabe).</p>
-      <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl, mit großem „Weiter hören“-Knopf.</p>
+      <p class="pwa-note"><strong>Warum der Kurzbefehl bisher keine MP3s gezeigt hat:</strong> Safari und die BaSorg-App vom Home-Bildschirm haben <strong>getrennte Speicher</strong>. Deine geladenen MP3s liegen in der App – öffnet der Kurzbefehl die Adresse in Safari, sieht Safari sie nicht und will sie neu eingefügt haben. Das ist seit v14 so gelöst: Der Player lädt beim Start automatisch den zuletzt geladenen Ordner und letzten Titel aus dem Speicher, in dem er gerade läuft – ohne Dateiauswahl – und spielt den letzten Titel seit v21 gleich von selbst von vorne bei 0:00 ab, ohne Rückfrage und ohne Knopf. Erlaubt iOS den Ton ohne Tippen nicht, steht der Titel bereit und ein Tipp auf Play startet ihn.</p>
       <p class="pwa-note"><strong>Weg A – empfohlen: „App öffnen → BaSorg“</strong> (öffnet die echte Home-Bildschirm-App mit deinen MP3s). Einmalig in der iPhone-App „Kurzbefehle“ einrichten:</p>
       <ol>
         <li>Öffne <strong>Kurzbefehle</strong>, tippe unten auf <strong>Automation</strong>, dann oben auf <strong>+</strong>.</li>
@@ -653,13 +674,13 @@
         <li>Tippe auf <strong>App</strong> und wähle <strong>BaSorg</strong> aus der Liste. Steht BaSorg dort nicht, nimm Weg B unten.</li>
         <li>Stelle die Automation auf <strong>„Sofort ausführen“</strong> bzw. schalte <strong>„Vor Ausführen bestätigen“</strong> aus, dann <strong>Fertig</strong>.</li>
       </ol>
-      <p class="pwa-note">Beim Verbinden mit CarPlay öffnet sich dann die BaSorg-App direkt im zuletzt geladenen Ordner beim letzten Titel – nichts neu einfügen. Ein Tipp auf den großen <strong>„Weiter hören“</strong>-Knopf startet den letzten Titel von vorne bei 0:00.</p>
-      <p class="pwa-note"><strong>Weg B – falls BaSorg bei „App öffnen“ fehlt: „URL öffnen“.</strong> Gleiche Automation wie oben, aber als Aktion <strong>„URL öffnen“</strong> mit dieser Adresse (unten kopierbar): <code>https://basorg42.github.io/basorg-player/?carplay=1</code> Damit versucht der Player sogar, den letzten Titel gleich selbst von vorne zu starten; erlaubt iOS den Ton ohne Tippen nicht, steht der große „Weiter hören“-Knopf bereit.</p>
+      <p class="pwa-note">Beim Verbinden mit CarPlay öffnet sich dann die BaSorg-App direkt im zuletzt geladenen Ordner beim letzten Titel – nichts neu einfügen, keine Rückfrage: Die Musik startet von selbst von vorne bei 0:00. Erlaubt iOS den Ton ohne Tippen nicht, steht der Titel bereit und ein Tipp auf Play startet ihn.</p>
+      <p class="pwa-note"><strong>Weg B – falls BaSorg bei „App öffnen“ fehlt: „URL öffnen“.</strong> Gleiche Automation wie oben, aber als Aktion <strong>„URL öffnen“</strong> mit dieser Adresse (unten kopierbar): <code>https://basorg42.github.io/basorg-player/?carplay=1</code> Der Player startet den letzten Titel damit gleich selbst von vorne – wie beim normalen App-Start auch. Erlaubt iOS den Ton ohne Tippen nicht, steht der Titel bereit und ein Tipp auf Play startet ihn; eine Rückfrage gibt es nicht.</p>
       <div class="carplay-url-row">
         <input id="carplayUrl" type="text" readonly value="https://basorg42.github.io/basorg-player/?carplay=1" aria-label="Adresse für die Kurzbefehle-Automation" />
         <button class="add-btn" id="copyCarplayBtn" type="button">Adresse markieren</button>
       </div>
-      <p class="pwa-note"><strong>Wichtig für Weg B, einmalig zu Hause:</strong> Weil Safari einen eigenen Speicher hat, öffne die Adresse einmal zu Hause in <strong>Safari</strong>, wähle dort deinen Hauptordner und lade denselben Monatsordner wie in der App („Ordner laden“). Danach kennt auch Safari deine MP3s und der Kurzbefehl startet im Auto ohne neu einfügen – einsteigen, CarPlay verbindet sich, Musik läuft oder ein Tipp auf „Weiter hören“ genügt. Dieselbe Wirkung hat <code>?resume=1</code> statt <code>?carplay=1</code>.</p>
+      <p class="pwa-note"><strong>Wichtig für Weg B, einmalig zu Hause:</strong> Weil Safari einen eigenen Speicher hat, öffne die Adresse einmal zu Hause in <strong>Safari</strong>, wähle dort deinen Hauptordner und lade denselben Monatsordner wie in der App („Ordner laden“). Danach kennt auch Safari deine MP3s und der Kurzbefehl startet im Auto ohne neu einfügen – einsteigen, CarPlay verbindet sich, Musik läuft von selbst. Nur wenn iOS den Ton ohne Tippen blockiert, ist ein Tipp auf Play nötig. Das <code>?carplay=1</code> in der Adresse darf bleiben, nötig ist es seit v21 nicht mehr: Die App spielt beim Start immer direkt los, sobald eine Liste vorhanden ist.</p>
     </details>
     <details id="githubHelp">
       <summary>So bringst du BaSorg auf GitHub Pages</summary>
@@ -672,7 +693,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für das Update auf v20 ersetzt du nur die geänderten Dateien im Repository: <code>index.html</code> und <code>sw.js</code> (die ANLEITUNG.txt ist nur zum Lesen und muss nicht hochgeladen werden). Manifest und die BS-Logo-Dateien mit <code>-v3</code> sind unverändert und müssen nicht erneut hochgeladen werden. Neu in v20: „Weiter hören“ lädt denselben Ordner und denselben Titel wie zuletzt, startet ihn aber sauber von vorne bei 0:00 – kein Sprung auf eine gespeicherte Position, kein stummer Start, keine Wiederholungen, der Ton ist sofort da und ohne Aussetzer. Alles andere aus v19 bleibt, dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für das Update auf v21 ersetzt du nur die geänderten Dateien im Repository: <code>index.html</code> und <code>sw.js</code> (die ANLEITUNG.txt ist nur zum Lesen und muss nicht hochgeladen werden). Manifest und die BS-Logo-Dateien mit <code>-v3</code> sind unverändert und müssen nicht erneut hochgeladen werden. Neu in v21: Keine Rückfrage mehr beim Start – sobald die App läuft und eine Liste vorhanden ist, spielt der letzte Titel von selbst von vorne bei 0:00; blockiert iOS den Ton ohne Tippen, steht der Titel bereit und ein Tipp auf Play startet ihn. Die großen Knöpfe „Ordner wählen“ und „MP3s wählen“ stehen nur noch oben, wenn noch kein Ordner da ist; sobald alles gewählt ist, bleibt oben nur BaSorg mit Version und Titelzahl, und dieselben Funktionen sitzen als kleine Chips unten („Ordner“, „+ MP3s“, „•••“). Alles andere aus v20 bleibt (sauberer Start bei 0:00 ohne Aussetzer), dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -684,6 +705,17 @@
 <input class="sr" type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden />
 <input class="sr" type="file" id="folderInput" webkitdirectory directory multiple hidden />
 <audio id="audio" preload="auto" playsinline></audio>
+<div class="chip-bar" id="chipBar" aria-label="Ordner und Einstellungen">
+  <button class="micro-chip" id="addFolderChip" type="button" aria-label="Ordner wählen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+    Ordner
+  </button>
+  <button class="micro-chip add-chip" id="addChip" type="button" aria-label="MP3s wählen">+ MP3s</button>
+  <button class="micro-chip menu-chip" id="menuChip" type="button" aria-label="Einstellungen" aria-haspopup="dialog" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+    <span class="menu-dot" aria-hidden="true"></span>
+  </button>
+</div>
 <div class="mini-bar" id="miniBar" role="button" tabindex="0" aria-label="Zum Player springen">
   <div class="mini-cover">
     <img class="mini-logo bs-logo-img" src="icon-192-v3.png" alt="" />
@@ -757,7 +789,8 @@
   /* v20: Keine Positions-Wiederherstellung mehr. Der Sprung auf
      die gespeicherte Position (v18 pausiert, v19 stumm) hat auf
      Bas iPhone zweimal Aussetzer gemacht, statt sauber
-     fortzusetzen. Darum lädt „Weiter hören“/Auto-Restore nur
+     fortzusetzen. Darum lädt der Auto-Start (seit v21 ohne
+     Rückfrage, direkt beim App-Start) nur
      noch denselben Ordner und Titel und startet ihn sauber bei
      0:00: kein Seek auf eine gespeicherte Position, kein
      stummer Start, keine Wiederholungen – ein einziges play(),
@@ -796,6 +829,7 @@
   var els = {
     addTop:$('addTop'), addEmpty:$('addEmpty'),
     addFolderTop:$('addFolderTop'), addFolderEmpty:$('addFolderEmpty'),
+    addFolderChip:$('addFolderChip'), addChip:$('addChip'),
     empty:$('emptyState'), listArea:$('listArea'),
     list:$('trackList'), listMeta:$('listMeta'), clear:$('clearBtn'), headerSub:$('headerSub'),
     searchBox:$('searchBox'), search:$('searchInput'), noResults:$('noResults'),
@@ -814,7 +848,8 @@
     netPill:$('netPill'), netText:$('netText'),
     storedInfo:$('storedInfo'), offlineInfo:$('offlineInfo'), installInfo:$('installInfo'),
     packageBtn:$('packageBtn'), installBtn:$('installBtn'), updateBtn:$('updateBtn'),
-    menuBtn:$('menuBtn'), settingsBackdrop:$('settingsBackdrop'), settingsClose:$('settingsClose'),
+    menuBtn:$('menuBtn'), menuChip:$('menuChip'),
+    settingsBackdrop:$('settingsBackdrop'), settingsClose:$('settingsClose'),
     libraryTitle:$('libraryTitle'),
     viewFolders:$('viewFoldersBtn'), viewTracks:$('viewTracksBtn'),
     sortSelect:$('sortSelect'), sortDir:$('sortDirBtn'),
@@ -829,9 +864,7 @@
     miniTitle:$('miniTitle'), miniArtist:$('miniArtist'),
     miniPlay:$('miniPlayBtn'), miniPlayIcon:$('miniPlayIcon'),
     miniPauseIcon:$('miniPauseIcon'), miniNext:$('miniNextBtn'),
-    resumeBanner:$('resumeBanner'), resumeTitle:$('resumeTitle'),
-    resumeDetail:$('resumeDetail'), resumeBtn:$('resumeBtn'),
-    resumeBtnText:$('resumeBtnText'), carplayUrl:$('carplayUrl'),
+    carplayUrl:$('carplayUrl'),
     copyCarplayBtn:$('copyCarplayBtn')
   };
 
@@ -842,16 +875,10 @@
   var APP_VERSION = (($('appVersion') || {}).textContent || '').trim();
   var APP_TITLE = 'BaSorg' + (APP_VERSION ? ' ' + APP_VERSION : '');
   document.title = APP_TITLE;
-  /* Kurzbefehle-Start: ?carplay=1 (oder ?resume=1) öffnet direkt den
-     zuletzt geladenen Ordner/Titel und versucht, den Titel gleich
-     selbst von vorne zu starten. */
-  var resumeRequested = (function(){
-    try{
-      var q = new URLSearchParams(window.location.search);
-      var on = function(v){ return v !== null && v !== '0' && v !== 'false'; };
-      return on(q.get('carplay')) || on(q.get('resume'));
-    }catch(e){ return false; }
-  })();
+  /* v21: Kein Kurzbefehle-Sonderweg mehr nötig (?carplay=1 in einer
+     alten Automation darf bleiben, schadet aber nicht): Sobald die
+     App startet und eine Liste vorhanden ist, spielt der letzte
+     Titel von selbst von vorne bei 0:00 – ohne Rückfrage. */
 
   function toast(msg){
     els.toast.textContent = msg;
@@ -1329,7 +1356,6 @@
     } else if(currentId === null && job.loadedIds.length){
       selectTrack(job.loadedIds[0], false);
     }
-    if(audio.paused) showResumeBanner();
     return true;
   }
   function entriesInFolder(path){
@@ -1390,7 +1416,6 @@
     }
     hidePanel();
     render(); updateStoredInfo(); saveState(true);
-    if(audio.paused) showResumeBanner();
     toast('„' + label + '“ gelöscht – Übersicht bleibt erhalten');
   }
 
@@ -1465,7 +1490,6 @@
     /* Ordner-zuerst: Hauptordner mit Unterordnern (Monate) oder sehr viele
        Titel werden nur als Katalog gezeigt. Ein einzelner Ordner bzw.
        wenige direkt gewählte MP3s werden gleich geladen. */
-    if(audio.paused && !current()) showResumeBanner();
     var catalogOnly = hasSubfolders || newEntries.length > 80;
     if(catalogOnly || !newEntries.length){
       showCatalogSummary(folderName, audioFiles.length, totalSize,
@@ -2280,6 +2304,10 @@
   }
   function render(){
     var has = tracks.length > 0 || catalog.length > 0;
+    /* v21: Liste vorhanden -> oben kompakt (nur BaSorg, Version,
+       Titelzahl), große Knöpfe weg, Micro-Chips unten an. Ohne
+       Ordner/Titel umgekehrt: große Knöpfe oben, keine Chips. */
+    document.body.classList.toggle('has-library', has);
     els.empty.style.display = has ? 'none' : '';
     els.listArea.style.display = has ? '' : 'none';
     els.clear.classList.toggle('show', has);
@@ -2767,10 +2795,12 @@
     }
     if(recoveryTimer || !recoveryReady() || !audio.paused) return;
     if(recoveryAttempts >= 40){
-      /* Lange genug versucht (z. B. sehr langes Telefonat): großer
-         „Weiter hören“-Knopf als ehrlicher Ausweg statt Endlos-Schleife.
-         Beim Zurückkommen in die App wird erneut versucht. */
-      showResumeBanner();
+      /* Lange genug versucht (z. B. sehr langes Telefonat): ehrlich
+         aufhören statt Endlos-Schleife – der Titel steht bereit,
+         ein Tipp auf Play startet ihn. Keine Rückfrage, kein Banner. */
+      wantsPlayback = false;
+      clearRecoveryTimer();
+      setPlayingUI(false);
       return;
     }
     var delay = recoveryDelay;
@@ -2839,8 +2869,7 @@
       wantsPlayback = false;
       clearRecoveryTimer();
       setPlayingUI(false);
-      showResumeBanner();
-      toast('Wiedergabe hängt – tippe auf „Weiter hören“');
+      toast('Wiedergabe hängt – tippe auf Play');
       return;
     }
     hardReloads++;
@@ -2883,77 +2912,8 @@
     }
   }, 2500);
 
-  /* ---------- Weiter hören (CarPlay-/Kurzbefehle-Start) ---------- */
-  function showResumeBanner(){
-    els.resumeBtn.disabled = false;
-    var t = current();
-    if(t){
-      var d = displayTitleArtist(t);
-      var folder = folderLabelOf(t);
-      /* Steht das Element noch mitten im Titel (z. B. nach einer
-         Unterbrechung in derselben Sitzung), setzt ein Tipp einfach
-         fort – ohne Sprung. Nach einem Neustart steht es bei 0:00,
-         und genau so startet der Titel dann auch: von vorne. */
-      var pos = (audio.dataset && audio.dataset.uid === t.uid &&
-          isFinite(audio.currentTime)) ? audio.currentTime : 0;
-      els.resumeTitle.textContent = d.title;
-      els.resumeDetail.textContent = d.artist +
-        (folder ? ' · Ordner „' + folder + '“' : (t.album ? ' · ' + t.album : '')) +
-        ' – dein letzter Ordner ist schon geladen, nichts neu einfügen.' +
-        (pos > 5
-          ? ' Ein Tipp auf „Weiter hören“ setzt die Wiedergabe fort.'
-          : ' Ein Tipp auf „Weiter hören“ startet den Titel von vorne bei 0:00.');
-      els.resumeBtnText.textContent = 'Weiter hören';
-    } else if(catalog.length){
-      els.resumeTitle.textContent = 'Ordnerübersicht da – aber hier noch nichts geladen';
-      els.resumeDetail.textContent = 'Wichtig: Safari und die BaSorg-App vom ' +
-        'Home-Bildschirm haben getrennte Speicher. Was du in der App geladen ' +
-        'hast, sieht Safari nicht – und umgekehrt. Lade deshalb einmal zu ' +
-        'Hause in genau diesem Fenster deinen Monatsordner (Ordner öffnen, ' +
-        '„Ordner laden“). Danach startet der Kurzbefehl im Auto direkt beim ' +
-        'letzten Titel, ohne neu einfügen. Oder stelle den Kurzbefehl auf ' +
-        '„App öffnen → BaSorg“ um (Anleitung im …-Menü).';
-      els.resumeBtnText.textContent = 'Ordner ansehen';
-    } else {
-      els.resumeTitle.textContent = isStandalone()
-        ? 'Noch keine MP3s in der BaSorg-App'
-        : 'Hier sind noch keine MP3s geladen';
-      els.resumeDetail.textContent = 'Das ist kein Fehler: Safari und die ' +
-        'BaSorg-App vom Home-Bildschirm haben getrennte Speicher – deine in ' +
-        'der App geladenen MP3s sind hier nicht sichtbar. Lade einmal zu ' +
-        'Hause in genau diesem Fenster denselben Monatsordner (Hauptordner ' +
-        'wählen, Monatsordner öffnen, „Ordner laden“). Danach startet der ' +
-        'Kurzbefehl im Auto ohne neu einfügen. Steht BaSorg in Kurzbefehle ' +
-        'unter „App öffnen“, nimm stattdessen diese Aktion – sie öffnet die ' +
-        'echte App mit deinen MP3s (Anleitung im …-Menü).';
-      els.resumeBtnText.textContent = 'Zu Hause: Ordner laden';
-    }
-    els.resumeBanner.hidden = false;
-  }
-  function hideResumeBanner(){
-    els.resumeBanner.hidden = true;
-  }
-  function showLoadingBanner(){
-    els.resumeTitle.textContent = 'Letzter Ordner wird geladen …';
-    els.resumeDetail.textContent = 'Einen Moment – BaSorg holt deinen zuletzt ' +
-      'geladenen Ordner und Titel aus dem Speicher dieses Geräts.';
-    els.resumeBtnText.textContent = 'Einen Moment …';
-    els.resumeBtn.disabled = true;
-    els.resumeBanner.hidden = false;
-  }
-  els.resumeBtn.addEventListener('click', function(){
-    if(current()){ play(); return; }
-    if(catalog.length){
-      hideResumeBanner();
-      var list = document.querySelector('.list-card');
-      if(list) list.scrollIntoView({behavior:'smooth', block:'start'});
-      return;
-    }
-    openFolderPicker();
-  });
-
   /* ---------- Wiedergabe ---------- */
-  function selectTrack(id, autoplay){
+  function selectTrack(id, autoplay, autoStart){
     var t = null;
     for(var i = 0; i < tracks.length; i++) if(tracks[i].id === id) t = tracks[i];
     if(!t) return;
@@ -2991,7 +2951,7 @@
         if(audio.dataset) audio.dataset.uid = t.uid;
       }
       audio.playbackRate = speeds[speedIdx];
-      if(autoplay) return startPlayback();
+      if(autoplay) return startPlayback(autoStart);
       return false;
     }).catch(function(){
       if(currentId === id && seq === startSeq){
@@ -3007,19 +2967,19 @@
     var t = current();
     if(!t) return;
     if(!audio.dataset || audio.dataset.uid !== t.uid){
-      /* Titel noch nicht im Element (z. B. „Weiter hören“ nach einem
-         Neustart): laden und sauber bei 0:00 starten (v20). */
+      /* Titel noch nicht im Element (z. B. nach einem Neustart,
+         wenn iOS den Auto-Start blockiert hat): laden und sauber
+         bei 0:00 starten (v20/v21). */
       selectTrack(t.id, true);
       return;
     }
     return startPlayback();
   }
-  function startPlayback(){
+  function startPlayback(autoStart){
     var t = current();
     if(!t) return Promise.resolve(false);
     if(!audio.paused && !audio.ended){
       wantsPlayback = true;
-      hideResumeBanner();
       return Promise.resolve(true);
     }
     wantsPlayback = true;
@@ -3048,13 +3008,25 @@
     var p = audio.play();
     preloadNext();
     if(p && p.then){
-      return p.then(function(){ hideResumeBanner(); return true; })
+      return p.then(function(){ return true; })
         .catch(function(){
-          /* iOS blockiert Ton ohne Tippen (z. B. Kurzbefehle-Start)
-             oder die Ton-Sitzung hängt nach Telefonat/Mikrofon:
-             großer „Weiter hören“-Knopf plus automatische
-             Wiederaufnahme-Versuche mit wachsendem Abstand. */
-          showResumeBanner();
+          if(autoStart){
+            /* v21: Genau ein Auto-Start-Versuch beim App-Start.
+               Blockiert iOS den Ton ohne Tippen, wird nicht gefragt
+               und nicht endlos wiederholt: Der Titel steht bereit
+               (Anzeige bei 0:00, Play-Knopf aktiv), ein Tipp auf
+               Play startet ihn. wantsPlayback aus, damit Watchdog
+               und Wiederaufnahme den blockierten Start in Ruhe
+               lassen. */
+            wantsPlayback = false;
+            clearRecoveryTimer();
+            resetRecovery();
+            setPlayingUI(false);
+            return false;
+          }
+          /* Vom Nutzer gestartet, aber die Ton-Sitzung hängt z. B.
+             nach Telefonat/Mikrofon: automatische Wiederaufnahme-
+             Versuche mit wachsendem Abstand, kein Banner. */
           schedulePlaybackRecovery();
           return false;
         });
@@ -3109,7 +3081,6 @@
       showNowPlaying();
       els.cur.textContent='0:00'; els.dur.textContent='0:00';
       els.seek.value=0; setSeekFill(0);
-      if(!tracks.length) showResumeBanner();
     }
     render();
   }
@@ -3164,6 +3135,10 @@
   els.addEmpty.addEventListener('click', openPicker);
   els.addFolderTop.addEventListener('click', openFolderPicker);
   els.addFolderEmpty.addEventListener('click', openFolderPicker);
+  /* Micro-Chips unten (v21): dieselben Funktionen wie die großen
+     Knöpfe oben, nur klein – sichtbar, sobald eine Liste da ist. */
+  els.addChip.addEventListener('click', openPicker);
+  els.addFolderChip.addEventListener('click', openFolderPicker);
   fileInput.addEventListener('change', function(){
     addFiles(fileInput.files);
     fileInput.value = '';
@@ -3190,7 +3165,6 @@
     els.seek.value = 0; setSeekFill(0);
     els.search.value = '';
     render();
-    showResumeBanner();
     saveState(true);
     toast('Playlist, gespeicherte Kopien und Ordnerübersicht gelöscht');
   });
@@ -3318,7 +3292,6 @@
       lastProgressAt = Date.now();
       setPlayingUI(true);
       saveState(true);
-      hideResumeBanner();
       updateMediaSessionMetadata(current());
     });
     el.addEventListener('playing', function(){
@@ -3387,8 +3360,8 @@
     el.addEventListener('error', function(){
       if(el!==audio) return;
       /* Fehler im Schutzfenster nach dem Start: keine
-         Reload-Schleife – der Start versucht einmal play()
-         bzw. zeigt den „Weiter hören“-Knopf. */
+         Reload-Schleife – der Start versucht einmal play();
+         klappt es nicht, steht der Titel bereit für Play. */
       if(inStartGuard()) return;
       var t = current();
       if(wantsPlayback && t && el.src && el.dataset && el.dataset.uid === t.uid){
@@ -3671,10 +3644,8 @@
     syncLibraryControls();
   }
   function restoreLibrary(){
-    showLoadingBanner();
     if(!window.indexedDB){
       render();
-      showResumeBanner();
       return;
     }
     var state = null;
@@ -3763,33 +3734,30 @@
               }
           }
           if(!target) target = tracks[0];
-          /* v20: Immer – mit und ohne ?carplay=1 – den zuletzt
-             geladenen Ordner öffnen und den letzten Titel
-             bereitstellen, ganz ohne Dateiauswahl. Gestartet wird
-             von vorne bei 0:00; eine früher gespeicherte Position
-             wird nicht mehr verwendet. Nur mit ?carplay=1 wird die
-             Wiedergabe auch gleich versucht (Kurzbefehle-Start);
-             sonst steht der große „Weiter hören“-Knopf bereit.
-             Klappt der Ton ohne Tippen nicht, bleibt der Knopf
-             stehen. */
+          /* v21: Immer – mit und ohne ?carplay=1 – den zuletzt
+             geladenen Ordner öffnen und den letzten Titel sofort
+             von selbst von vorne bei 0:00 abspielen, ganz ohne
+             Dateiauswahl und ohne Rückfrage. Genau ein Versuch:
+             Blockiert iOS den Ton ohne Tippen, steht der Titel
+             bereit und ein Tipp auf Play startet ihn. Eine früher
+             gespeicherte Position wird nicht verwendet (v20). */
           viewMode = 'folders';
           currentFolder = browsingParts(target, commonRootName());
           lastLoadedFolder = currentFolder.slice();
           syncLibraryControls();
           render();
-          selectTrack(target.id, resumeRequested);
-          showResumeBanner();
+          selectTrack(target.id, true, true);
           saveState(true);
-        } else {
-          /* Kein Bestand in diesem Browser-Kontext (z. B. Kurzbefehl
-             öffnet Safari, MP3s liegen in der Home-Bildschirm-App):
-             klare Erklärung statt leerer Dateiauswahl. */
-          showResumeBanner();
         }
+        /* Kein Bestand in diesem Browser-Kontext (z. B. Kurzbefehl
+           öffnet Safari, MP3s liegen in der Home-Bildschirm-App)
+           oder nur Ordnerübersicht ohne geladene Titel: kein
+           Banner, keine Rückfrage. Ohne Liste stehen die großen
+           Knöpfe oben plus Leerzustand-Erklärung; mit Übersicht
+           stehen die Ordner in der Liste und die Chips unten. */
       })
       .catch(function(){
         render();
-        showResumeBanner();
       });
   }
 
@@ -3808,19 +3776,32 @@
     else if(deferredInstall) els.installInfo.textContent = 'Bereit zur Installation';
     else els.installInfo.textContent = 'Über Safari auf den Home-Bildschirm';
   }
+  /* Hinweis-Punkt (Update/Installation) an beiden …-Knöpfen:
+     oben im Kopf und am Micro-Chip unten (v21). */
+  function setMenuAlert(on){
+    els.menuBtn.classList.toggle('has-alert', !!on);
+    if(els.menuChip) els.menuChip.classList.toggle('has-alert', !!on);
+  }
   function openSettings(){
     els.settingsBackdrop.hidden = false;
     els.menuBtn.setAttribute('aria-expanded', 'true');
+    if(els.menuChip) els.menuChip.setAttribute('aria-expanded', 'true');
     els.settingsClose.focus();
   }
   function closeSettings(){
     els.settingsBackdrop.hidden = true;
     els.menuBtn.setAttribute('aria-expanded', 'false');
-    els.menuBtn.focus();
+    if(els.menuChip) els.menuChip.setAttribute('aria-expanded', 'false');
+    /* Fokus zurück auf den sichtbaren …-Knopf: mit Liste der Chip
+       unten, ohne Liste der Knopf oben. */
+    var back = document.body.classList.contains('has-library')
+      ? els.menuChip : els.menuBtn;
+    if(back) back.focus();
   }
   function initPwaUi(){
     packageBtnHtml = els.packageBtn.innerHTML;
     els.menuBtn.addEventListener('click', openSettings);
+    if(els.menuChip) els.menuChip.addEventListener('click', openSettings);
     els.settingsClose.addEventListener('click', closeSettings);
     els.settingsBackdrop.addEventListener('click', function(e){
       if(e.target === els.settingsBackdrop) closeSettings();
@@ -3853,13 +3834,13 @@
       e.preventDefault();
       deferredInstall = e;
       els.installBtn.style.display = '';
-      els.menuBtn.classList.add('has-alert');
+      setMenuAlert(true);
       updateInstallInfo();
     });
     window.addEventListener('appinstalled', function(){
       deferredInstall = null;
       els.installBtn.style.display = 'none';
-      els.menuBtn.classList.remove('has-alert');
+      setMenuAlert(false);
       updateInstallInfo();
       toast('BaSorg ist installiert');
     });
@@ -3912,7 +3893,7 @@
           if(worker.state === 'installed'){
             if(navigator.serviceWorker.controller){
               els.updateBtn.style.display = '';
-              els.menuBtn.classList.add('has-alert');
+              setMenuAlert(true);
               toast('Update verfügbar – im …-Menü neu laden');
             } else {
               markActive();
@@ -4076,22 +4057,30 @@
     '  der Liste steht). Dann „Sofort ausführen“ bzw.',
     '  „Vor Ausführen bestätigen“ aus. Das öffnet die echte',
     '  App mit deinen MP3s, direkt im zuletzt geladenen',
-    '  Ordner beim letzten Titel – ein Tipp auf den großen',
-    '  „Weiter hören“-Knopf startet den letzten Titel',
-    '  von vorne bei 0:00.',
+    '  Ordner beim letzten Titel – die Musik startet von',
+    '  selbst von vorne bei 0:00, ohne Rückfrage. Nur',
+    '  wenn iOS den Ton ohne Tippen blockiert, ist ein',
+    '  Tipp auf Play nötig.',
     '  Weg B (falls BaSorg bei „App öffnen“ fehlt): Aktion',
     '  „URL öffnen“ mit dieser Adresse:',
     '  https://basorg42.github.io/basorg-player/?carplay=1',
-    '  Dann versucht der Player sogar, den letzten Titel',
-    '  gleich selbst von vorne zu starten. Voraussetzung,',
-    '  einmalig zu Hause: die',
+    '  Der Player startet den letzten Titel dann gleich',
+    '  selbst von vorne. Voraussetzung, einmalig zu',
+    '  Hause: die',
     '  Adresse in Safari öffnen und dort denselben',
     '  Monatsordner laden („Ordner laden“), weil Safari',
     '  einen eigenen Speicher hat. Danach startet der',
     '  Kurzbefehl im Auto ohne neu einfügen.',
     '  Der Player lädt beim Start immer automatisch den',
-    '  zuletzt geladenen Ordner und letzten Titel – auch',
-    '  ohne Kurzbefehl, ganz ohne Dateiauswahl.',
+    '  zuletzt geladenen Ordner und letzten Titel und',
+    '  spielt ihn direkt ab – auch ohne Kurzbefehl, ganz',
+    '  ohne Dateiauswahl und ohne Rückfrage.',
+    '- Große Knöpfe „Ordner wählen“ und „MP3s wählen“',
+    '  stehen nur oben, wenn noch kein Ordner da ist.',
+    '  Sobald alles gewählt ist, bleibt oben nur BaSorg',
+    '  mit Version und Titelzahl; dieselben Funktionen',
+    '  sitzen dann als kleine Chips unten: „Ordner“,',
+    '  „+ MP3s“ und „•••“ für die Einstellungen.',
     '- Ausgleich: Standard ist der hintergrundsichere Modus',
     '  (laute Titel werden abgesenkt). Nur der Boost-Modus hebt',
     '  leise Titel bis +14 dB an – dafür stoppt die Musik dann',
@@ -4103,17 +4092,19 @@
     '  bleiben davon unberührt – dann wählst du den Ordner einfach',
     '  noch einmal aus.',
     '- Für ein Update ersetzt du nur die geänderten',
-    '  Dateien im Repository. Bei v20 sind das nur',
+    '  Dateien im Repository. Bei v21 sind das nur',
     '  index.html und sw.js; die ANLEITUNG.txt ist nur',
     '  zum Lesen und muss nicht hochgeladen werden.',
     '  Manifest und BS-Logo-Dateien mit "-v3" sind',
-    '  unverändert. Neu in v20: „Weiter hören“ lädt',
-    '  denselben Ordner und Titel wie zuletzt, startet',
-    '  ihn aber sauber von vorne bei 0:00 – kein Sprung',
-    '  auf eine gespeicherte Position, kein stummer',
-    '  Start, keine Wiederholungen, Ton sofort und ohne',
-    '  Aussetzer. Alles andere aus v19 bleibt, dazu',
-    '  aus v17',
+    '  unverändert. Neu in v21: keine Rückfrage mehr',
+    '  beim Start – sobald eine Liste vorhanden ist,',
+    '  spielt der letzte Titel von selbst von vorne',
+    '  bei 0:00; blockiert iOS den Ton ohne Tippen,',
+    '  steht der Titel bereit und ein Tipp auf Play',
+    '  startet ihn. Große Knöpfe nur noch ohne Ordner',
+    '  oben, sonst kleine Chips unten. Alles andere',
+    '  aus v20 bleibt (sauberer Start bei 0:00 ohne',
+    '  Aussetzer), dazu aus v17',
     '  Handy-Ansicht wie CarPlay mit Cover-Balken,',
     '  „Monatsordner · Titelnummer“, Ausgleichs-Angaben',
     '  und „Als Nächstes“, aus v16 Zeile und Cover-Balken',
@@ -4121,7 +4112,7 @@
     '  statt 10-Sekunden-Tasten in CarPlay und',
     '  automatischer Neustart-Versuch nach Telefonat',
     '  oder Mikrofon, aus v14 der Start beim letzten',
-    '  Ordner/Titel mit „Weiter hören“.',
+    '  Ordner/Titel.',
     '',
     'Zeigt der Home-Bildschirm noch das alte Icon?',
     'Safari speichert das Icon im Zwischenspeicher und',
@@ -4253,13 +4244,6 @@
     if(help) help.removeAttribute('open');
     var carplayHelp = q('#carplayHelp');
     if(carplayHelp) carplayHelp.removeAttribute('open');
-    var resumeBanner = q('#resumeBanner');
-    if(resumeBanner) resumeBanner.hidden = true;
-    var resumeBtn = q('#resumeBtn');
-    if(resumeBtn) resumeBtn.disabled = false;
-    resetText('resumeTitle', 'Weiter hören');
-    resetText('resumeDetail', 'Dein letzter Titel startet von vorne bei 0:00.');
-    resetText('resumeBtnText', 'Weiter hören');
     var titleEl = q('title');
     if(titleEl) titleEl.textContent = APP_TITLE;
     var settingsBackdrop = q('#settingsBackdrop');
@@ -4268,6 +4252,11 @@
     if(menuBtn){
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.classList.remove('has-alert');
+    }
+    var menuChip = q('#menuChip');
+    if(menuChip){
+      menuChip.setAttribute('aria-expanded', 'false');
+      menuChip.classList.remove('has-alert');
     }
     var sortSelect = q('#sortSelect');
     if(sortSelect){
