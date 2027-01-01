@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v3.png" id="favicon32Link" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" id="faviconLink" />
 <link rel="shortcut icon" href="favicon-v3.ico" id="shortcutIconLink" />
-<title>BaSorg v19</title>
+<title>BaSorg v20</title>
 <style>
   :root{
     --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --ink:#17171c; --muted:#6e6e7a;
@@ -426,7 +426,7 @@
     font-size:15px;padding:14px 10px;min-height:52px}
   /* ---------- CarPlay-/Kurzbefehle-Start (?carplay=1) ----------
      iOS erlaubt Ton nicht immer ohne Tippen. Darum versucht der Player
-     erst selbst fortzusetzen und zeigt sonst diesen einen großen Knopf,
+     erst selbst zu starten und zeigt sonst diesen einen großen Knopf,
      der auch im Auto mit einem Blick zu treffen ist. */
   .resume-banner{margin:0 0 16px;padding:18px;border-radius:var(--radius);
     background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -453,10 +453,10 @@
       <img class="brand-logo bs-logo-img" src="icon-192-v3.png" alt="BaSorg-Logo" width="58" height="58" />
       <div class="brand-text">
       <!-- Versionsnummer: steht immer neben dem App-Namen und wird bei
-           JEDER Änderung um 1 erhöht (v19 -> v20 -> v21 ...). Das ist die
+           JEDER Änderung um 1 erhöht (v20 -> v21 -> v22 ...). Das ist die
            einzige Stelle, an der sie gepflegt wird – Titel, GitHub-Paket
            und Offline-Cache übernehmen sie automatisch per JavaScript. -->
-      <h1>BaSorg <span class="app-version" id="appVersion">v19</span></h1>
+      <h1>BaSorg <span class="app-version" id="appVersion">v20</span></h1>
       <div class="sub" id="headerSub">Hauptordner wählen – erst Ordner ansehen, dann einen laden</div>
       </div>
     </div>
@@ -478,7 +478,7 @@
 
   <div class="resume-banner" id="resumeBanner" hidden>
     <div class="rb-title" id="resumeTitle">Weiter hören</div>
-    <div class="rb-detail" id="resumeDetail">Dein letzter Titel wird fortgesetzt.</div>
+    <div class="rb-detail" id="resumeDetail">Dein letzter Titel startet von vorne bei 0:00.</div>
     <button class="resume-btn" id="resumeBtn" type="button">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14Z"/></svg>
       <span id="resumeBtnText">Weiter hören</span>
@@ -653,8 +653,8 @@
         <li>Tippe auf <strong>App</strong> und wähle <strong>BaSorg</strong> aus der Liste. Steht BaSorg dort nicht, nimm Weg B unten.</li>
         <li>Stelle die Automation auf <strong>„Sofort ausführen“</strong> bzw. schalte <strong>„Vor Ausführen bestätigen“</strong> aus, dann <strong>Fertig</strong>.</li>
       </ol>
-      <p class="pwa-note">Beim Verbinden mit CarPlay öffnet sich dann die BaSorg-App direkt im zuletzt geladenen Ordner beim letzten Titel – nichts neu einfügen. Ein Tipp auf den großen <strong>„Weiter hören“</strong>-Knopf startet die Musik an der alten Stelle.</p>
-      <p class="pwa-note"><strong>Weg B – falls BaSorg bei „App öffnen“ fehlt: „URL öffnen“.</strong> Gleiche Automation wie oben, aber als Aktion <strong>„URL öffnen“</strong> mit dieser Adresse (unten kopierbar): <code>https://basorg42.github.io/basorg-player/?carplay=1</code> Damit versucht der Player sogar, die Wiedergabe gleich selbst fortzusetzen; erlaubt iOS den Ton ohne Tippen nicht, steht der große „Weiter hören“-Knopf bereit.</p>
+      <p class="pwa-note">Beim Verbinden mit CarPlay öffnet sich dann die BaSorg-App direkt im zuletzt geladenen Ordner beim letzten Titel – nichts neu einfügen. Ein Tipp auf den großen <strong>„Weiter hören“</strong>-Knopf startet den letzten Titel von vorne bei 0:00.</p>
+      <p class="pwa-note"><strong>Weg B – falls BaSorg bei „App öffnen“ fehlt: „URL öffnen“.</strong> Gleiche Automation wie oben, aber als Aktion <strong>„URL öffnen“</strong> mit dieser Adresse (unten kopierbar): <code>https://basorg42.github.io/basorg-player/?carplay=1</code> Damit versucht der Player sogar, den letzten Titel gleich selbst von vorne zu starten; erlaubt iOS den Ton ohne Tippen nicht, steht der große „Weiter hören“-Knopf bereit.</p>
       <div class="carplay-url-row">
         <input id="carplayUrl" type="text" readonly value="https://basorg42.github.io/basorg-player/?carplay=1" aria-label="Adresse für die Kurzbefehle-Automation" />
         <button class="add-btn" id="copyCarplayBtn" type="button">Adresse markieren</button>
@@ -672,7 +672,7 @@
         <li>Nach ein bis zwei Minuten ist deine Adresse fertig, zum Beispiel <code>https://DEIN-NAME.github.io/basorg-player/</code>. Öffne sie einmal in <strong>Safari</strong> auf dem iPhone.</li>
         <li>Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>. Ab dann startet BaSorg mit dem neuen BS-Logo wie eine App – und nach diesem ersten Öffnen auch komplett offline.</li>
       </ol>
-      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für v19 ersetzt du <strong>alle</strong> Dateien im Repository durch die neuen aus dem Paket. Die BS-Logo-Dateien mit <code>-v3</code> und <code>favicon-v3.ico</code> bleiben gleich wie in v13 – sie werden einfach mit ersetzt. Nur falls im Repository noch alte Icon-Dateien mit <code>-v2</code> im Namen oder eine alte <code>favicon.ico</code> liegen, lösche diese. Neu in v19: „Weiter hören“ startet jetzt stumm, springt auf die gespeicherte Position (z. B. 1:50), wartet, bis Safari dort wirklich angekommen ist, und schaltet erst dann den Ton ein – keine Aussetzer mehr und kein Ton ab 0:00, höchstens eine kurze Wartezeit mit der Anzeige „Weiter geht es bei 1:50 …“. Alles andere aus v18 bleibt, dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
+      <p class="pwa-note">Jeder mit dem Link kann den Player öffnen, aber niemand sieht deine Musik – sie liegt nur auf deinem iPhone. Für das Update auf v20 ersetzt du nur die geänderten Dateien im Repository: <code>index.html</code> und <code>sw.js</code> (die ANLEITUNG.txt ist nur zum Lesen und muss nicht hochgeladen werden). Manifest und die BS-Logo-Dateien mit <code>-v3</code> sind unverändert und müssen nicht erneut hochgeladen werden. Neu in v20: „Weiter hören“ lädt denselben Ordner und denselben Titel wie zuletzt, startet ihn aber sauber von vorne bei 0:00 – kein Sprung auf eine gespeicherte Position, kein stummer Start, keine Wiederholungen, der Ton ist sofort da und ohne Aussetzer. Alles andere aus v19 bleibt, dazu aus v17 Handy-Ansicht wie CarPlay mit Cover-Balken, „Monatsordner · Titelnummer“, Ausgleichs-Angaben und „Als Nächstes“, aus v16 Zeile und Cover-Balken in CarPlay/Sperrbildschirm, aus v15 die Titel-Tasten statt der 10-Sekunden-Tasten und der automatische Neustart-Versuch nach Telefonat oder Mikrofon, aus v14 der automatische Start beim letzten Ordner/Titel mit großem „Weiter hören“-Knopf.</p>
       <p class="pwa-note"><strong>Altes Icon auf dem Home-Bildschirm?</strong> Safari speichert das Icon im Zwischenspeicher und aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht von selbst. So kommt das neue BS-Logo: 1. Alle Paketdateien im Repository ersetzen und die alten <code>-v2</code>-Icons plus <code>favicon.ico</code> dort löschen. 2. Das alte BaSorg-Symbol vom Home-Bildschirm löschen (lange drücken → App entfernen → Vom Home-Bildschirm entfernen) – deine gespeicherten MP3s bleiben erhalten. 3. Deine Adresse in Safari neu öffnen und die Seite einmal komplett laden. 4. Teilen → Zum Home-Bildschirm: Jetzt erscheinen das schwarze BS-Logo und der Name „BaSorg“. Die neuen Dateinamen mit „-v3“ zwingen Safari, das Logo frisch zu laden statt das alte aus dem Cache zu nehmen.</p>
     </details>
   </section>
@@ -754,21 +754,18 @@
   var deferredInstall = null;
   var swRegistration = null;
   var reloadingForUpdate = false;
-  var restorePosition = 0;
-  /* v19: „Weiter hören“ ohne Aussetzer – stummer Start. Der Sprung
-     auf die gespeicherte Position (z. B. 1:50) im pausierten Zustand
-     (v18) hat auf dem iPhone nicht gehalten: Safari spielte erst ab
-     0:00, setzte zweimal aus und fand erst beim dritten Versuch die
-     Position. Jetzt startet der Titel stumm (muted), springt während
-     der stummen Wiedergabe, wartet auf „seeked“ und prüft, ob die
-     Position wirklich sitzt – springt Safari zurück, wird still
-     erneut gesprungen. Erst dann kommt der Ton.
-     pendingStart = vorgemerkte Position bzw. laufender stummer Start
-     vor dem ersten Ton; startGuardUntil = Schutzfenster nach einem
-     Start, in dem Watchdog/Resume-Schutz nicht eingreifen und nichts
-     neu laden. */
+  /* v20: Keine Positions-Wiederherstellung mehr. Der Sprung auf
+     die gespeicherte Position (v18 pausiert, v19 stumm) hat auf
+     Bas iPhone zweimal Aussetzer gemacht, statt sauber
+     fortzusetzen. Darum lädt „Weiter hören“/Auto-Restore nur
+     noch denselben Ordner und Titel und startet ihn sauber bei
+     0:00: kein Seek auf eine gespeicherte Position, kein
+     stummer Start, keine Wiederholungen – ein einziges play(),
+     Ton sofort. Eine Position wird nicht mehr gespeichert.
+     startGuardUntil = Schutzfenster nach einem Start, in dem
+     Watchdog/Resume-Schutz nicht eingreifen und nichts neu
+     laden, damit der Start ohne Aussetzer durchläuft. */
   var startSeq = 0;
-  var pendingStart = null;
   var startGuardUntil = 0;
   var packageBtnHtml = '';
   /* Mediathek: Ordneransicht + Sortierung */
@@ -846,7 +843,8 @@
   var APP_TITLE = 'BaSorg' + (APP_VERSION ? ' ' + APP_VERSION : '');
   document.title = APP_TITLE;
   /* Kurzbefehle-Start: ?carplay=1 (oder ?resume=1) öffnet direkt den
-     zuletzt geladenen Ordner/Titel und versucht fortzusetzen. */
+     zuletzt geladenen Ordner/Titel und versucht, den Titel gleich
+     selbst von vorne zu starten. */
   var resumeRequested = (function(){
     try{
       var q = new URLSearchParams(window.location.search);
@@ -1649,13 +1647,6 @@
      - boost: volle Korrektur über den GainNode (bis +14 dB).
      - off: Original-Lautstärke. */
   function applyGain(track, instant){
-    /* v19: Während des stummen Starts bleibt es stumm – kein
-       Ausgleich, keine AGC-Umschaltung, bis die Position sitzt und
-       der Ton eingeschaltet wird. */
-    if(pendingStart && pendingStart.silent){
-      muteForSilentStart();
-      return;
-    }
     var gainDb = (track && track.gainDb != null) ? track.gainDb : 0;
     if(normMode === 'boost'){
       if(!gainNode || !actx) return;
@@ -1770,10 +1761,6 @@
   }
   function queueAnalysis(track, chainNext, priority){
     if(!track) return;
-    /* v19: Lautstärke-Vermessung erst nach stabilem Start – während
-       des stummen Starts wird nichts vermessen; danach stößt das
-       Einschalten des Tons die Vermessung selbst an. */
-    if(pendingStart && pendingStart.silent) return;
     if(track.gainDb!=null){
       if(chainNext) queueNextAnalysis(track);
       return;
@@ -1816,10 +1803,8 @@
         saveTrackMeta(track);
         if(track.chainNext){
           track.chainNext = false;
-          /* Nur den nächsten Titel vorbereiten, nie die ganze Bibliothek.
-             Nicht während des stummen Starts (v19). */
-          if(normMode !== 'off' && !audio.paused &&
-             !(pendingStart && pendingStart.silent)) queueNextAnalysis(track);
+          /* Nur den nächsten Titel vorbereiten, nie die ganze Bibliothek. */
+          if(normMode !== 'off' && !audio.paused) queueNextAnalysis(track);
         }
       }
       processAnalysisQueue();
@@ -1855,8 +1840,6 @@
   /* Laufende Nachregelung für Titel ohne Vorab-Messung */
   setInterval(function(){
     var t = current();
-    /* v19: keine laufende Nachregelung während des stummen Starts. */
-    if(pendingStart && pendingStart.silent) return;
     if(normMode !== 'boost' || !t || !t.agc || audio.paused || !analyserNode || !gainNode) return;
     var rms = 0, i, v;
     if(analyserNode.getFloatTimeDomainData){
@@ -1891,11 +1874,6 @@
      spielt die ganze Zeit. */
   function swapToDirectAudio(){
     var wasPlaying = !audio.paused && !audio.ended;
-    var pos = audio.currentTime || 0;
-    /* Läuft gerade ein stummer Start, ist die vorgemerkte Position
-       die richtige – das Element steht dann noch bei 0:00. */
-    if(pendingStart && pendingStart.silent) pos = pendingStart.position;
-    clearPendingStart();
     var old = audio;
     var fresh = document.createElement('audio');
     fresh.id = 'audio';
@@ -1915,26 +1893,13 @@
     suppressPauseRecovery = false;
     sourceNode = null; gainNode = null; analyserNode = null; compNode = null;
     if(actx){ try{ actx.close(); }catch(e){} actx = null; }
-    /* Auch hier (v19): stumm auf die alte Position starten und erst
-       Ton an, wenn sie sitzt – kein Ton ab 0:00, keine Aussetzer.
-       War pausiert, wird nicht im Pausenzustand gesprungen; die
-       Position bleibt vorgemerkt, bis „Weiter hören“ stumm startet. */
-    var swapSeq = ++startSeq;
-    if(pos > 1 || wasPlaying) beginStartGuard(8000);
-    var swapPending = null;
-    if(pos > 1 && t){
-      swapPending = {id:t.id, uid:t.uid, position:pos, seq:swapSeq,
-        playPromise:null, silent:false, stopSilent:null};
-      pendingStart = swapPending;
-      restorePosition = pos;
-    }
-    fresh.playbackRate = speeds[speedIdx];
+    /* v20: Auch hier kein Sprung auf eine alte Position (das waren
+       die Aussetzer) – das frische Element startet den Titel sauber
+       bei 0:00, mit einem einzigen play() und Ton sofort. */
     if(wasPlaying){
-      if(swapPending) beginSilentStart(swapPending);
-      else{
-        var p = fresh.play();
-        if(p && p.catch) p.catch(function(){ schedulePlaybackRecovery(); });
-      }
+      beginStartGuard(6000);
+      var p = fresh.play();
+      if(p && p.catch) p.catch(function(){ schedulePlaybackRecovery(); });
     }
   }
 
@@ -2693,11 +2658,11 @@
         ? audio.duration
         : (t && t.duration && isFinite(t.duration) ? t.duration : 0);
       if(duration > 0){
-        var position = (pendingStart && t && pendingStart.id === t.id)
-          ? pendingStart.position
-          : ((t && audio.dataset && audio.dataset.uid === t.uid &&
-              (audio.currentTime || 0) > 2)
-            ? audio.currentTime : (restorePosition || audio.currentTime || 0));
+        /* Nur die echte Position des Elements (CarPlay-Fortschritt);
+           eine gespeicherte Start-Position gibt es seit v20 nicht. */
+        var position = (t && audio.dataset && audio.dataset.uid === t.uid &&
+            isFinite(audio.currentTime))
+          ? audio.currentTime : 0;
         navigator.mediaSession.setPositionState({
           duration: duration,
           playbackRate: audio.playbackRate || speeds[speedIdx] || 1,
@@ -2720,16 +2685,14 @@
     set('nexttrack', function(){ step(1, false); });
     set('previoustrack', function(){
       if(audio.currentTime > 3){
-        clearPendingStart(true); restorePosition = 0;
         audio.currentTime = 0; updateMediaSessionPosition(true); saveState(true);
       }
       else step(-1, false);
     });
     set('seekto', function(d){
       if(d && d.seekTime != null && isFinite(audio.duration)){
-        clearPendingStart(true);
-        restorePosition = Math.max(0, Math.min(d.seekTime, audio.duration));
-        audio.currentTime = restorePosition;
+        /* Eigenes Spulen über den CarPlay-Fortschrittsbalken. */
+        audio.currentTime = Math.max(0, Math.min(d.seekTime, audio.duration));
         updateMediaSessionPosition(true);
         saveState(true);
       }
@@ -2765,225 +2728,16 @@
      neu erklärt, ein vorhandener AudioContext (Boost) fortgesetzt und
      Media-Session-Metadaten/Handler/Status neu angemeldet. Eine Pause
      des Nutzers setzt wantsPlayback zurück und wird nie überstimmt. */
-  /* ---------- Stummer Start auf die gespeicherte Position (v19) ----------
-     Der Sprung im pausierten Zustand (v18) hat auf Bas iPhone nicht
-     gehalten: Safari spielte erst ab 0:00, setzte zweimal aus und
-     fand erst beim dritten Versuch die gespeicherte Position. Darum
-     jetzt: Titel stumm starten (muted, Lautstärke 0, ohne Wechsel
-     der Ton-Kette), während der stummen Wiedergabe auf die Position
-     springen, „seeked“ abwarten UND prüfen, ob currentTime wirklich
-     nahe am Ziel steht (Toleranz 1,5 s) und dort kurz stabil bleibt.
-     Springt Safari zurück, wird still erneut gesprungen (begrenzt).
-     Erst wenn die Position sitzt, kommt der Ton. Nach ca. 6 s wird
-     der Ton an der besten erreichten Position eingeschaltet, statt
-     endlos stumm zu bleiben. Kein Reload der Datei, kein zweites
-     play(); Vermessung/Ausgleich erst nach dem stabilen Start. */
+  /* ---------- Start-Schutzfenster (v20) ----------
+     In den ersten Sekunden nach einem Start greifen Watchdog und
+     Resume-Schutz nicht ein und laden nichts neu – der eine Start
+     läuft ohne Aussetzer durch. Danach gilt wieder die normale
+     Wiederaufnahme nach Telefonat/Mikrofon. */
   function beginStartGuard(ms){
     startGuardUntil = Math.max(startGuardUntil, Date.now() + (ms || 7000));
     lastProgressAt = Date.now();
   }
   function inStartGuard(){ return Date.now() < startGuardUntil; }
-  function muteForSilentStart(){
-    try{ audio.muted = true; }catch(e){}
-    try{ audio.volume = 0; }catch(e){}
-    /* Boost-Kette bleibt, wie sie ist – nur ihr Pegel geht auf 0. */
-    if(gainNode && actx){
-      try{ gainNode.gain.setTargetAtTime(0, actx.currentTime, 0.03); }catch(e){}
-    }
-  }
-  function unmuteAfterSilentStart(){
-    try{ audio.muted = false; }catch(e){}
-    try{ audio.volume = 1; }catch(e){}
-    /* Jetzt erst den Ausgleich des Titels anwenden (v19). Der
-       Aufrufer hat pending.silent vorher zurückgesetzt, damit
-       applyGain nicht wieder stumm schaltet. */
-    applyGain(current());
-  }
-  /* Vorgemerkten/stummen Start verwerfen (Titelwechsel, Spulen,
-     Neustart des Titels). Läuft er schon stumm, wird der Ton wieder
-     eingeschaltet; ohne keepPlaying wird das Element angehalten,
-     damit nichts Falsches hörbar wird. */
-  function clearPendingStart(keepPlaying){
-    var pending = pendingStart;
-    if(!pending) return;
-    pendingStart = null;
-    if(pending.stopSilent) pending.stopSilent();
-    if(pending.silent){
-      pending.silent = false;
-      pending.playPromise = null;
-      if(!keepPlaying){
-        suppressPauseRecovery = true;
-        try{ audio.pause(); }catch(e){}
-        suppressPauseRecovery = false;
-      }
-      unmuteAfterSilentStart();
-    }
-  }
-  function beginSilentStart(pending){
-    if(pending.playPromise) return pending.playPromise;
-    var t = current();
-    if(!t || pending.id !== t.id) return Promise.resolve(false);
-    wantsPlayback = true;
-    resetRecovery();
-    clearRecoveryTimer();
-    beginStartGuard(9000);
-    pending.silent = true;
-    muteForSilentStart();
-    declarePlaybackAudioSession();
-    setupMediaSession();
-    /* Standard-Modus: direkt über das <audio>-Element, kein
-       AudioContext. Die Web-Audio-Kette gibt es nur im Boost-Modus
-       und wird hier nicht gewechselt, nur stumm geschaltet. */
-    if(normMode === 'boost' && !ensureGraph()){
-      normMode = 'background';
-      updateNormUI();
-      toast('Boost auf diesem Gerät nicht verfügbar – Ausgleich läuft im Hintergrund-Modus');
-      muteForSilentStart();
-    }
-    updateNowInfo(t);
-    updateMediaSessionMetadata(t);
-    showSeekingBanner(pending.position);
-    els.cur.textContent = fmt(pending.position);
-    var position = pending.position, target = position, seq = pending.seq;
-    var el = audio;
-    pending.playPromise = new Promise(function(resolve){
-      var done = false, attempts = 0;
-      var seekIssuedAt = 0, seekedAt = 0, goodChecks = 0;
-      var startedAt = Date.now(), finalSeekAt = 0, pollTimer = null;
-      function cleanup(){
-        if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
-        el.removeEventListener('seeked', onSeeked);
-        if(pending.stopSilent === stop) pending.stopSilent = null;
-      }
-      function stop(){
-        if(done) return;
-        done = true;
-        cleanup();
-        resolve(false);
-      }
-      pending.stopSilent = stop;
-      function positioned(){
-        var ct = el.currentTime || 0;
-        return ct >= target - 1.5 && ct <= target + 3;
-      }
-      function finish(){
-        if(done) return;
-        done = true;
-        cleanup();
-        if(seq !== startSeq || currentId !== pending.id || el !== audio){
-          resolve(false);
-          return;
-        }
-        pending.silent = false;
-        pending.playPromise = null;
-        if(pendingStart === pending) pendingStart = null;
-        unmuteAfterSilentStart();
-        beginStartGuard(5000);
-        lastProgressAt = Date.now();
-        stallCount = 0; hardReloads = 0;
-        if(!el.paused && !el.ended){
-          /* Position sitzt, Ton ist an – jetzt erst Vermessung und
-             nächsten Titel vorbereiten (v19). */
-          restorePosition = el.currentTime || position;
-          hideResumeBanner();
-          setPlayingUI(true);
-          updateMediaSessionMetadata(current());
-          preloadNext();
-          if(normMode !== 'off') queueAnalysis(current(), true, true);
-          saveState(true);
-          resolve(true);
-        } else if((el.currentTime || 0) < 2 &&
-                  Math.abs((el.currentTime || 0) - position) > 2){
-          /* Position verloren und Element steht wieder bei 0:00:
-             vorgemerkt lassen, ehrlich den Knopf zeigen – der
-             nächste Tipp nimmt denselben stummen Weg. */
-          pendingStart = pending;
-          restorePosition = position;
-          showResumeBanner();
-          resolve(false);
-        } else {
-          restorePosition = el.currentTime || position;
-          showResumeBanner();
-          schedulePlaybackRecovery();
-          resolve(false);
-        }
-      }
-      function issueSeek(){
-        attempts++;
-        seekIssuedAt = Date.now();
-        seekedAt = 0;
-        goodChecks = 0;
-        try{ el.currentTime = target; }catch(e){}
-      }
-      function onSeeked(){ seekedAt = Date.now(); }
-      el.addEventListener('seeked', onSeeked);
-      var playResult = null;
-      try{ playResult = el.play(); }catch(e){}
-      if(playResult && playResult.catch) playResult.catch(function(){
-        if(done || seq !== startSeq || !wantsPlayback) return;
-        /* iOS erlaubt den Start erst nach einem Tipp: stumm
-           abbrechen, Ton wieder freigeben, Knopf zeigen. Die
-           Position bleibt vorgemerkt für denselben stummen Weg. */
-        done = true;
-        cleanup();
-        pending.silent = false;
-        pending.playPromise = null;
-        unmuteAfterSilentStart();
-        showResumeBanner();
-        resolve(false);
-      });
-      pollTimer = setInterval(function(){
-        if(done) return;
-        if(seq !== startSeq || currentId !== pending.id || el !== audio){
-          stop();
-          return;
-        }
-        var now = Date.now();
-        if(el.ended){ finish(); return; }
-        var duration = el.duration;
-        var hasMeta = isFinite(duration) && duration > 0;
-        if(hasMeta) target = Math.min(position, Math.max(0, duration - 0.5));
-        if(finalSeekAt){
-          if(seekedAt || now - finalSeekAt > 900) finish();
-          return;
-        }
-        if(now - startedAt > 6000){
-          /* Zeit um: Ton an der besten erreichten Position statt
-             endlos stumm. Steht das Element noch weit weg, ein
-             letzter stiller Sprung, dann Ton an. */
-          if(positioned() || !hasMeta){ finish(); return; }
-          finalSeekAt = now;
-          issueSeek();
-          return;
-        }
-        if(!hasMeta) return;
-        if(!attempts){ issueSeek(); return; }
-        if(!seekedAt && now - seekIssuedAt <= 1400) return;
-        if(positioned()){
-          goodChecks++;
-          /* Erst Ton an, wenn die Position nach „seeked“ kurz
-             stabil steht – genau das Zurückspringen danach waren
-             die Aussetzer. */
-          if(goodChecks >= 2 && (!seekedAt || now - seekedAt >= 300))
-            finish();
-          return;
-        }
-        goodChecks = 0;
-        /* Safari ist zurückgesprungen: still erneut springen,
-           begrenzt auf fünf Versuche, danach greift die Zeitgrenze. */
-        if(!el.seeking && attempts < 5 &&
-           ((seekedAt && now - seekedAt > 300) || now - seekIssuedAt > 1000))
-          issueSeek();
-      }, 200);
-      /* Metadaten schon da: ersten stillen Sprung sofort, nicht erst
-         beim ersten Prüftakt – hält die Wartezeit kurz. */
-      if(isFinite(el.duration) && el.duration > 0){
-        target = Math.min(position, Math.max(0, el.duration - 0.5));
-        issueSeek();
-      }
-    });
-    return pending.playPromise;
-  }
   function clearRecoveryTimer(){
     if(recoveryTimer){ clearTimeout(recoveryTimer); recoveryTimer = null; }
   }
@@ -2992,25 +2746,6 @@
     wantsPlayback = false;
     clearRecoveryTimer();
     resetRecovery();
-    var pending = pendingStart;
-    if(pending && pending.silent){
-      /* Pause während des stummen Starts: stillen Vorgang stoppen,
-         Element anhalten, Ton wieder freigeben. Die Position bleibt
-         vorgemerkt – „Weiter hören“ startet danach frisch stumm. */
-      if(pending.stopSilent) pending.stopSilent();
-      pending.silent = false;
-      pending.playPromise = null;
-      audio.pause();
-      unmuteAfterSilentStart();
-      restorePosition = pending.position;
-      hideResumeBanner();
-      return;
-    }
-    var t = current();
-    if(t && audio.dataset && audio.dataset.uid === t.uid &&
-       !(pending && pending.id === t.id &&
-         (audio.currentTime || 0) < pending.position - 2))
-      restorePosition = audio.currentTime || 0;
     audio.pause();
   }
   function recoveryReady(){
@@ -3019,11 +2754,8 @@
       audio.dataset && audio.dataset.uid === t.uid);
   }
   function schedulePlaybackRecovery(){
-    /* v19: Während des stummen Starts (pendingStart) startet die
-       Start-Kette selbst genau einmal – hier nichts dazwischenfunken.
-       Im Schutzfenster nach dem Start erst danach prüfen, statt
-       sofort mehrfach neu zu starten (die alten Aussetzer). */
-    if(pendingStart) return;
+    /* v20: Im Schutzfenster nach dem Start erst danach prüfen, statt
+       sofort mehrfach neu zu starten (das waren die Aussetzer). */
     if(inStartGuard()){
       if(!recoveryTimer && recoveryReady() && audio.paused){
         recoveryTimer = setTimeout(function(){
@@ -3049,7 +2781,6 @@
     }, delay);
   }
   function attemptPlaybackRecovery(force){
-    if(pendingStart) return;
     if(!force && inStartGuard()){ schedulePlaybackRecovery(); return; }
     if(!recoveryReady() || !audio.paused) return;
     var now = Date.now();
@@ -3075,8 +2806,8 @@
      gewollt lief – sofort fortsetzen. */
   function wakePlaybackRecovery(){
     /* Fokus/Seitenwechsel direkt nach dem Start darf den laufenden
-       Lade-/Sprung-Vorgang nicht mit einem zweiten Start stören. */
-    if(pendingStart || inStartGuard()) return;
+       Start nicht mit einem zweiten Start stören. */
+    if(inStartGuard()) return;
     resetRecovery();
     clearRecoveryTimer();
     declarePlaybackAudioSession();
@@ -3092,7 +2823,7 @@
      Pause+Play, beim zweiten Mal die Datei an gleicher Stelle neu
      laden – höchstens dreimal, dann ehrlich den Knopf zeigen. */
   function nudgeStalledAudio(){
-    if(pendingStart || inStartGuard()) return;
+    if(inStartGuard()) return;
     suppressPauseRecovery = true;
     try{ audio.pause(); }catch(e){}
     setTimeout(function(){
@@ -3103,7 +2834,7 @@
   }
   function reloadCurrentAudio(){
     var t = current();
-    if(!t || pendingStart || inStartGuard()) return;
+    if(!t || inStartGuard()) return;
     if(hardReloads >= 3){
       wantsPlayback = false;
       clearRecoveryTimer();
@@ -3113,21 +2844,10 @@
       return;
     }
     hardReloads++;
-    var pos = (isFinite(audio.currentTime) && audio.currentTime > 0)
-      ? audio.currentTime : (restorePosition || 0);
     var seq = ++startSeq;
     beginStartGuard(8000);
-    var pending = null;
-    if(pos > 1){
-      pending = {id:t.id, uid:t.uid, position:pos, seq:seq,
-        playPromise:null, silent:false, stopSilent:null};
-      pendingStart = pending;
-    }
     ensureFile(t).then(function(){
-      if(current() !== t || !wantsPlayback || seq !== startSeq){
-        if(pending && pendingStart === pending) clearPendingStart();
-        return;
-      }
+      if(current() !== t || !wantsPlayback || seq !== startSeq) return;
       suppressPauseRecovery = true;
       try{ audio.pause(); }catch(e){}
       audio.src = t.url;
@@ -3136,13 +2856,11 @@
       suppressPauseRecovery = false;
       lastProgressAt = Date.now();
       lastRecoveryAttempt = 0;
-      /* v19: auch nach dem Neu-Laden stumm auf die Position starten
-         und erst Ton an, wenn sie sitzt – kein Ton ab 0:00. */
-      if(pending) return beginSilentStart(pending);
+      /* v20: Auch nach dem Neu-Laden kein Positionssprung – der
+         Titel startet sauber bei 0:00, ein einziges play(). */
       if(wantsPlayback) attemptPlaybackRecovery(true);
       return true;
     }).catch(function(){
-      if(pending && pendingStart === pending) clearPendingStart();
       suppressPauseRecovery = false;
       schedulePlaybackRecovery();
     });
@@ -3151,9 +2869,9 @@
      Läuft die Musik normal oder hat der Nutzer pausiert, tut er nichts. */
   setInterval(function(){
     if(!wantsPlayback || !current() || audio.ended) return;
-    /* v19: In den ersten Sekunden nach einem Start (stummer Start/
-       Anlaufen) greift der Watchdog nicht ein und lädt nichts neu. */
-    if(pendingStart || inStartGuard()){ lastProgressAt = Date.now(); return; }
+    /* v20: In den ersten Sekunden nach einem Start greift der
+       Watchdog nicht ein und lädt nichts neu. */
+    if(inStartGuard()){ lastProgressAt = Date.now(); return; }
     if(audio.paused){ schedulePlaybackRecovery(); return; }
     if(lastProgressAt && Date.now() - lastProgressAt > 9000 &&
        isFinite(audio.duration) && audio.duration > 0 &&
@@ -3172,16 +2890,19 @@
     if(t){
       var d = displayTitleArtist(t);
       var folder = folderLabelOf(t);
-      var pos = (pendingStart && pendingStart.id === t.id)
-        ? pendingStart.position
-        : ((audio.dataset && audio.dataset.uid === t.uid &&
-            audio.currentTime > 2) ? audio.currentTime : restorePosition);
+      /* Steht das Element noch mitten im Titel (z. B. nach einer
+         Unterbrechung in derselben Sitzung), setzt ein Tipp einfach
+         fort – ohne Sprung. Nach einem Neustart steht es bei 0:00,
+         und genau so startet der Titel dann auch: von vorne. */
+      var pos = (audio.dataset && audio.dataset.uid === t.uid &&
+          isFinite(audio.currentTime)) ? audio.currentTime : 0;
       els.resumeTitle.textContent = d.title;
       els.resumeDetail.textContent = d.artist +
         (folder ? ' · Ordner „' + folder + '“' : (t.album ? ' · ' + t.album : '')) +
         ' – dein letzter Ordner ist schon geladen, nichts neu einfügen.' +
-        (pos > 5 ? ' Weiter geht es bei ' + fmt(pos) + '.' : '') +
-        ' Ein Tipp auf „Weiter hören“ setzt die Wiedergabe fort.';
+        (pos > 5
+          ? ' Ein Tipp auf „Weiter hören“ setzt die Wiedergabe fort.'
+          : ' Ein Tipp auf „Weiter hören“ startet den Titel von vorne bei 0:00.');
       els.resumeBtnText.textContent = 'Weiter hören';
     } else if(catalog.length){
       els.resumeTitle.textContent = 'Ordnerübersicht da – aber hier noch nichts geladen';
@@ -3220,16 +2941,6 @@
     els.resumeBtn.disabled = true;
     els.resumeBanner.hidden = false;
   }
-  /* v19: Anzeige während des stummen Starts, damit die kurze
-     Wartezeit nicht wie ein Hänger aussieht. */
-  function showSeekingBanner(position){
-    var t = current();
-    if(t) els.resumeTitle.textContent = displayTitleArtist(t).title;
-    els.resumeDetail.textContent = 'Weiter geht es bei ' + fmt(position) + ' …';
-    els.resumeBtnText.textContent = 'Einen Moment …';
-    els.resumeBtn.disabled = true;
-    els.resumeBanner.hidden = false;
-  }
   els.resumeBtn.addEventListener('click', function(){
     if(current()){ play(); return; }
     if(catalog.length){
@@ -3242,36 +2953,28 @@
   });
 
   /* ---------- Wiedergabe ---------- */
-  function selectTrack(id, autoplay, startAt){
+  function selectTrack(id, autoplay){
     var t = null;
     for(var i = 0; i < tracks.length; i++) if(tracks[i].id === id) t = tracks[i];
     if(!t) return;
     var previous = current();
     var seq = ++startSeq;
-    /* Laufenden stummen Start des alten Titels sauber beenden
-       (Ton freigeben, Element anhalten) statt ihn weiterlaufen
-       zu lassen. */
-    clearPendingStart();
     currentId = id;
     wantsPlayback = !!autoplay;
     clearRecoveryTimer();
     if(autoplay) resetRecovery();
     stallCount = 0; hardReloads = 0;
     lastProgressAt = Date.now(); lastKnownTime = -1;
-    restorePosition = startAt || 0;
     /* Schutzfenster: Watchdog/Resume-Schutz bleiben in den ersten
-       Sekunden nach dem Start still (v19, gegen die Aussetzer). */
-    if(autoplay || (startAt && startAt > 1)) beginStartGuard(8000);
+       Sekunden nach dem Start still (v20, gegen die Aussetzer). */
+    if(autoplay) beginStartGuard(8000);
     lastLoadedFolder = browsingParts(t, commonRootName());
     if(previous && previous.id !== id && previous.stored && !isProtectedTrack(previous))
       releaseTrackMemory(previous, true);
     audio.playbackRate = speeds[speedIdx];
-    /* Anzeige sofort auf die gespeicherte Position, nicht erst 0:00. */
-    els.cur.textContent = fmt(startAt || 0);
-    if(t.duration && startAt){
-      var pct0 = Math.min(100, startAt / t.duration * 100);
-      els.seek.value = Math.round(pct0 * 10); setSeekFill(pct0);
-    } else { els.seek.value = 0; setSeekFill(0); }
+    /* Anzeige von Anfang an ehrlich bei 0:00 (v20). */
+    els.cur.textContent = '0:00';
+    els.seek.value = 0; setSeekFill(0);
     els.dur.textContent = t.duration ? fmt(t.duration) : '0:00';
     showNowPlaying(); render();
     applyGain(t);
@@ -3281,35 +2984,17 @@
     if(!autoplay) setPlayingUI(false);
     return ensureFile(t).then(function(){
       if(currentId !== id || seq !== startSeq) return false;
-      var srcChanged = false;
       if(!audio.dataset || audio.dataset.uid !== t.uid){
+        /* Neuer Titel im Element: er steht bei 0:00 und startet auch
+           genau dort – kein Seek, kein stummer Start (v20). */
         audio.src = t.url;
         if(audio.dataset) audio.dataset.uid = t.uid;
-        srcChanged = true;
       }
       audio.playbackRate = speeds[speedIdx];
-      var needsSeek = !!(startAt && startAt > 1 &&
-        (srcChanged || Math.abs((audio.currentTime || 0) - startAt) > 2));
-      if(needsSeek){
-        /* v19 – der eigentliche Fix: NICHT im pausierten Zustand
-           springen (das hat Safari nicht gehalten). Mit Autoplay
-           startet der Titel stumm und springt während der stummen
-           Wiedergabe; ohne Autoplay bleibt die Position nur
-           vorgemerkt, bis „Weiter hören“ denselben stummen Weg
-           nimmt. Anzeige steht schon auf der gespeicherten Zeit. */
-        var pending = {id:id, uid:t.uid, position:startAt, seq:seq,
-          playPromise:null, silent:false, stopSilent:null};
-        pendingStart = pending;
-        if(autoplay) return beginSilentStart(pending);
-        els.cur.textContent = fmt(startAt);
-        updateMediaSessionPosition(true);
-        return false;
-      }
       if(autoplay) return startPlayback();
       return false;
     }).catch(function(){
       if(currentId === id && seq === startSeq){
-        clearPendingStart();
         wantsPlayback = false;
         clearRecoveryTimer();
         toast('Dieser Titel konnte nicht geladen werden. Wähle den Ordner noch einmal aus.');
@@ -3322,25 +3007,9 @@
     var t = current();
     if(!t) return;
     if(!audio.dataset || audio.dataset.uid !== t.uid){
-      selectTrack(t.id, true, restorePosition);
-      return;
-    }
-    /* „Weiter hören“ mit vorgemerkter Position (v19): stumm
-       starten, still auf die Position springen, erst Ton an, wenn
-       sie sitzt. Läuft der stumme Start schon, ist playPromise die
-       Einmal-Sperre – nie doppelt, nie hörbar ab 0:00. */
-    if(pendingStart && pendingStart.id === t.id){
-      wantsPlayback = true;
-      beginStartGuard(9000);
-      return beginSilentStart(pendingStart);
-    }
-    if(pendingStart) clearPendingStart();
-    /* Gespeicherte Position bekannt, Element steht aber noch bei
-       0:00: über selectTrack denselben stummen Weg nehmen. */
-    if(restorePosition > 1 && audio.paused &&
-       (audio.currentTime || 0) < 2 &&
-       Math.abs((audio.currentTime || 0) - restorePosition) > 2){
-      selectTrack(t.id, true, restorePosition);
+      /* Titel noch nicht im Element (z. B. „Weiter hören“ nach einem
+         Neustart): laden und sauber bei 0:00 starten (v20). */
+      selectTrack(t.id, true);
       return;
     }
     return startPlayback();
@@ -3367,8 +3036,7 @@
       updateNormUI();
       toast('Boost auf diesem Gerät nicht verfügbar – Ausgleich läuft im Hintergrund-Modus');
     }
-    /* Normaler Start ohne Positions-Sprung: Ton ist an (falls ein
-       stummer Start abgebrochen wurde, bleibt nichts stumm). */
+    /* Start ohne Positions-Sprung: Ton ist sofort an (v20). */
     try{ audio.muted = false; }catch(e){}
     applyGain(current());
     updateNowInfo(current());
@@ -3378,7 +3046,6 @@
     }
     updateMediaSessionMetadata(current());
     var p = audio.play();
-    restorePosition = audio.currentTime || 0;
     preloadNext();
     if(p && p.then){
       return p.then(function(){ hideResumeBanner(); return true; })
@@ -3510,7 +3177,7 @@
     tracks.forEach(function(t){ releaseTrackMemory(t, false); });
     tracks = []; catalog = []; sessionFiles = {};
     currentId = null; analysisQueue = []; metaQueue = []; currentFolder = [];
-    lastLoadedFolder = []; restorePosition = 0;
+    lastLoadedFolder = [];
     listLimit = 80; folderDeleteArmed = '';
     clearStoredTracks();
     hidePanel();
@@ -3569,7 +3236,6 @@
   els.next.addEventListener('click', function(){ step(1,false); });
   els.prev.addEventListener('click', function(){
     if(audio.currentTime > 3){
-      clearPendingStart(true); restorePosition = 0;
       audio.currentTime = 0; saveState(true); return;
     }
     step(-1,false);
@@ -3638,11 +3304,8 @@
   });
   els.seek.addEventListener('change', function(){
     if(isFinite(audio.duration)){
-      /* Eigenes Spulen beendet einen stummen Start und gibt den
-         Ton an der gewählten Stelle frei. */
-      clearPendingStart(true);
-      restorePosition = audio.duration * els.seek.value/1000;
-      audio.currentTime = restorePosition;
+      /* Eigenes Spulen im Player. */
+      audio.currentTime = audio.duration * els.seek.value/1000;
     }
     seeking = false;
     updateMediaSessionPosition(true);
@@ -3655,11 +3318,7 @@
       lastProgressAt = Date.now();
       setPlayingUI(true);
       saveState(true);
-      /* Stummer Start (v19): „Weiter geht es bei …“-Anzeige stehen
-         lassen, bis die Position sitzt und der Ton angeht. */
-      if(pendingStart && pendingStart.silent)
-        showSeekingBanner(pendingStart.position);
-      else hideResumeBanner();
+      hideResumeBanner();
       updateMediaSessionMetadata(current());
     });
     el.addEventListener('playing', function(){
@@ -3673,7 +3332,7 @@
     ['waiting','stalled'].forEach(function(name){
       el.addEventListener(name, function(){
         if(el===audio && wantsPlayback && audio.paused &&
-           !pendingStart && !inStartGuard()) schedulePlaybackRecovery();
+           !inStartGuard()) schedulePlaybackRecovery();
       });
     });
     ['durationchange','ratechange','seeked','playing'].forEach(function(name){
@@ -3703,9 +3362,6 @@
     });
     el.addEventListener('timeupdate', function(){
       if(el!==audio) return;
-      /* Während Laden/Springen keine 0:00-Anzeige und kein
-         Überschreiben der gespeicherten Position. */
-      if(pendingStart){ lastProgressAt = Date.now(); return; }
       if(Math.abs(el.currentTime - lastKnownTime) > 0.4){
         lastKnownTime = el.currentTime;
         lastProgressAt = Date.now();
@@ -3724,17 +3380,16 @@
     el.addEventListener('ended', function(){
       if(el!==audio) return;
       if(repeatMode===2){
-        clearPendingStart(true);
         el.currentTime = 0; play(); return;
       }
       step(1, true);
     });
     el.addEventListener('error', function(){
       if(el!==audio) return;
-      /* Fehler in der Start-Vorbereitung/im Schutzfenster: keine
-         Reload-Schleife – die Start-Kette versucht einmal play()
+      /* Fehler im Schutzfenster nach dem Start: keine
+         Reload-Schleife – der Start versucht einmal play()
          bzw. zeigt den „Weiter hören“-Knopf. */
-      if(pendingStart || inStartGuard()) return;
+      if(inStartGuard()) return;
       var t = current();
       if(wantsPlayback && t && el.src && el.dataset && el.dataset.uid === t.uid){
         /* Hängende Ton-Sitzung nach Unterbrechung: Datei an gleicher
@@ -3936,33 +3591,17 @@
     if(!force && now - lastStateSave < 4000) return;
     lastStateSave = now;
     var t = current();
-    /* Position nur vom aktuellen Titel übernehmen: Beim Titelwechsel
-       läuft das <audio>-Element kurz noch auf dem alten Titel – dessen
-       Zeit darf nicht als Position des neuen Titels gespeichert werden.
-       Gespeichert wird bei Pause, Titelwechsel, Suchen (Seek),
-       Seitenwechsel (visibilitychange/pagehide) und laufend alle 4 s,
-       damit der nächste Start – auch per Kurzbefehle – ohne
-       Dateiauswahl beim letzten Ordner/Titel weitergeht. */
-    var position = (t && audio.dataset && audio.dataset.uid === t.uid &&
-        isFinite(audio.currentTime))
-      ? audio.currentTime : (restorePosition || 0);
-    /* v19: Solange die Position vorgemerkt ist bzw. der stumme
-       Start läuft (Element steht noch bei 0:00), darf diese 0 die
-       gespeicherte Position (z. B. 1:50) niemals überschreiben. */
-    if(t && pendingStart && pendingStart.id === t.id &&
-       position < pendingStart.position - 2)
-      position = pendingStart.position;
-    else if(t && restorePosition > 1 && audio.paused &&
-       (audio.currentTime || 0) < 2 && audio.dataset &&
-       audio.dataset.uid === t.uid && position < restorePosition - 2)
-      position = restorePosition;
+    /* v20: Gespeichert werden nur noch letzter Ordner/Titel und die
+       Einstellungen – keine Wiedergabe-Position mehr. Der nächste
+       Start (auch per Kurzbefehle) lädt denselben Ordner/Titel und
+       startet ihn von vorne bei 0:00, ohne Dateiauswahl. */
     if(t) lastLoadedFolder = browsingParts(t, commonRootName());
     var state = {
       normMode:normMode, normOn:(normMode !== 'off'),
       shuffle:shuffle, repeatMode:repeatMode, speedIdx:speedIdx,
       currentUid:t ? t.uid : null,
       lastTrackUid:t ? t.uid : null,
-      position:position, lastPosition:position,
+      position:0, lastPosition:0,
       viewMode:viewMode, sortKey:sortKey, sortDir:sortDir,
       currentFolder:currentFolder.slice(),
       lastFolder:lastLoadedFolder.slice(),
@@ -4124,21 +3763,21 @@
               }
           }
           if(!target) target = tracks[0];
-          restorePosition = (state && target.uid === wantedUid)
-            ? ((state.lastPosition != null ? state.lastPosition : state.position) || 0)
-            : 0;
-          /* v14: Immer – mit und ohne ?carplay=1 – den zuletzt geladenen
-             Ordner öffnen und den letzten Titel an alter Stelle
-             bereitstellen, ganz ohne Dateiauswahl. Nur mit ?carplay=1
-             wird die Wiedergabe auch gleich versucht (Kurzbefehle-Start);
-             sonst steht der große „Weiter hören“-Knopf bereit. Klappt
-             der Ton ohne Tippen nicht, bleibt der Knopf stehen. */
+          /* v20: Immer – mit und ohne ?carplay=1 – den zuletzt
+             geladenen Ordner öffnen und den letzten Titel
+             bereitstellen, ganz ohne Dateiauswahl. Gestartet wird
+             von vorne bei 0:00; eine früher gespeicherte Position
+             wird nicht mehr verwendet. Nur mit ?carplay=1 wird die
+             Wiedergabe auch gleich versucht (Kurzbefehle-Start);
+             sonst steht der große „Weiter hören“-Knopf bereit.
+             Klappt der Ton ohne Tippen nicht, bleibt der Knopf
+             stehen. */
           viewMode = 'folders';
           currentFolder = browsingParts(target, commonRootName());
           lastLoadedFolder = currentFolder.slice();
           syncLibraryControls();
           render();
-          selectTrack(target.id, resumeRequested, restorePosition);
+          selectTrack(target.id, resumeRequested);
           showResumeBanner();
           saveState(true);
         } else {
@@ -4438,12 +4077,14 @@
     '  „Vor Ausführen bestätigen“ aus. Das öffnet die echte',
     '  App mit deinen MP3s, direkt im zuletzt geladenen',
     '  Ordner beim letzten Titel – ein Tipp auf den großen',
-    '  „Weiter hören“-Knopf startet die Musik.',
+    '  „Weiter hören“-Knopf startet den letzten Titel',
+    '  von vorne bei 0:00.',
     '  Weg B (falls BaSorg bei „App öffnen“ fehlt): Aktion',
     '  „URL öffnen“ mit dieser Adresse:',
     '  https://basorg42.github.io/basorg-player/?carplay=1',
-    '  Dann versucht der Player sogar, gleich selbst',
-    '  fortzusetzen. Voraussetzung, einmalig zu Hause: die',
+    '  Dann versucht der Player sogar, den letzten Titel',
+    '  gleich selbst von vorne zu starten. Voraussetzung,',
+    '  einmalig zu Hause: die',
     '  Adresse in Safari öffnen und dort denselben',
     '  Monatsordner laden („Ordner laden“), weil Safari',
     '  einen eigenen Speicher hat. Danach startet der',
@@ -4461,20 +4102,18 @@
     '  der Platz auf dem iPhone knapp wird. Deine Original-MP3s',
     '  bleiben davon unberührt – dann wählst du den Ordner einfach',
     '  noch einmal aus.',
-    '- Für ein Update lädst du ein neues Paket und ersetzt ALLE',
-    '  Dateien im Repository durch die neuen (nicht nur die',
-    '  index.html). Die BS-Logo-Dateien mit "-v3" und',
-    '  favicon-v3.ico bleiben gleich wie in v13 und werden',
-    '  einfach mit ersetzt. Nur falls im Repository noch',
-    '  alte Icon-Dateien mit "-v2" im Namen oder eine alte',
-    '  favicon.ico liegen, lösche diese. Neu in v19:',
-    '  „Weiter hören“ startet stumm, springt auf die',
-    '  gespeicherte Position (z. B. 1:50), wartet, bis',
-    '  Safari dort wirklich angekommen ist, und schaltet',
-    '  erst dann den Ton ein – keine Aussetzer mehr und',
-    '  kein Ton ab 0:00, höchstens eine kurze Wartezeit',
-    '  mit der Anzeige „Weiter geht es bei 1:50 …“.',
-    '  Alles andere aus v18 bleibt, dazu aus v17',
+    '- Für ein Update ersetzt du nur die geänderten',
+    '  Dateien im Repository. Bei v20 sind das nur',
+    '  index.html und sw.js; die ANLEITUNG.txt ist nur',
+    '  zum Lesen und muss nicht hochgeladen werden.',
+    '  Manifest und BS-Logo-Dateien mit "-v3" sind',
+    '  unverändert. Neu in v20: „Weiter hören“ lädt',
+    '  denselben Ordner und Titel wie zuletzt, startet',
+    '  ihn aber sauber von vorne bei 0:00 – kein Sprung',
+    '  auf eine gespeicherte Position, kein stummer',
+    '  Start, keine Wiederholungen, Ton sofort und ohne',
+    '  Aussetzer. Alles andere aus v19 bleibt, dazu',
+    '  aus v17',
     '  Handy-Ansicht wie CarPlay mit Cover-Balken,',
     '  „Monatsordner · Titelnummer“, Ausgleichs-Angaben',
     '  und „Als Nächstes“, aus v16 Zeile und Cover-Balken',
@@ -4488,7 +4127,7 @@
     'Safari speichert das Icon im Zwischenspeicher und',
     'aktualisiert ein vorhandenes Home-Bildschirm-Symbol nicht',
     'von selbst. So kommt das neue BS-Logo:',
-    '1. Ersetze alle Dateien im Repository durch dieses Paket',
+    '1. Ersetze die geänderten Dateien im Repository',
     '   und lösche dort die alten "-v2"-Icons und favicon.ico.',
     '2. Lösche das alte BaSorg-Symbol vom Home-Bildschirm',
     '   (lange drücken -> App entfernen -> Vom Home-Bildschirm',
@@ -4619,7 +4258,7 @@
     var resumeBtn = q('#resumeBtn');
     if(resumeBtn) resumeBtn.disabled = false;
     resetText('resumeTitle', 'Weiter hören');
-    resetText('resumeDetail', 'Dein letzter Titel wird fortgesetzt.');
+    resetText('resumeDetail', 'Dein letzter Titel startet von vorne bei 0:00.');
     resetText('resumeBtnText', 'Weiter hören');
     var titleEl = q('title');
     if(titleEl) titleEl.textContent = APP_TITLE;
